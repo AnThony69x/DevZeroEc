@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
+import { CircleCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/shared/components/ui/button";
 import { cx } from "@/shared/lib/cx";
@@ -51,6 +52,10 @@ export function ContactForm({ action, locale, services }: ContactFormProps) {
         role="status"
         className="border-border bg-surface rounded-xl border p-8"
       >
+        <CircleCheck
+          aria-hidden
+          className="draw-check text-accent mb-4 size-12"
+        />
         <h2 className="font-display text-foreground text-2xl font-semibold">
           {t("success.title")}
         </h2>

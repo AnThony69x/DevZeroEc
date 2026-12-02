@@ -3,6 +3,7 @@ import {
   createAnimatable,
   createDrawable,
   createScope,
+  createTimeline,
   onScroll,
   spring,
   stagger,
@@ -122,18 +123,122 @@ function ambient(root: ParentNode) {
     });
   }
   // Línea de progreso del proceso: avanza con el desplazamiento.
+  // Cada etapa se enciende cuando la línea la alcanza.
   for (const line of select(root, "line")) {
+    const steps = Array.from(
+      line.closest("section")?.querySelectorAll("[data-step]") ?? [],
+    );
     animate(line, {
       scaleX: [0, 1],
+      onUpdate: (animation) =>
+        steps.forEach((step, index) =>
+          step.toggleAttribute(
+            "data-reached",
+            animation.progress > index / steps.length + 0.02,
+          ),
+        ),
       ease: "linear",
       autoplay: onScroll({
-        target: line.parentElement ?? line,
-        enter: "bottom-=10% top",
+        // El recorrido lo marcan las etapas, no la línea (de 1 px): así avanza mientras se leen.
+        target: line.closest("section")?.querySelector("ol") ?? line,
+        enter: "bottom-=15% top",
         leave: "center center",
         sync: 0.8,
       }),
     });
   }
+}
+
+/** Historia de la maqueta del Hero: entra un pedido, se marca y llega el aviso al teléfono. Sin datos. */
+function story(root: ParentNode) {
+  for (const stage of select(root, "story")) {
+    const part = (name: string) =>
+      Array.from(stage.querySelectorAll<HTMLElement>(`[data-story="${name}"]`));
+    createTimeline({
+      loop: true,
+      loopDelay: 1400,
+      defaults: { duration: 500, ease: "outExpo" },
+      autoplay: onScroll({ target: stage, sync: "play pause resume pause" }),
+    })
+      .add(part("order"), { opacity: [0, 1], translateX: ["-100%", "0%"] }, 600)
+      .add(part("status"), { scale: [1, 1.35, 1], duration: 600 })
+      .add(part("toast"), { opacity: [0, 1], translateY: [-16, 0] }, "+=150")
+      .add(
+        part("bell"),
+        { rotate: [0, -20, 16, -8, 0], duration: 700 },
+        "<<+=200",
+      )
+      .add(part("toast"), { opacity: 0, translateY: -10 }, "+=1800")
+      .add(part("order"), { opacity: 0 }, "<<");
+  }
+}
+
+/** Un único subrayado que se desliza hasta el enlace bajo el cursor, con foco o activo. */
+function slidingIndicator(root: ParentNode, cleanups: (() => void)[]) {
+  const mark = root.querySelector<HTMLElement>('[data-motion="indicator"]');
+  const nav = mark?.parentElement;
+  if (!mark || !nav) return;
+  const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("a"));
+  let pointed: HTMLAnchorElement | undefined;
+
+  const update = () => {
+    const link =
+      pointed ??
+      links.find((a) => a.hasAttribute("data-active")) ??
+      links.find((a) => a.getAttribute("aria-current") === "page");
+    if (!link || !link.getClientRects().length) {
+      animate(mark, { opacity: 0, duration: 200 });
+      return;
+    }
+    const box = link.getBoundingClientRect();
+    animate(mark, {
+      opacity: 1,
+      translateX: box.left - nav.getBoundingClientRect().left + 12,
+      scaleX: box.width - 24,
+      duration: 450,
+      ease: "outExpo",
+    });
+  };
+  const point = (event: Event) => {
+    pointed = event.currentTarget as HTMLAnchorElement;
+    update();
+  };
+  const release = () => {
+    pointed = undefined;
+    update();
+  };
+
+  nav.setAttribute("data-sliding", "");
+  for (const link of links) {
+    link.addEventListener("pointerenter", point);
+    link.addEventListener("focus", point);
+    link.addEventListener("blur", release);
+  }
+  nav.addEventListener("pointerleave", release);
+  const observer = new MutationObserver(update);
+  observer.observe(nav, {
+    subtree: true,
+    attributeFilter: ["data-active", "aria-current"],
+  });
+  update();
+
+  cleanups.push(() => {
+    observer.disconnect();
+    nav.removeAttribute("data-sliding");
+    nav.removeEventListener("pointerleave", release);
+    for (const link of links) {
+      link.removeEventListener("pointerenter", point);
+      link.removeEventListener("focus", point);
+      link.removeEventListener("blur", release);
+    }
+  });
+}
+
+/** Fundido corto al cambiar de página (no en la primera carga: retrasaría lo primero que se lee). */
+function pageEnter(root: ParentNode) {
+  const main = root.querySelector<HTMLElement>("main");
+  if (main)
+    animate(main, { opacity: [0.2, 1], duration: 420, ease: "outQuad" });
 }
 
 /** Profundidad al mover el cursor (solo con ratón). */
@@ -200,10 +305,16 @@ function activeSection(root: ParentNode, cleanups: (() => void)[]) {
 }
 
 /** Arranca todas las animaciones bajo `root` y devuelve cómo deshacerlas. */
-export function startMotion(root: HTMLElement): () => void {
+export function startMotion(
+  root: HTMLElement,
+  { navigated = false }: { navigated?: boolean } = {},
+): () => void {
   const cleanups: (() => void)[] = [];
   const scope = createScope({ root }).add(() => {
+    if (navigated) pageEnter(root);
     entrances(root, cleanups);
+    story(root);
+    slidingIndicator(root, cleanups);
     drawnIcons(root, cleanups);
     ambient(root);
     tilt(root, cleanups);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "@/i18n/navigation";
 
 /**
@@ -12,6 +12,7 @@ import { usePathname } from "@/i18n/navigation";
  */
 export function PageMotion() {
   const pathname = usePathname();
+  const previous = useRef(pathname);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -19,7 +20,10 @@ export function PageMotion() {
     let cancelled = false;
     let stop: (() => void) | undefined;
     import("./motion-runtime").then(({ startMotion }) => {
-      if (!cancelled) stop = startMotion(document.body);
+      if (cancelled) return;
+      const navigated = previous.current !== pathname;
+      previous.current = pathname;
+      stop = startMotion(document.body, { navigated });
     });
     return () => {
       cancelled = true;

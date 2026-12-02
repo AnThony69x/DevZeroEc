@@ -46,7 +46,7 @@ export function Navbar({
         </Link>
 
         {/* Escritorio */}
-        <nav aria-label={navLabel} className="hidden lg:block">
+        <nav aria-label={navLabel} className="relative hidden lg:block">
           <ul className="nav-in flex items-center gap-1">
             {items.map((item) => (
               <li key={item.href}>
@@ -54,6 +54,11 @@ export function Navbar({
               </li>
             ))}
           </ul>
+          <span
+            aria-hidden
+            data-motion="indicator"
+            className="bg-accent pointer-events-none absolute bottom-0.5 left-0 h-px w-px origin-left opacity-0"
+          />
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2">

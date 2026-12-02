@@ -155,6 +155,33 @@ header details[open]::details-content,
   }
 }
 
+/* El subrayado deslizante (PageMotion) sustituye al de cada enlace. */
+[data-sliding] .nav-link::after {
+  display: none;
+}
+
+/* ── Formulario: sacudida del campo con error y confirmación que se dibuja ───── */
+.field-control[aria-invalid="true"] {
+  animation: shake 0.4s ease-in-out;
+}
+@keyframes shake {
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+.draw-check > * {
+  stroke-dasharray: 64;
+  animation: draw-check 0.9s ease-out both;
+}
+@keyframes draw-check {
+  from {
+    stroke-dashoffset: 64;
+  }
+}
+
 /* ── Movimiento reducido: todo estático y visible ───────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .navbar-scroll {
@@ -162,6 +189,10 @@ header details[open]::details-content,
   }
 
   .nav-in > li {
+    animation: none;
+  }
+  .field-control[aria-invalid="true"],
+  .draw-check > * {
     animation: none;
   }
   .nav-link::after,

@@ -19,6 +19,15 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-02 · Mejoras de animación y primera medición con Lighthouse
+
+- **Qué se hizo:** historia en la maqueta del Hero (entra un pedido, se marca y llega un aviso al teléfono); las etapas del proceso se encienden cuando la línea las alcanza; fundido corto al cambiar de página; subrayado de la barra que se desliza; en contacto, sacudida del campo con error y confirmación que se dibuja.
+- **Archivos / módulos:** `page-motion/`, `hero-visual`, `process-section`, `navbar`, `contact-form`, `animations.css`, ADR-0016, regla y rendimiento.
+- **Decisiones:** sin logo animado (no hay logo); sin título letra por letra, partículas, cursor propio ni contadores.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (219) · `pnpm build` ✅ · Chrome real: historia, indicador, etapas (0 → 5 → 6), fundido, sacudida, movimiento reducido, móvil sin desbordamiento, sin errores · Lighthouse móvil local: 100 / 100 / 100 / SEO 92 (`canonical` por la URL de prueba), LCP 0,9 s, TBT 50 ms, CLS 0. El recorrido de la línea se ajustó porque encendía todas las etapas antes de verlas.
+- **Pendiente / riesgos:** no se probó en Firefox, Safari ni en un teléfono real; consumo de CPU no medido aparte del TBT.
+- **Commit:** (hash en la siguiente entrada)
+
 ## 2026-12-02 · Experiencia de movimiento con Anime.js
 
 - **Qué se hizo:** capa `PageMotion` (Anime.js 4.5.0, diferida) para toda la página: entradas escalonadas en Tecnologías, Servicios, Proyectos, Nosotros, Proceso, «Por qué nosotros», preguntas, CTA y pie; iconos que se dibujan; maqueta del Hero con barras vivas, teléfono flotante e inclinación con el cursor; profundidad en las tarjetas de proyecto y parallax leve de sus capturas; línea de progreso en el proceso; sección activa en la barra. En CSS: entrada del Hero y de la barra, subrayado de enlaces y apertura fluida del menú móvil y las preguntas. Se retira `Reveal`. Además se borraron las 8 ramas locales antiguas, ya fusionadas.
@@ -26,7 +35,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** [ADR-0016](docs/06-decisiones/0016-capa-de-movimiento-con-anime.md). Sin `splitText` ni animación del `<h1>` (LCP y textos que React cambia de idioma), sin Draggable ni partículas.
 - **Verificado:** skill `animejs` consultada y documentación vía Context7 (`onScroll`) · `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (218) · `pnpm build` ✅ · Chrome real: movimiento reducido sin ocultar ni transformar; entradas preparadas bajo el pliegue y nada oculto tras recorrer la página, tras saltar al final y volver, al navegar y en móvil; `<h1>` intacto; barras solo en pantalla; inclinación; línea completada; sección activa; preguntas y menú móvil; sin errores de consola · JS inicial 203,5 kB, +23 kB diferidos. El parallax de las capturas recortaba texto y se redujo.
 - **Pendiente / riesgos:** sin medir CPU ni Lighthouse; las transiciones de `<details>` dependen del soporte del navegador; no se probó en un dispositivo táctil real.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `61256de`
 
 ## 2026-12-02 · Integración en `develop`
 

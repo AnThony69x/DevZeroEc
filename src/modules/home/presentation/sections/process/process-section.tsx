@@ -26,10 +26,14 @@ export function ProcessSection() {
         className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
       >
         {PROCESS_STEPS.map(({ id }, index) => (
-          <li key={id} className="border-border border-t pt-6">
+          <li
+            key={id}
+            data-step
+            className="group border-border data-reached:border-accent border-t pt-6 transition-colors motion-reduce:transition-none"
+          >
             <span
               aria-hidden
-              className="text-accent font-mono text-sm tracking-widest"
+              className="text-accent group-data-reached:bg-accent group-data-reached:text-accent-foreground inline-block rounded px-2 py-0.5 font-mono text-sm tracking-widest transition-colors motion-reduce:transition-none"
             >
               {String(index + 1).padStart(2, "0")}
             </span>

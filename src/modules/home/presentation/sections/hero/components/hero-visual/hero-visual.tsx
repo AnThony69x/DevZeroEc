@@ -1,5 +1,6 @@
 import {
   BarChart3,
+  Bell,
   LayoutDashboard,
   Layers,
   Settings,
@@ -25,7 +26,10 @@ export function HeroVisual() {
   const t = useTranslations("Hero");
 
   return (
-    <div className="rise relative mx-auto mt-16 max-w-5xl text-left sm:mt-20">
+    <div
+      data-motion="story"
+      className="rise relative mx-auto mt-16 max-w-5xl text-left sm:mt-20"
+    >
       <div
         aria-hidden
         data-motion="tilt"
@@ -79,11 +83,23 @@ export function HeroVisual() {
               ))}
             </div>
             <div className="border-border divide-border divide-y rounded-xl border">
-              {ROWS.map((width) => (
-                <div key={width} className="flex items-center gap-3 p-3">
+              {ROWS.map((width, index) => (
+                <div
+                  key={width}
+                  className="relative flex items-center gap-3 overflow-hidden p-3"
+                >
+                  {index === 0 && (
+                    <span
+                      data-story="order"
+                      className="bg-accent/15 border-accent absolute inset-0 border-l-2 opacity-0"
+                    />
+                  )}
                   <span className="bg-elevated size-7 shrink-0 rounded-full" />
                   <span className="flex-1">{line(width)}</span>
-                  <span className="bg-accent/20 h-4 w-12 rounded-full" />
+                  <span
+                    data-story={index === 0 ? "status" : undefined}
+                    className="bg-accent/20 h-4 w-12 rounded-full"
+                  />
                 </div>
               ))}
             </div>
@@ -97,9 +113,21 @@ export function HeroVisual() {
       >
         <div
           data-motion="float"
-          className="border-border bg-surface space-y-3 rounded-[2rem] border-4 p-3 shadow-2xl shadow-black/30"
+          className="border-border bg-surface relative space-y-3 rounded-[2rem] border-4 p-3 shadow-2xl shadow-black/30"
         >
           <span className="bg-foreground/15 mx-auto block h-1.5 w-16 rounded-full" />
+          <div
+            data-story="toast"
+            className="border-accent/40 bg-elevated absolute inset-x-2 top-8 z-10 flex items-center gap-2 rounded-xl border p-2.5 opacity-0 shadow-lg"
+          >
+            <span data-story="bell" className="text-accent block origin-top">
+              <Bell className="size-4" />
+            </span>
+            <span className="flex-1 space-y-1.5">
+              {line("w-3/4")}
+              {line("w-1/2")}
+            </span>
+          </div>
           <div className="from-accent/60 to-accent/10 h-24 rounded-2xl bg-linear-to-br" />
           {ROWS.map((width) => (
             <div key={width} className="bg-background space-y-2 rounded-xl p-3">

@@ -9,7 +9,11 @@ El usuario pidió una experiencia de movimiento en toda la página con Anime.js 
 ## Decisión
 - Un único componente hoja, `shared/components/animations/page-motion/`: `PageMotion` (cliente) descarga el motor **después de montar** y nunca con movimiento reducido. Las secciones siguen siendo Server Components y solo declaran `data-motion="…"`.
 - Atributos: `stagger` (entrada escalonada de los hijos), `draw` (iconos que se dibujan, `createDrawable`), `tilt` (profundidad con el cursor, `createAnimatable` + `spring`), `bars` y `float` (maqueta del Hero, solo en pantalla, `onScroll`), `parallax` y `line` (sincronizados con el desplazamiento).
-- La sección que se lee se marca en la barra.
+- La sección que se lee se marca en la barra con un único subrayado que se desliza (`indicator`) hasta ella o hasta el enlace bajo el cursor.
+- `story`: línea de tiempo de la maqueta del Hero (entra un pedido y llega el aviso al teléfono, sin datos).
+- El proceso enciende cada etapa (`data-step` → `data-reached`) según avanza la línea.
+- Al cambiar de página (no en la primera carga) `<main>` hace un fundido corto.
+- Formulario: sacudida del campo con error y confirmación dibujada, solo CSS.
 - **CSS** para lo que CSS resuelve: entrada del Hero y de la barra, subrayado de enlaces, menú móvil y preguntas (`::details-content`).
 - Se retira `Reveal` (sustituido por `stagger`).
 - Reglas: nada visible se oculta (solo lo que está bajo el pliegue); sin JavaScript todo se ve; el `<h1>` (LCP) no se anima; un solo mecanismo por elemento.
