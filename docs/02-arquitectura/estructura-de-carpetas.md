@@ -17,23 +17,22 @@ DevZeroEc/
 ├── src/
 │   ├── proxy.ts                     # negociación de idioma (next-intl; "middleware.ts" en versiones anteriores)
 │   ├── i18n/
+│   │   ├── global.d.ts              # tipa claves de traducción e idiomas
+│   │   ├── messages.test.ts         # paridad es/en (pnpm check:i18n)
 │   │   ├── routing.ts               # idiomas, idioma por defecto
 │   │   ├── request.ts               # carga de mensajes
 │   │   └── navigation.ts            # Link/redirect con idioma
 │   │
 │   ├── app/                         # SOLO rutas, metadatos y puntos de entrada
 │   │   ├── [locale]/
-│   │   │   ├── layout.tsx           # fuentes, tema, providers, navbar, footer
-│   │   │   ├── (marketing)/
-│   │   │   │   ├── page.tsx         # landing: compone secciones de modules/home
-│   │   │   │   └── contact/
-│   │   │   │       ├── page.tsx
-│   │   │   │       └── actions.ts   # Server Action (composición del caso de uso)
-│   │   │   ├── not-found.tsx
-│   │   │   └── opengraph-image.tsx
+│   │   │   ├── layout.tsx           # fuentes, tema, providers, navbar, footer (layout raíz)
+│   │   │   └── (marketing)/
+│   │   │       ├── page.tsx         # landing: compone secciones de modules/home
+│   │   │       └── contact/         # fase 6: page.tsx + actions.ts (Server Action)
+│   │   ├── global-not-found.tsx     # 404 real y bilingüe (ADR-0010, experimental)
 │   │   ├── globals.css
-│   │   ├── robots.ts
-│   │   └── sitemap.ts
+│   │   ├── robots.ts                # fase 5
+│   │   └── sitemap.ts               # fase 5
 │   │
 │   ├── content/                     # datos estructurales NO traducibles, tipados
 │   │   ├── services.ts
@@ -62,18 +61,20 @@ DevZeroEc/
 │   │   │   ├── components/{ui,layout,animations}/
 │   │   │   └── providers/{theme-provider,motion-provider}.tsx
 │   │   ├── hooks/                   # use-reduced-motion, use-mouse-position…
-│   │   ├── lib/                     # cn() = clsx + tailwind-merge
+│   │   ├── lib/                     # utils.ts (cn), current-year.ts ("use cache")
 │   │   └── types/
 │   │
+│   ├── test/setup.ts                # jest-dom, limpieza del DOM, stub de matchMedia
 │   └── styles/
 │       ├── tokens.css               # tokens semánticos claro/oscuro (@theme)
+│       ├── tokens.test.ts           # contraste AA de los dos temas
 │       └── animations.css
 │
 ├── .env.example
-├── components.json                  # shadcn/ui
+├── components.json                  # fase 4, al instalar el primer componente de un registro (ADR-0009)
 ├── eslint.config.mjs
 ├── next.config.ts
-├── vitest.config.ts
+├── vitest.config.mts
 ├── playwright.config.ts
 ├── tsconfig.json
 ├── CLAUDE.md · README.md · BITACORA.md
@@ -103,4 +104,5 @@ DevZeroEc/
 - Nuevo `src/content/` (adiós excepción de `home` importando otros módulos).
 - Server Action en lugar de `api/contact/route.ts`.
 - Se eliminan los módulos `about`, `services` y `projects` (ahora son secciones de la landing).
+- `global-not-found.tsx` en lugar de un `not-found.tsx` por idioma ([ADR-0010](../06-decisiones/0010-404-global-bilingue.md)); no existe `public/` hasta que haya recursos.
 - `shared/config` pasa a `content/site.ts`.

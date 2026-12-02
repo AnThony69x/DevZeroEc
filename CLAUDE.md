@@ -19,6 +19,7 @@ Stack: Next.js (App Router) + TypeScript estricto + Tailwind CSS + next-intl (es
 | | [i18n.md](docs/02-arquitectura/i18n.md) | Idiomas es/en |
 | | [contenido.md](docs/02-arquitectura/contenido.md) | Texto (i18n) vs. estructura (`content/`) |
 | | [seo.md](docs/02-arquitectura/seo.md) | Metadatos, hreflang, sitemap, JSON-LD |
+| | [cache-components.md](docs/02-arquitectura/cache-components.md) | **Leer antes de usar fecha, `params`, `usePathname` o `notFound()`**: trampas de `cacheComponents` |
 | `03-diseno/` | [design-system.md](docs/03-diseno/design-system.md) | Paleta de marca, tipografía |
 | | [componentes-de-terceros.md](docs/03-diseno/componentes-de-terceros.md) | Registro de componentes copiados y licencias |
 | | [temas-claro-oscuro.md](docs/03-diseno/temas-claro-oscuro.md) | Tokens semánticos y temas |

@@ -13,7 +13,8 @@ docs/
 │   ├── stack.md
 │   ├── i18n.md
 │   ├── contenido.md
-│   └── seo.md
+│   ├── seo.md
+│   └── cache-components.md
 ├── 03-diseno/          cómo se ve
 │   ├── design-system.md
 │   ├── componentes-de-terceros.md
@@ -35,7 +36,7 @@ docs/
 │   └── contact/README.md
 └── 06-decisiones/      ADR: por qué se decidió cada cosa
     ├── README.md
-    └── 0001 … 0008
+    └── 0001 … 0010
 ```
 
 Regla: un documento por tema. Si un tema nuevo no encaja en ninguna carpeta, se crea una carpeta nueva numerada y se añade aquí y en `CLAUDE.md`.

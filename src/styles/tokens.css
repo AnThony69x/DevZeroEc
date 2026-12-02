@@ -1,0 +1,46 @@
+/*
+ * Tokens semánticos de DevZeroEc (docs/03-diseno/temas-claro-oscuro.md).
+ * Los componentes usan ROLES (bg-background, text-accent…), nunca hex ni nombres de marca.
+ * Contraste AA verificado en ambos temas por src/styles/tokens.test.ts.
+ */
+
+/* Tema claro (por defecto en :root) */
+:root {
+  --background: #fafafa;
+  --surface: #ffffff;
+  --elevated: #f0f0f2;
+  --foreground: #0a0a0a;
+  --muted: #52525b;
+  --border: #0000001a;
+  --accent: #007a3d;
+  --accent-foreground: #ffffff;
+}
+
+/* Tema oscuro (de marca): obsidian, surface, elevated, neon green */
+.dark {
+  --background: #050505;
+  --surface: #0d0d0d;
+  --elevated: #171717;
+  --foreground: #ffffff;
+  --muted: #a1a1aa;
+  --border: #ffffff1f;
+  --accent: #39ff88;
+  --accent-foreground: #050505;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+}

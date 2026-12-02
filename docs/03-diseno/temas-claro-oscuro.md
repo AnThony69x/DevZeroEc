@@ -26,14 +26,14 @@ Los componentes **nunca** usan colores de marca directamente: usan roles. Cada r
 | `accent` | Acento de marca (CTAs, enlaces, foco) | `#39FF88` | `#007A3D` |
 | `accent-foreground` | Texto sobre `accent` | `#050505` | `#FFFFFF` |
 
-> Los valores **claros son una propuesta** y se validan al implementar (contraste medido, no estimado). El verde neón `#39FF88` **no** sirve como texto sobre fondo claro (contraste insuficiente), por eso el acento claro es un verde más oscuro.
+> **Valores medidos y confirmados en la fase 2.** `src/styles/tokens.test.ts` calcula el contraste WCAG de los 10 pares texto/fondo en cada tema y falla si alguno baja de 4.5:1 (el más ajustado: acento claro sobre `elevated`, 4.79:1; el resto, entre 5.2:1 y 20.4:1). El verde neón `#39FF88` **no** sirve como texto sobre fondo claro, por eso el acento claro es `#007A3D`. Si cambias un color, cambia el valor en `tokens.css` y la prueba te dice si sigue cumpliendo.
 
 ## Contraste mínimo (WCAG AA)
 
 - Texto normal ≥ 4.5:1; texto grande y componentes UI ≥ 3:1. Verificar cada par `foreground/background`, `muted/background`, `muted/surface`, `accent/background`, `accent-foreground/accent` **en ambos temas**.
 - Estado de foco siempre visible con `outline` en `accent`.
 
-## Implementación
+## Implementación (hecha en `src/styles/tokens.css`)
 
 ```css
 /* src/styles/tokens.css */

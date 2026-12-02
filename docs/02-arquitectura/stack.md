@@ -50,4 +50,8 @@ Principio: **se instala una librería cuando existe una necesidad concreta**, no
 | 2026-12-01 | `@types/node` | 24.x | Alinear con Node 24 y con el peer de Vitest (create-next-app instalaba 20) |
 | 2026-12-01 | `prettier`, `prettier-plugin-tailwindcss` | 3.10.1 / 0.8.1 | Formato |
 | 2026-12-01 | `eslint-plugin-boundaries`, `eslint-import-resolver-typescript` | 7.4.5 / 4.4.5 | Reglas de capas; el resolver permite entender el alias `@/*` |
+| 2026-12-01 | `next-intl` | 4.16.2 | Idiomas es/en, rutas `[locale]`, claves tipadas (fase 2). Sus scripts `@parcel/watcher` y `@swc/core` no se ejecutan |
+| 2026-12-01 | `next-themes` | 0.4.6 | Tema claro/oscuro/sistema con clase `dark` y sin parpadeo (fase 2) |
+| 2026-12-01 | `lucide-react` | 1.84.0 | Única familia de iconos (fase 2) |
+| 2026-12-01 | `clsx`, `tailwind-merge` | 2.1.1 / 3.7.2 | Utilidad `cn()` (fase 2). Sin `class-variance-authority`: [ADR-0009](../06-decisiones/0009-componentes-base-propios.md) |
 | 2026-12-01 | `vitest`, `@vitejs/plugin-react`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom` | 5.1.2 / 6.3.0 / 31.0.1 / 16.3.3 / 8.0.0 | Pruebas unitarias y de componentes |

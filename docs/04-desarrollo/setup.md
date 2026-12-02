@@ -35,10 +35,10 @@ Después (hecho en la fase 1):
 ## Dependencias por fase
 
 ```bash
-# Fase 2 — idiomas, temas y design system
+# Fase 2 — idiomas, temas y design system (HECHO: next-intl 4.16.2, next-themes 0.4.6,
+# lucide-react 1.84.0, clsx 2.1.1, tailwind-merge 3.7.2)
 pnpm add next-intl next-themes lucide-react clsx tailwind-merge
-pnpm dlx shadcn@latest init
-pnpm dlx shadcn@latest add button card
+# shadcn init NO se ejecuta aquí: se pospone a la fase 4 (ADR-0009)
 
 # Fase 4 — animaciones
 pnpm add motion
@@ -56,6 +56,10 @@ pnpm add @upstash/ratelimit @upstash/redis
 ```
 
 Cada paquete instalado se anota en [stack.md](../02-arquitectura/stack.md).
+
+## Scripts de instalación bloqueados (pnpm 12)
+
+pnpm 12 **no ejecuta scripts de instalación** de dependencias sin aprobación explícita y `pnpm add` falla con `ERR_PNPM_IGNORED_BUILDS` si aparece uno nuevo. La decisión se registra en `pnpm-workspace.yaml` (`allowBuilds`): `sharp`, `unrs-resolver`, `@parcel/watcher` y `@swc/core` están en `false` (traen binarios precompilados y todo funciona sin sus scripts, verificado con `build` y las pruebas). Un paquete nuevo con script se evalúa uno a uno; no se usa `pnpm approve-builds` a ciegas.
 
 ## Variables de entorno
 

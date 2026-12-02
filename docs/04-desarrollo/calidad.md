@@ -27,9 +27,10 @@ Una regla que solo está escrita se rompe. Estas se **verifican con herramientas
 
 ## Textos y claves de traducción
 
-Script `scripts/check-messages.ts` (se crea en la fase 2, junto con `messages/`; se añade a CI entonces):
-- Mismas claves en `messages/es.json` y `messages/en.json`.
-- Ninguna cadena vacía.
+`src/i18n/messages.test.ts` y `src/content/site.test.ts` (parte de `pnpm test`; `pnpm check:i18n` ejecuta solo esos):
+- Mismas claves en `messages/es.json` y `messages/en.json`, sin cadenas vacías y con los mismos marcadores `{x}`.
+- Cada elemento de `NAV_ITEMS` tiene su texto en los dos idiomas.
+- Las claves están tipadas (`src/i18n/global.d.ts`).
 
 ## Formato
 
@@ -43,9 +44,9 @@ Prettier con `prettier-plugin-tailwindcss` (ordena clases). Se ejecuta en pre-co
 | `pnpm build` | Build de producción |
 | `pnpm lint` | ESLint (incluye fronteras) |
 | `pnpm typecheck` | `next typegen && tsc --noEmit` (Next 16 genera tipos globales como `LayoutProps`; sin `typegen`, el typecheck falla en un checkout limpio) |
-| `pnpm test` | Vitest (`--passWithNoTests` hasta que existan pruebas) |
+| `pnpm test` | Vitest: 32 pruebas (paridad de idiomas, contraste de temas, selector de tema, contenido) |
 | `pnpm test:e2e` | Playwright |
-| `pnpm check:i18n` | Compara `es.json` y `en.json` (fase 2) |
+| `pnpm check:i18n` | Solo las pruebas de paridad es/en y de contenido |
 | `pnpm format` | Prettier |
 
 ## Dependencias

@@ -28,3 +28,5 @@ Cada decisión importante se escribe aquí en pocas líneas, **para que nadie (p
 | [0006](0006-motion-por-defecto.md) | Motion por defecto; GSAP condicional | Aceptada |
 | [0007](0007-reglas-con-lint.md) | Reglas de arquitectura verificadas con lint | Aceptada |
 | [0008](0008-fuentes-visuales-y-motores.md) | Fuentes visuales y motores de animación | Aceptada |
+| [0009](0009-componentes-base-propios.md) | Componentes base propios; shadcn solo como cliente de registros | Aceptada |
+| [0010](0010-404-global-bilingue.md) | 404 global bilingüe con `global-not-found` (experimental) | Aceptada, con riesgo |

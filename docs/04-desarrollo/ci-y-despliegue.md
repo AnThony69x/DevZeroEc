@@ -8,13 +8,12 @@ Archivo `.github/workflows/ci.yml`, en cada PR y push a `develop`/`main`:
 2. `pnpm install --frozen-lockfile`
 3. `pnpm lint`
 4. `pnpm typecheck`
-5. `pnpm test`
+5. `pnpm test` (incluye la paridad es/en, el contraste de los temas y los componentes)
 6. `pnpm build`
 7. `pnpm audit --audit-level=high`
-8. (Fase 2) `pnpm check:i18n`
 9. (Fase 7) e2e con Playwright y Lighthouse CI.
 
-El workflow existe (`.github/workflows/ci.yml`) pero **aún no se ha ejecutado en GitHub**; las versiones de las acciones (`checkout`, `setup-node`, `pnpm/action-setup`) están por confirmar en su primera ejecución. Un PR no se mezcla si el CI falla. Proteger `main` y `develop` en GitHub: PR obligatorio y CI verde.
+El workflow (`.github/workflows/ci.yml`) se ejecutó con éxito en GitHub (38 s, commit `87728a5`). Aviso conocido: `checkout@v4`, `setup-node@v4` y `pnpm/action-setup@v4` declaran Node 20 (en desuso) y GitHub las fuerza a Node 24; subirlas a versiones nuevas cuando existan. Un PR no se mezcla si el CI falla. Proteger `main` y `develop` en GitHub: PR obligatorio y CI verde.
 
 ## Entornos
 

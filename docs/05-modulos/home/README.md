@@ -16,7 +16,7 @@
 | 6 | `process-section` | `#proceso` | `content/process.ts` | Scroll reveal |
 | 7 | `cta-section` | `#contacto` | Llamada final a `/contact` | Magnetic button |
 
-Los anclas son en español o inglés según el idioma (vienen de i18n); la navbar los enlaza.
+Los anclas son **iguales en ambos idiomas** (`#services`, `#technologies`…, definidos en `src/content/site.ts`); lo que se traduce es el texto del enlace. La navbar ya los enlaza; los destinos llegan con las secciones (fase 3).
 
 ## Datos y textos
 

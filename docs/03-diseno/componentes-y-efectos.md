@@ -5,7 +5,8 @@
 ```
 components/
 ├── ui/
-│   ├── button.tsx            # shadcn, adaptado a tokens
+│   ├── button.tsx            # propio (ADR-0009): primary/outline/ghost, sm/md/lg; buttonStyles() para enlaces
+│   ├── card.tsx              # propio, con tokens
 │   ├── magnetic-button.tsx   # botón que sigue levemente al cursor
 │   ├── text-reveal.tsx       # texto que aparece al hacer scroll
 │   ├── code-text.tsx         # texto estilo código (mono + resaltado)

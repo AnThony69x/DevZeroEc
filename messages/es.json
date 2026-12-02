@@ -1,0 +1,43 @@
+{
+  "Meta": {
+    "title": "DevZeroEc",
+    "titleTemplate": "%s · DevZeroEc",
+    "description": "Diseñamos y desarrollamos soluciones tecnológicas para convertir ideas en productos digitales."
+  },
+  "Common": {
+    "skipToContent": "Saltar al contenido",
+    "mainNav": "Principal",
+    "menu": "Menú",
+    "theme": {
+      "label": "Tema",
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Oscuro"
+    },
+    "language": {
+      "label": "Idioma",
+      "es": "Español",
+      "en": "English"
+    }
+  },
+  "Nav": {
+    "services": "Servicios",
+    "technologies": "Tecnologías",
+    "projects": "Proyectos",
+    "process": "Proceso",
+    "contact": "Contacto"
+  },
+  "Footer": {
+    "subtitle": "Software Engineering · Digital Innovation",
+    "rights": "© {year} DevZeroEc. Todos los derechos reservados."
+  },
+  "Home": {
+    "title": "Sitio en construcción",
+    "text": "Pronto encontrarás aquí nuestros servicios y proyectos."
+  },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "text": "La página que buscas no existe o fue movida.",
+    "back": "Volver al inicio"
+  }
+}

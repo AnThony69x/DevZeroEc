@@ -16,12 +16,13 @@ Se avanza **fase por fase**. Marcar `[x]` al terminar cada tarea y anotar el ava
 - [ ] Protección de ramas `main` y `develop` (requiere decidir; ver BITACORA)
 
 ## Fase 2 — Fundaciones: idiomas, temas y design system
-- [ ] `next-intl`: rutas `[locale]`, `messages/es.json` y `en.json`, `check:i18n`
-- [ ] `next-themes` y `tokens.css` con tema claro y oscuro (contraste medido)
-- [ ] Fuentes con `next/font`
-- [ ] shadcn/ui init + `button`, `card`
-- [ ] `container`, `navbar`, `footer`, `theme-toggle`, `language-switcher`, `skip-link`
-- [ ] `src/content/site.ts`
+- [x] `next-intl`: rutas `[locale]`, `messages/es.json` y `en.json`, `check:i18n`
+- [x] `next-themes` y `tokens.css` con tema claro y oscuro (contraste medido y probado)
+- [x] Fuentes con `next/font`
+- [x] `button` y `card` propios con nuestros tokens (shadcn init se pospone a la fase 4: [ADR-0009](../06-decisiones/0009-componentes-base-propios.md))
+- [x] `container`, `navbar`, `footer`, `theme-toggle`, `language-switcher`, `skip-link`
+- [x] 404 real bilingüe ([ADR-0010](../06-decisiones/0010-404-global-bilingue.md))
+- [x] `src/content/site.ts`
 
 ## Fase 3 — Landing principal (estática)
 - [ ] Hero

@@ -8,18 +8,7 @@ description: Escribe pruebas de componentes React con Testing Library y Vitest e
 ## Estado del proyecto
 
 - Vitest 5.1.2, `jsdom`, `@testing-library/react` 16.3.3, `@testing-library/jest-dom` 8.0.0. Config en `vitest.config.ts`; pruebas junto al archivo (`x.test.tsx`). Estrategia general: `docs/04-desarrollo/testing.md`.
-- **Aún no hay archivo de preparación** (`setupFiles`). Antes de la primera prueba de componente hay que crearlo y registrarlo:
-
-```ts
-// src/test/setup.ts
-import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
-import { afterEach } from "vitest";
-
-afterEach(() => cleanup()); // Vitest no tiene globals activados: la limpieza es manual
-```
-
-y en `vitest.config.ts`: `test: { …, setupFiles: ["./src/test/setup.ts"] }`.
+- **Ya existe `src/test/setup.ts`** (registrado en `setupFiles`): carga `@testing-library/jest-dom/vitest`, limpia el DOM tras cada prueba (Vitest no activa `globals`) y define un `matchMedia` falso que jsdom no trae. Modelo de prueba real: `src/shared/presentation/components/layout/theme-toggle.test.tsx`. La configuración es `vitest.config.mts`.
 - `@testing-library/user-event` **no está instalado**. Usa `fireEvent`, o añádelo justificándolo en `docs/02-arquitectura/stack.md`.
 
 ## Procedimiento
