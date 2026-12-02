@@ -1,4 +1,10 @@
-import { Eye, Gauge, Layers, LifeBuoy, type LucideIcon } from "lucide-react";
+import {
+  Layers,
+  LifeBuoy,
+  Sparkles,
+  Target,
+  type LucideIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { REASONS, type ReasonIcon } from "@/modules/home/data";
 import { Reveal } from "@/shared/components/animations/reveal";
@@ -7,9 +13,9 @@ import { Card } from "@/shared/components/ui/card";
 import { SectionHeading } from "@/shared/components/ui/section-heading";
 
 const ICONS = {
+  target: Target,
   layers: Layers,
-  eye: Eye,
-  gauge: Gauge,
+  sparkles: Sparkles,
   "life-buoy": LifeBuoy,
 } satisfies Record<ReasonIcon, LucideIcon>;
 

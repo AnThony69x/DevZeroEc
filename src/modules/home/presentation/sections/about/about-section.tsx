@@ -1,9 +1,4 @@
-import {
-  MessagesSquare,
-  Rocket,
-  ShieldCheck,
-  type LucideIcon,
-} from "lucide-react";
+import { Compass, Eye, Target, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { PRINCIPLES, type PrincipleIcon } from "@/modules/home/data";
 import { Reveal } from "@/shared/components/animations/reveal";
@@ -11,9 +6,9 @@ import { Section } from "@/shared/components/layout/section";
 import { SectionHeading } from "@/shared/components/ui/section-heading";
 
 const ICONS = {
-  "shield-check": ShieldCheck,
-  rocket: Rocket,
-  "messages-square": MessagesSquare,
+  target: Target,
+  eye: Eye,
+  compass: Compass,
 } satisfies Record<PrincipleIcon, LucideIcon>;
 
 export function AboutSection() {

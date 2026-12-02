@@ -1,8 +1,10 @@
-// Preguntas frecuentes. Texto: messages/*.json → Faq.items.<id>. CONTENIDO PROVISIONAL.
+// Preguntas frecuentes. Texto: messages/*.json → Faq.items.<id>. Las respuestas son compromisos comerciales.
 export const FAQ_IDS = [
-  "start",
+  "types",
+  "scratch",
+  "custom",
   "time",
   "price",
-  "ownership",
   "support",
+  "remote",
 ] as const;

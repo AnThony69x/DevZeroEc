@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { navItems, SITE } from "@/content/site";
+import { SERVICES } from "@/content/services";
+import {
+  CONTACT_CHANNELS,
+  contactChannels,
+  navItems,
+  SITE,
+} from "@/content/site";
 import { HAS_PROJECTS } from "@/modules/home";
 import { routing } from "@/i18n/routing";
 import { JsonLd } from "@/shared/components/seo/json-ld";
@@ -81,11 +87,14 @@ export default async function LocaleLayout({
   }));
   const mainLinks = links.filter((link) => link.id !== "contact");
   const meta = await getTranslations("Meta");
+  const services = await getTranslations("Services.items");
+  const channels = await getTranslations("Cta.channels");
 
   return (
     <html
       lang={locale}
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
@@ -97,7 +106,11 @@ export default async function LocaleLayout({
             <Navbar
               brand={SITE.name}
               items={mainLinks}
-              cta={{ href: "/contact", label: nav("quote") }}
+              cta={{
+                href: "/contact",
+                label: nav("quote"),
+                shortLabel: nav("quoteShort"),
+              }}
               navLabel={common("mainNav")}
               menuLabel={common("menu")}
               actions={
@@ -115,14 +128,29 @@ export default async function LocaleLayout({
               columns={[
                 { title: footer("explore"), links: mainLinks },
                 {
+                  title: footer("services"),
+                  links: SERVICES.map(({ slug }) => ({
+                    href: `/services#${slug}`,
+                    label: services(`${slug}.title`),
+                  })),
+                },
+                {
                   title: footer("more"),
                   links: [
                     { href: "/contact", label: nav("contact") },
                     { href: "/privacy", label: footer("privacy") },
+                    ...contactChannels(CONTACT_CHANNELS).map(
+                      ({ id, href }) => ({
+                        href,
+                        label: channels(id),
+                      }),
+                    ),
                   ],
                 },
               ]}
               subtitle={footer("subtitle")}
+              description={footer("description")}
+              location={footer("location")}
               rights={footer("rights", { year })}
             />
           </ThemeProvider>

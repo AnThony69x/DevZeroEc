@@ -18,7 +18,7 @@ const renderNavbar = () =>
       ]}
       navLabel="Main"
       menuLabel="Menu"
-      cta={{ href: "/contact", label: "Get a quote" }}
+      cta={{ href: "/contact", label: "Get a quote", shortLabel: "Quote" }}
     />,
   );
 

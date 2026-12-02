@@ -109,7 +109,34 @@
 }
 
 /* ── Movimiento reducido: todo estático y visible ───────────────────────────── */
+/* Barra transparente arriba del todo y con fondo al bajar, solo CSS. Sin soporte, se queda con fondo. */
+@supports (animation-timeline: scroll()) {
+  .navbar-scroll {
+    animation: navbar-solid linear both;
+    animation-timeline: scroll();
+    animation-range: 0 96px;
+  }
+}
+
+@keyframes navbar-solid {
+  from {
+    background-color: transparent;
+    border-color: transparent;
+  }
+}
+
+/* Desplazamiento suave a las anclas, solo si no se pidió menos movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .navbar-scroll {
+    animation: none;
+  }
+
   [data-reveal],
   [data-reveal="hidden"] {
     transition: none;

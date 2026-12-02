@@ -14,7 +14,7 @@ Métrica principal: solicitudes de contacto enviadas.
 
 ## Mensaje
 
-- **Tagline:** *We build what's next.* (en) · *Construimos lo que viene.* (es)
+- **Tagline:** *Transformamos ideas en soluciones digitales.* (es) · *We turn ideas into digital solutions.* (en)
 - **Subtítulo:** SOFTWARE ENGINEERING · DIGITAL INNOVATION
 - **Propuesta:** Diseñamos y desarrollamos soluciones tecnológicas para convertir ideas en productos digitales.
 
@@ -24,7 +24,7 @@ Métrica principal: solicitudes de contacto enviadas.
 | --- | --- | --- |
 | Idioma | ✅ **Decidido:** español (por defecto) e inglés, ver [ADR-0003](../06-decisiones/0003-i18n-next-intl.md) | Resuelto |
 | Tema | ✅ **Decidido:** claro, oscuro y sistema, ver [ADR-0004](../06-decisiones/0004-temas-con-tokens-semanticos.md) | Resuelto |
-| Lema en español | Traducido provisionalmente a "Construimos lo que viene."; confirmar el texto definitivo | Provisional |
+| Lema | Adoptado: «Transformamos ideas en soluciones digitales.» | Decidido |
 | Palabras clave SEO | Términos por los que queremos aparecer ([seo.md](../02-arquitectura/seo.md)) | TBD |
 | Analítica | ¿Se usará (Vercel Analytics, Plausible…)? Implica aviso de privacidad | TBD |
 | Páginas legales | Política de privacidad / aviso (el formulario recoge datos personales) | TBD |

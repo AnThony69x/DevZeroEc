@@ -25,10 +25,10 @@ function renderLanding(locale: "es" | "en") {
       <HeroSection />
       <AboutSection />
       <ServicesSection />
-      <WhyUsSection />
       <TechnologiesSection />
       <ProjectsSection />
       <ProcessSection />
+      <WhyUsSection />
       <FaqSection />
       <CtaSection />
     </NextIntlClientProvider>,
@@ -40,13 +40,14 @@ describe("landing", () => {
     renderLanding("es");
     const h1 = screen.getAllByRole("heading", { level: 1 });
     expect(h1).toHaveLength(1);
-    expect(h1[0]).toHaveTextContent("Construimos lo que viene.");
+    expect(h1[0]).toHaveTextContent(
+      "Transformamos ideas en soluciones digitales.",
+    );
   });
 
-  it("el lema y la línea superior del Hero están traducidos en los dos idiomas", () => {
+  it("el lema del Hero está traducido en los dos idiomas", () => {
     expect(es.Hero.title).not.toBe(en.Hero.title);
-    expect(es.Hero.eyebrow).not.toBe(en.Hero.eyebrow);
-    expect(en.Hero.title).toContain("We build");
+    expect(en.Hero.title).toContain("We turn");
   });
 
   it("los títulos de sección (h2) siguen el idioma activo", () => {
@@ -55,11 +56,12 @@ describe("landing", () => {
       .getAllByRole("heading", { level: 2 })
       .map((h) => h.textContent);
     expect(titulos).toEqual([
-      "Quiénes somos",
-      "Servicios",
-      "Por qué nosotros",
-      "Nuestro stack tecnológico",
-      "Cómo trabajamos",
+      "Más que desarrollar software, creamos soluciones con propósito.",
+      "Tecnología diseñada para resolver desafíos reales.",
+      "Construimos con tecnologías modernas.",
+      "Ideas que se convierten en productos digitales.",
+      "De la idea al producto, paso a paso.",
+      "No solo escribimos código. Construimos soluciones.",
       "Preguntas frecuentes",
       "¿Tienes una idea? Hagámosla realidad.",
     ]);
@@ -70,11 +72,12 @@ describe("landing", () => {
     expect(
       screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent),
     ).toEqual([
-      "About us",
-      "Services",
-      "Why us",
-      "Our technology stack",
-      "How we work",
+      "More than building software, we create solutions with purpose.",
+      "Technology designed to solve real challenges.",
+      "We build with modern technologies.",
+      "Ideas that become digital products.",
+      "From idea to product, step by step.",
+      "We don't just write code. We build solutions.",
       "Frequently asked questions",
       "Have an idea? Let's make it real.",
     ]);
@@ -98,9 +101,9 @@ describe("landing", () => {
   it("cada sección está nombrada por su encabezado", () => {
     renderLanding("es");
     for (const name of [
-      "Quiénes somos",
-      "Servicios",
-      "Nuestro stack tecnológico",
+      "Más que desarrollar software, creamos soluciones con propósito.",
+      "Tecnología diseñada para resolver desafíos reales.",
+      "Construimos con tecnologías modernas.",
     ]) {
       expect(screen.getByRole("region", { name })).toBeInTheDocument();
     }
@@ -108,7 +111,9 @@ describe("landing", () => {
 
   it("muestra todos los servicios, cada uno con título y resumen", () => {
     renderLanding("es");
-    const region = screen.getByRole("region", { name: "Servicios" });
+    const region = screen.getByRole("region", {
+      name: "Tecnología diseñada para resolver desafíos reales.",
+    });
     const items = within(region).getAllByRole("listitem");
     expect(items).toHaveLength(SERVICES.length);
     for (const item of items) {
@@ -118,8 +123,10 @@ describe("landing", () => {
 
   it("los pasos del proceso forman una lista ordenada", () => {
     renderLanding("es");
-    const region = screen.getByRole("region", { name: "Cómo trabajamos" });
-    expect(within(region).getAllByRole("listitem")).toHaveLength(4);
+    const region = screen.getByRole("region", {
+      name: "De la idea al producto, paso a paso.",
+    });
+    expect(within(region).getAllByRole("listitem")).toHaveLength(6);
     expect(region.querySelector("ol")).not.toBeNull();
   });
 
@@ -142,9 +149,13 @@ describe("landing", () => {
     }
   });
 
-  it("no hay sección de proyectos mientras no haya proyectos reales", () => {
-    const { container } = renderLanding("es");
-    expect(container.querySelector("#projects")).toBeNull();
+  it("el proyecto mostrado se presenta como propio, no como de un cliente", () => {
+    renderLanding("es");
+    const region = screen.getByRole("region", {
+      name: "Ideas que se convierten en productos digitales.",
+    });
+    expect(within(region).getByText("Proyecto propio")).toBeVisible();
+    expect(PROJECTS.every((project) => project.kind === "own")).toBe(true);
   });
 
   it("la terminal del Hero es decorativa y no entra en el árbol de accesibilidad", () => {

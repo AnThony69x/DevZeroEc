@@ -19,6 +19,22 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-02 · Corrección: aviso de React por el `<script>` del tema
+
+- **Qué se hizo:** en la consola aparecía «Encountered a script tag while rendering React component» desde `ThemeProvider`. Causa: al volver a pintarse el layout en el navegador (p. ej. al cambiar de idioma), `next-themes` crea su `<script>` anti-parpadeo en el cliente y React 19 avisa. En el cliente se marca ahora como `type="application/json"` (`scriptProps`); en el HTML del servidor sigue siendo ejecutable.
+- **Archivos / módulos:** `shared/providers/theme-provider/{theme-provider.tsx,theme-provider.test.tsx}`.
+- **Verificado:** la prueba nueva reproducía el aviso y falló antes de la corrección; después `pnpm test` ✅ (235) · `pnpm lint` ✅ · `pnpm typecheck` ✅ · `next dev` en Chrome real: carga y tres cambios de idioma sin errores de consola, tema aplicado. No se repitió `pnpm build` tras este cambio.
+- **Commit:** `<hash>` (pendiente de permiso)
+
+## 2026-12-02 · Contenido comercial de la landing
+
+- **Qué se hizo:** textos es/en reescritos con la narrativa de software factory (Hero con destacados y línea de marca; Nosotros con misión, visión y enfoque; 6 servicios con número y etiquetas: web, móvil, a medida, IA y datos, cloud y DevOps, UI/UX; stack ampliado; proyecto propio; proceso de 6 pasos; 4 pilares; 7 preguntas; CTA con nota; pie con descripción, servicios y «Ecuador»). Navbar: Inicio y Proyectos, botón «Hablemos de tu proyecto» (corto bajo `xl`), transparente arriba y con fondo al bajar (solo CSS) y desplazamiento suave sin movimiento reducido. Orden del inicio: Hero, Nosotros, Servicios, Tecnologías, Proyectos, Proceso, Por qué nosotros, Preguntas, CTA.
+- **Archivos / módulos:** `messages/*`, `content/{services,site}`, `modules/home/**` (nuevo `project-card`), navbar, footer, `animations.css`, `layout.tsx`, pruebas y documentación.
+- **Decisiones (del usuario):** publicar los 6 servicios y todo el stack (confirman que pueden entregarlo); en proyectos solo este sitio, como «Proyecto propio»; contacto solo por formulario, con `CONTACT_CHANNELS` vacío hasta tener datos; tecnologías como etiquetas, sin logotipos. No se publicó el proyecto de ejemplo del restaurante (no existe), ni cifras, testimonios, precios o 3D.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (234) · `pnpm build` ✅ · Chrome real: capturas en es oscuro 1280, en claro 1024 y es 390 sin desbordamiento; menú móvil; barra transparente arriba y sólida al bajar; ancla a proyectos desde otra página; enlace de servicio del pie; 6 tipos de proyecto en el formulario; sin errores de consola · JS inicial 198,2 kB gzip.
+- **Pendiente / riesgos:** confirmar misión y visión y los compromisos publicados (FAQ, «sin compromiso inicial», soporte); datos de WhatsApp, correo y LinkedIn; logo; revisión legal de privacidad; la tarjeta del proyecto propio no tiene enlace (no hay URL pública todavía).
+- **Commit:** `<hash>` (pendiente de permiso)
+
 ## 2026-12-02 · Fase 7: diseño base y páginas
 
 - **Qué se hizo:** páginas `/services`, `/about` y `/privacy` (es/en); en el inicio, secciones «Por qué nosotros» y preguntas frecuentes (`<details>`) y enlace a todos los servicios; navbar con página activa, botón «Cotizar», corte a `lg` y menú móvil que se cierra al navegar; footer con columnas de enlaces; `PageHeader` común (contacto incluido); `pageMetadata()` y sitemap con 5 rutas × 2 idiomas.
@@ -26,7 +42,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** [ADR-0013](docs/06-decisiones/0013-sitio-multipagina.md) sustituye al 0002. Nosotros no tiene módulo: compone secciones de `home`. Sin proyectos inventados. Todo en la rama `feature/contacto`, sin crear ramas nuevas (pedido del usuario).
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (222) · `pnpm build` ✅ · `next start`: 200, una `<h1>`, título e imagen Open Graph en las páginas probadas, sitemap con 10 URL · Chrome real: capturas en claro y oscuro, escritorio, 800 px y móvil sin desbordamiento; navegación sin recarga, ancla desde otra página, FAQ, pie a privacidad, cambio de idioma, menú móvil y sin errores de consola (9/9) · JS inicial del inicio 198,2 kB gzip.
 - **Pendiente / riesgos:** textos de las páginas nuevas supuestos (las respuestas del FAQ comprometen comercialmente); privacidad es un borrador sin revisión legal; página de Proyectos sin datos; sin logo ni referencias de diseño, el refinamiento visual fue limitado; no se repitió la batería anterior de 37 comprobaciones de efectos (el guion temporal se perdió).
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `22463f9`
 
 ## 2026-12-02 · Fase 7 nueva en el roadmap: diseño y páginas
 

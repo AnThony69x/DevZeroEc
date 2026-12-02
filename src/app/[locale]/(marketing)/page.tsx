@@ -25,10 +25,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <HeroSection />
       <AboutSection />
       <ServicesSection />
-      <WhyUsSection />
       <TechnologiesSection />
       <ProjectsSection />
       <ProcessSection />
+      <WhyUsSection />
       <FaqSection />
       <CtaSection />
     </>

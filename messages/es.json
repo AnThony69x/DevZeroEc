@@ -2,8 +2,8 @@
   "Meta": {
     "title": "DevZeroEc",
     "titleTemplate": "%s · DevZeroEc",
-    "description": "Diseñamos y desarrollamos soluciones tecnológicas para convertir ideas en productos digitales.",
-    "tagline": "Construimos lo que viene.",
+    "description": "Software factory en Ecuador: software a medida, aplicaciones web y móviles, IA, cloud y diseño UI/UX.",
+    "tagline": "Transformamos ideas en soluciones digitales.",
     "ogAlt": "DevZeroEc: fábrica de software"
   },
   "Common": {
@@ -27,70 +27,82 @@
     "services": "Servicios",
     "technologies": "Tecnologías",
     "projects": "Proyectos",
-    "process": "Proceso",
     "contact": "Contacto",
-    "faq": "Preguntas",
-    "quote": "Cotizar"
+    "quote": "Hablemos de tu proyecto",
+    "home": "Inicio",
+    "quoteShort": "Hablemos"
   },
   "Hero": {
-    "eyebrow": "Ingeniería de software · Innovación digital",
-    "title": "Construimos <accent>lo que viene.</accent>",
-    "text": "Diseñamos y desarrollamos soluciones tecnológicas para convertir ideas en productos digitales.",
-    "primary": "Cotiza tu proyecto",
-    "secondary": "Ver servicios"
+    "eyebrow": "Software factory · Ecuador",
+    "title": "Transformamos ideas en <accent>soluciones digitales.</accent>",
+    "text": "Diseñamos y desarrollamos software a medida para impulsar negocios, optimizar procesos y crear experiencias digitales.",
+    "highlights": {
+      "web": "Desarrollo web",
+      "mobile": "Aplicaciones móviles",
+      "business": "Soluciones empresariales"
+    },
+    "primary": "Iniciar un proyecto",
+    "secondary": "Ver servicios",
+    "disciplines": "Design · Development · Innovation"
   },
   "About": {
-    "title": "Quiénes somos",
-    "text": "Somos un equipo de ingenieros de software que convierte ideas en productos digitales. Trabajamos de forma cercana, iterativa y transparente, desde la primera conversación hasta la puesta en producción.",
+    "title": "Más que desarrollar software, creamos soluciones con propósito.",
+    "text": "En DevZeroEc somos una Software Factory enfocada en diseñar y desarrollar soluciones tecnológicas que responden a necesidades reales. Combinamos ingeniería de software, creatividad e innovación para convertir ideas en productos digitales funcionales, escalables y centrados en las personas.",
     "principles": {
-      "quality": {
-        "title": "Código limpio",
-        "text": "Arquitectura clara y pruebas, para que el producto sea fácil de mantener."
+      "mission": {
+        "title": "Nuestra misión",
+        "text": "Convertir necesidades reales en soluciones tecnológicas útiles y bien construidas."
       },
-      "delivery": {
-        "title": "Entregas iterativas",
-        "text": "Avances visibles en ciclos cortos, con tu opinión en cada paso."
+      "vision": {
+        "title": "Nuestra visión",
+        "text": "Ser un aliado tecnológico de confianza para negocios y emprendimientos desde Ecuador."
       },
-      "communication": {
-        "title": "Comunicación directa",
-        "text": "Hablamos claro y con frecuencia, sin tecnicismos innecesarios."
+      "approach": {
+        "title": "Nuestro enfoque",
+        "text": "Entender primero el problema, trabajar en ciclos cortos y comunicar con claridad."
       }
     }
   },
   "Services": {
-    "title": "Servicios",
-    "text": "Todo lo necesario para llevar tu idea de la pantalla a producción.",
+    "title": "Tecnología diseñada para resolver desafíos reales.",
+    "text": "Desde un sitio web hasta un sistema completo para tu empresa.",
+    "more": "Ver todos los servicios",
     "items": {
       "web": {
         "title": "Desarrollo web",
-        "summary": "Sitios y aplicaciones web rápidos, accesibles y escalables."
+        "summary": "Sitios web, plataformas digitales, dashboards y aplicaciones web a medida.",
+        "tags": "Websites · Web Apps · E-commerce · Dashboards"
       },
       "mobile": {
-        "title": "Apps móviles",
-        "summary": "Aplicaciones para iOS y Android pensadas para tus usuarios."
+        "title": "Desarrollo móvil",
+        "summary": "Aplicaciones móviles intuitivas y funcionales para Android e iOS.",
+        "tags": "Android · iOS · Cross-platform"
       },
       "custom": {
         "title": "Software a medida",
-        "summary": "Sistemas internos y plataformas adaptados a tu operación."
+        "summary": "Sistemas empresariales que automatizan procesos y mejoran la gestión de negocios.",
+        "tags": "ERP · CRM · Gestión · Automatización"
       },
-      "integrations": {
-        "title": "Integraciones y APIs",
-        "summary": "Conectamos tus sistemas y servicios para que trabajen juntos."
+      "ai": {
+        "title": "Inteligencia artificial y datos",
+        "summary": "Integración de IA, análisis de datos y automatización inteligente para decidir mejor.",
+        "tags": "AI Integration · Data Analytics · Machine Learning"
+      },
+      "cloud": {
+        "title": "Cloud y DevOps",
+        "summary": "Despliegue, infraestructura, integración continua y mantenimiento de aplicaciones.",
+        "tags": "Cloud · Docker · CI/CD · Deployment"
       },
       "design": {
         "title": "Diseño UI/UX",
-        "summary": "Interfaces claras y atractivas, validadas con usuarios reales."
-      },
-      "consulting": {
-        "title": "Consultoría técnica",
-        "summary": "Arquitectura, revisión de código y acompañamiento a tu equipo."
+        "summary": "Interfaces modernas y experiencias digitales intuitivas, accesibles y atractivas.",
+        "tags": "Research · Prototyping · Design Systems"
       }
-    },
-    "more": "Ver todos los servicios"
+    }
   },
   "Technologies": {
-    "title": "Nuestro stack tecnológico",
-    "text": "Aprovechamos tecnologías modernas para construir soluciones digitales escalables, seguras y de alto rendimiento.",
+    "title": "Construimos con tecnologías modernas.",
+    "text": "Seleccionamos herramientas según las necesidades de cada proyecto, priorizando rendimiento, seguridad, escalabilidad y mantenibilidad.",
     "groups": {
       "frontend": {
         "title": "Frontend",
@@ -123,43 +135,77 @@
     }
   },
   "Projects": {
-    "title": "Proyectos",
-    "text": "Una selección de lo que hemos construido.",
-    "items": {}
+    "title": "Ideas que se convierten en productos digitales.",
+    "text": "Ejemplos reales de lo que construimos.",
+    "problem": "Problema que resuelve",
+    "technologies": "Tecnologías utilizadas",
+    "visit": "Ver proyecto",
+    "kinds": {
+      "own": "Proyecto propio",
+      "academic": "Proyecto académico",
+      "experiment": "Experimental",
+      "client": "Para un cliente"
+    },
+    "items": {
+      "devzeroec": {
+        "category": "Sitio web corporativo",
+        "title": "Web de DevZeroEc",
+        "summary": "Este mismo sitio: en dos idiomas, con tema claro y oscuro y formulario de contacto.",
+        "problem": "Presentar nuestros servicios con claridad y recibir solicitudes de proyectos."
+      }
+    }
   },
   "Process": {
-    "title": "Cómo trabajamos",
-    "text": "Un proceso claro, de la idea a producción.",
+    "title": "De la idea al producto, paso a paso.",
+    "text": "Esto es lo que pasa cuando trabajas con nosotros.",
     "steps": {
       "discover": {
         "title": "Descubrimiento",
-        "text": "Entendemos tu negocio, tus usuarios y los objetivos del proyecto."
+        "text": "Entendemos el negocio, sus necesidades, objetivos y problemas."
       },
       "design": {
-        "title": "Diseño",
-        "text": "Definimos la solución, la arquitectura y la experiencia de usuario."
+        "title": "Planificación y diseño",
+        "text": "Definimos los requisitos, la arquitectura y la experiencia de usuario."
       },
       "build": {
         "title": "Desarrollo",
-        "text": "Construimos en ciclos cortos, con revisiones y pruebas continuas."
+        "text": "Construimos la solución con procesos de ingeniería y buenas prácticas."
+      },
+      "test": {
+        "title": "Pruebas",
+        "text": "Validamos funcionalidad, rendimiento, seguridad y experiencia de usuario."
       },
       "launch": {
-        "title": "Lanzamiento y soporte",
-        "text": "Publicamos, medimos y seguimos mejorando contigo."
+        "title": "Lanzamiento",
+        "text": "Publicamos el producto y preparamos su entorno de producción."
+      },
+      "evolve": {
+        "title": "Evolución",
+        "text": "Ofrecemos mantenimiento, mejoras y acompañamiento tecnológico."
       }
     }
   },
   "Cta": {
+    "eyebrow": "Construyamos algo grande",
     "title": "¿Tienes una idea? Hagámosla realidad.",
-    "text": "Cuéntanos sobre tu proyecto y te responderemos con una propuesta.",
-    "button": "Solicitar cotización"
+    "text": "Cuéntanos qué necesitas. Estamos listos para ayudarte a convertir tu próximo desafío en una solución digital.",
+    "button": "Iniciar una conversación",
+    "note": "Respuesta personalizada · Sin compromiso inicial",
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "email": "Correo",
+      "linkedin": "LinkedIn"
+    }
   },
   "Footer": {
     "subtitle": "Software Engineering · Digital Innovation",
     "rights": "© {year} DevZeroEc. Todos los derechos reservados.",
     "explore": "Explorar",
     "more": "Más",
-    "privacy": "Privacidad"
+    "privacy": "Privacidad",
+    "description": "Software factory que diseña y desarrolla soluciones digitales a medida.",
+    "location": "Ecuador",
+    "services": "Servicios"
   },
   "NotFound": {
     "title": "Página no encontrada",
@@ -175,11 +221,11 @@
       "name": "Nombre",
       "email": "Correo electrónico",
       "company": "Empresa",
-      "service": "Servicio de interés",
+      "service": "Tipo de proyecto",
       "message": "Mensaje"
     },
     "optional": "opcional",
-    "servicePlaceholder": "Selecciona un servicio",
+    "servicePlaceholder": "Selecciona un tipo de proyecto",
     "submit": "Enviar solicitud",
     "sending": "Enviando…",
     "success": {
@@ -200,7 +246,7 @@
         "tooLong": "El nombre de la empresa es demasiado largo (máximo 100 caracteres)."
       },
       "service": {
-        "invalid": "Selecciona un servicio de la lista."
+        "invalid": "Selecciona una opción de la lista."
       },
       "message": {
         "required": "Cuéntanos sobre tu proyecto.",
@@ -214,105 +260,113 @@
     }
   },
   "WhyUs": {
-    "title": "Por qué nosotros",
-    "text": "Cómo nos gusta trabajar.",
+    "title": "No solo escribimos código. Construimos soluciones.",
+    "text": "Lo que puedes esperar de nosotros.",
     "reasons": {
-      "architecture": {
-        "title": "Código que se puede mantener",
-        "text": "Arquitectura clara y modular para que el producto pueda crecer."
+      "personal": {
+        "title": "Enfoque personalizado",
+        "text": "Cada proyecto parte de las necesidades reales de tu negocio."
       },
-      "transparency": {
-        "title": "Transparencia",
-        "text": "Sabes en qué estamos, qué sigue y por qué."
+      "quality": {
+        "title": "Ingeniería de calidad",
+        "text": "Código mantenible, arquitectura clara y buenas prácticas."
       },
-      "performance": {
-        "title": "Rendimiento y accesibilidad",
-        "text": "Interfaces rápidas y usables por todas las personas."
+      "modern": {
+        "title": "Tecnología actual",
+        "text": "Herramientas modernas y soluciones preparadas para evolucionar."
       },
       "support": {
-        "title": "Acompañamiento",
-        "text": "Seguimos disponibles después de publicar."
+        "title": "Acompañamiento continuo",
+        "text": "Comunicación y soporte durante el ciclo de vida del proyecto."
       }
     }
   },
   "Faq": {
     "title": "Preguntas frecuentes",
     "items": {
-      "start": {
-        "question": "¿Cómo empieza un proyecto?",
-        "answer": "Con una conversación para entender tu idea y tu objetivo. A partir de ahí preparamos una propuesta."
+      "types": {
+        "question": "¿Qué tipo de proyectos desarrolla DevZeroEc?",
+        "answer": "Sitios y aplicaciones web, aplicaciones móviles, sistemas empresariales, integraciones de IA y datos, infraestructura en la nube y diseño UI/UX."
+      },
+      "scratch": {
+        "question": "¿Trabajan con proyectos desde cero?",
+        "answer": "Sí. Podemos partir de una idea y ayudarte a definirla antes de construir."
+      },
+      "custom": {
+        "question": "¿Pueden desarrollar software personalizado para mi empresa?",
+        "answer": "Sí. Diseñamos la solución según tus procesos."
       },
       "time": {
-        "question": "¿Cuánto tarda?",
+        "question": "¿Cuánto tiempo toma desarrollar una aplicación?",
         "answer": "Depende del alcance. En la propuesta indicamos etapas y plazos estimados."
       },
       "price": {
-        "question": "¿Cuánto cuesta?",
-        "answer": "Cada proyecto se cotiza según lo que necesita. Cuéntanos el tuyo y te respondemos con una propuesta."
-      },
-      "ownership": {
-        "question": "¿De quién es el código?",
-        "answer": "Se define por escrito en la propuesta antes de empezar."
+        "question": "¿Cómo se determina el costo de un proyecto?",
+        "answer": "Según el alcance, la complejidad y los plazos. Cada proyecto se cotiza a medida."
       },
       "support": {
-        "question": "¿Dan soporte después de publicar?",
-        "answer": "Sí, se puede acordar mantenimiento y mejoras posteriores."
+        "question": "¿Ofrecen mantenimiento y soporte después del lanzamiento?",
+        "answer": "Sí, podemos acordar mantenimiento, mejoras y soporte."
+      },
+      "remote": {
+        "question": "¿Pueden trabajar con empresas de otras ciudades o países?",
+        "answer": "Sí, podemos trabajar de forma remota y coordinar por videollamada y mensajes."
       }
     }
   },
   "ServicesPage": {
     "metaTitle": "Servicios",
-    "metaDescription": "Desarrollo web, móvil y a medida, integraciones, diseño y consultoría de software.",
+    "metaDescription": "Desarrollo web y móvil, software a medida, IA y datos, cloud, DevOps y diseño UI/UX.",
     "title": "Servicios",
     "text": "Lo que podemos construir contigo.",
     "quote": "Cotizar",
     "items": {
       "web": {
-        "detail": "Sitios y aplicaciones web pensados para tu negocio, rápidos y fáciles de usar.",
+        "detail": "Sitios web, plataformas digitales, dashboards y aplicaciones web a medida.",
         "points": {
-          "p1": "Diseño adaptable a móvil y escritorio",
-          "p2": "Buenas prácticas de SEO y rendimiento",
-          "p3": "Panel o integraciones según se necesite"
+          "p1": "Sitios y tiendas en línea",
+          "p2": "Plataformas y paneles de control",
+          "p3": "Rendimiento, SEO y diseño adaptable"
         }
       },
       "mobile": {
-        "detail": "Aplicaciones móviles para llegar a tus usuarios donde están.",
+        "detail": "Aplicaciones móviles intuitivas y funcionales para Android e iOS.",
         "points": {
-          "p1": "Android e iOS",
+          "p1": "Aplicaciones multiplataforma",
           "p2": "Interfaz clara y consistente",
-          "p3": "Publicación en las tiendas"
+          "p3": "Preparación para las tiendas"
         }
       },
       "custom": {
-        "detail": "Software hecho a la medida de tus procesos.",
+        "detail": "Sistemas empresariales que automatizan procesos y mejoran la gestión de negocios.",
         "points": {
-          "p1": "Levantamiento de necesidades",
-          "p2": "Entregas por etapas",
-          "p3": "Código documentado"
+          "p1": "Sistemas de gestión",
+          "p2": "Automatización de procesos",
+          "p3": "Integración con tus herramientas"
         }
       },
-      "integrations": {
-        "detail": "Conectamos tus sistemas para que la información fluya sin trabajo manual.",
+      "ai": {
+        "detail": "Integración de IA, análisis de datos y automatización inteligente para decidir mejor.",
         "points": {
-          "p1": "APIs y servicios de terceros",
-          "p2": "Automatización de tareas",
-          "p3": "Manejo cuidadoso de los datos"
+          "p1": "Integración de modelos de IA",
+          "p2": "Análisis y visualización de datos",
+          "p3": "Automatización inteligente"
+        }
+      },
+      "cloud": {
+        "detail": "Despliegue, infraestructura, integración continua y mantenimiento de aplicaciones.",
+        "points": {
+          "p1": "Infraestructura en la nube",
+          "p2": "Contenedores e integración continua",
+          "p3": "Mantenimiento y monitoreo"
         }
       },
       "design": {
-        "detail": "Diseño de experiencia e interfaz centrado en las personas.",
+        "detail": "Interfaces modernas y experiencias digitales intuitivas, accesibles y atractivas.",
         "points": {
-          "p1": "Prototipos antes de programar",
-          "p2": "Sistema visual coherente",
-          "p3": "Accesibilidad desde el inicio"
-        }
-      },
-      "consulting": {
-        "detail": "Orientación técnica para decidir con criterio.",
-        "points": {
-          "p1": "Revisión de arquitectura",
-          "p2": "Plan de mejora por prioridades",
-          "p3": "Acompañamiento al equipo"
+          "p1": "Investigación de usuarios",
+          "p2": "Prototipos antes de programar",
+          "p3": "Sistemas de diseño"
         }
       }
     }

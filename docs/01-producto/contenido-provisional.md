@@ -4,19 +4,20 @@ La fase 3 se construyó con **textos y datos provisionales** para poder ver y va
 
 ## Qué es provisional y dónde está
 
-| Pieza | Dónde vive | Qué es provisional | Qué lo desbloquea |
+| Pieza | Dónde vive | Estado | Qué falta confirmar |
 | --- | --- | --- | --- |
-| Lema del Hero | `messages/*.json` → `Hero.title` | Traducido: "We build what's next." (en) y "Construimos lo que viene." (es), igual que `Hero.eyebrow`. Texto provisional | Lema de marca definitivo |
-| Descripción del Hero | `Hero.text` | Es la descripción de `README.md`/metadatos | Revisión |
-| Botones del Hero y CTA | `Hero.primary/secondary`, `Cta.*` | Los textos; ambos llevan a `/contact`, que **no existe hasta la fase 6** | Fase 6 |
-| Quiénes somos | `About.*`, `src/modules/home/data/about/` | Párrafo y tres principios genéricos | Historia, misión y valores reales |
-| **Servicios** | `Services.items.*`, `src/content/services/` | **Los 6 servicios son un supuesto razonable de software factory** (web, apps, a medida, integraciones, UI/UX, consultoría) | **Lista real de servicios** |
-| Páginas nuevas | `WhyUs.*`, `Faq.*`, `ServicesPage.*`, `AboutPage.*` | Motivos, preguntas y respuestas, detalle de cada servicio (incluye Android/iOS y publicación en tiendas) e introducción de Nosotros: **textos supuestos** | Confirmar o reescribir; las respuestas del FAQ son compromisos comerciales |
-| Privacidad | `Privacy.*` | **Borrador**; el plazo de conservación está sin definir | Revisión legal (la web recoge datos personales) |
-| Tecnologías | `Technologies.*`, `src/modules/home/data/technologies/` | **Siete categorías (Frontend, Backend, Bases de datos, Móvil, Cloud y DevOps, IA y datos, Herramientas) con una selección inicial propuesta**: no está confirmado qué dominan o usan de verdad. No mostrar nada que no trabajen; si se quiere, distinguir «dominamos» de «usamos» | Lista real por categoría (y qué se muestra) |
-| Proceso | `Process.steps.*`, `src/modules/home/data/process/` | Cuatro pasos genéricos (descubrimiento, diseño, desarrollo, lanzamiento) | Proceso real de trabajo |
-| Terminal del Hero | `src/modules/home/data/terminal/` | Líneas decorativas | Se animará en la fase 4 |
-| Proyectos | `src/modules/home/data/projects/` | **Vacío a propósito**: la sección no se muestra y su enlace no aparece en la navegación | Proyectos reales |
+| Hero, Nosotros, proceso, «Por qué nosotros», CTA | `Hero.*`, `About.*`, `Process.*`, `WhyUs.*`, `Cta.*` | Texto comercial entregado por el equipo | **Compromisos publicados**: «Respuesta personalizada · Sin compromiso inicial» y «acompañamiento continuo» |
+| Misión, visión y enfoque | `About.principles.*` | **Redacción propuesta**, no entregada | Aprobar o reescribir |
+| Servicios y stack | `src/content/services/`, `src/modules/home/data/technologies/` | Confirmados por el equipo (los 6 servicios y todas las tecnologías) | Retirar lo que no se pueda entregar |
+| Detalle de servicios | `ServicesPage.items.*` | Puntos redactados a partir de la propuesta | Revisar |
+| Preguntas frecuentes | `Faq.*` | Respuestas redactadas | **Son compromisos**: soporte tras el lanzamiento y trabajo remoto con otras ciudades o países |
+| Proyectos | `src/modules/home/data/projects/` | Solo este sitio, como «Proyecto propio» | Añadir proyectos reales (propios, académicos o experimentales, indicando cuál) |
+| Contacto directo | `CONTACT_CHANNELS` en `src/content/site/` | **Vacío**: no se muestra | WhatsApp, correo y LinkedIn |
+| Privacidad | `Privacy.*` | **Borrador**; plazo de conservación sin definir | Revisión legal |
+| Terminal del Hero | `src/modules/home/data/terminal/` | Líneas decorativas | — |
+| Logo | — | No existe | Logotipo y favicon (claro y oscuro) |
+
+No se publican (no hay datos): cifras, testimonios, clientes, equipo, sectores ni precios.
 
 ## Cómo se sustituye
 

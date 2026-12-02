@@ -25,6 +25,8 @@ export function ServicesSection() {
           <Reveal as="li" key={slug} delay={(index % 3) * 90}>
             <ServiceCard
               icon={icon}
+              position={index + 1}
+              tags={t(`items.${slug}.tags`)}
               title={t(`items.${slug}.title`)}
               summary={t(`items.${slug}.summary`)}
             />

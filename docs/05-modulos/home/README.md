@@ -33,4 +33,4 @@ Los anclas son **iguales en ambos idiomas** (`#services`, `#technologies`…, de
 - Se lee y funciona sin JavaScript, con reduced motion, en claro y oscuro, en `es` y `en`.
 - Presupuesto de [rendimiento-y-accesibilidad.md](../../03-diseno/rendimiento-y-accesibilidad.md) cumplido.
 
-Desde la fase 7 el inicio añade `why-us` (`#why-us`, `data/why-us/`) y `faq` (`#faq`, `data/faq/`, `<details>` nativo), y el orden es: Hero, Nosotros, Servicios, Por qué nosotros, Tecnologías, Proyectos, Proceso, Preguntas, CTA.
+**Orden actual del inicio:** Hero, Nosotros, Servicios, Tecnologías, Proyectos, Proceso, Por qué nosotros, Preguntas, CTA. La sección de proyectos usa `ProjectCard` y declara la naturaleza de cada uno (propio, académico, experimental o de cliente).

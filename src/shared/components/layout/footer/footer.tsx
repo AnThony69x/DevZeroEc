@@ -9,15 +9,24 @@ interface FooterLink {
 interface FooterProps {
   brand: string;
   subtitle: string;
+  description: string;
+  location: string;
   rights: string;
   /** Columnas de enlaces, cada una con su título. */
   columns: readonly { title: string; links: readonly FooterLink[] }[];
 }
 
-export function Footer({ brand, subtitle, rights, columns }: FooterProps) {
+export function Footer({
+  brand,
+  subtitle,
+  description,
+  location,
+  rights,
+  columns,
+}: FooterProps) {
   return (
     <footer className="border-border bg-surface border-t">
-      <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+      <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <p className="font-display text-foreground text-lg font-semibold">
             {brand}
@@ -25,6 +34,8 @@ export function Footer({ brand, subtitle, rights, columns }: FooterProps) {
           <p className="text-muted mt-2 font-mono text-xs tracking-wide uppercase">
             {subtitle}
           </p>
+          <p className="text-muted mt-4 max-w-sm text-sm">{description}</p>
+          <p className="text-muted mt-3 text-sm">{location}</p>
         </div>
         {columns.map((column) => (
           <nav key={column.title} aria-label={column.title}>

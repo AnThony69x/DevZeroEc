@@ -42,7 +42,7 @@ describe("ContactForm", () => {
       "Name",
       "Email",
       "Company",
-      "Service of interest",
+      "Project type",
       "Message",
     ]) {
       expect(screen.getByLabelText(new RegExp(name))).toBeInTheDocument();

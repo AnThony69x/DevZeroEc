@@ -30,7 +30,7 @@ function read(messages: unknown, path: string): unknown {
 describe("content ↔ messages", () => {
   const casos: [string, readonly string[]][] = [
     ...SERVICES.flatMap(({ slug }): [string, string[]][] => [
-      [`Services.items.${slug}`, ["title", "summary"]],
+      [`Services.items.${slug}`, ["title", "summary", "tags"]],
     ]),
     ...TECHNOLOGY_GROUPS.map(({ id }): [string, string[]] => [
       `Technologies.groups.${id}`,
@@ -58,7 +58,7 @@ describe("content ↔ messages", () => {
     ]),
     ...PROJECTS.map(({ slug }): [string, string[]] => [
       `Projects.items.${slug}`,
-      ["title", "summary"],
+      ["category", "title", "summary", "problem"],
     ]),
   ];
 
@@ -114,7 +114,7 @@ describe("content", () => {
       .filter((i) => i.href.startsWith("/#"))
       .map((i) => i.href.slice(2));
     expect(anchors).toEqual(
-      expect.arrayContaining(["technologies", "process", "faq"]),
+      expect.arrayContaining(["technologies", "projects"]),
     );
   });
 });

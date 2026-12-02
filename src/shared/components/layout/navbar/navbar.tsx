@@ -18,7 +18,7 @@ interface NavbarProps {
   /** Texto del botón del menú en móvil. */
   menuLabel: string;
   /** Llamada a la acción destacada (p. ej. pedir cotización). */
-  cta: NavbarItem;
+  cta: NavbarItem & { shortLabel: string };
   /** Controles de la derecha (tema, idioma…). */
   actions?: ReactNode;
 }
@@ -32,7 +32,7 @@ export function Navbar({
   actions,
 }: NavbarProps) {
   return (
-    <header className="border-border bg-background/80 sticky top-0 z-50 border-b backdrop-blur">
+    <header className="navbar-scroll border-border bg-background/80 sticky top-0 z-50 border-b backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
@@ -58,7 +58,8 @@ export function Navbar({
             href={cta.href}
             className={buttonStyles({ size: "sm", className: "max-sm:hidden" })}
           >
-            {cta.label}
+            <span className="xl:hidden">{cta.shortLabel}</span>
+            <span className="hidden xl:inline">{cta.label}</span>
           </Link>
 
           {/* Móvil: <details> es accesible por teclado y no necesita JavaScript */}

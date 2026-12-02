@@ -2,8 +2,8 @@
   "Meta": {
     "title": "DevZeroEc",
     "titleTemplate": "%s · DevZeroEc",
-    "description": "We design and build technology solutions that turn ideas into digital products.",
-    "tagline": "We build what's next.",
+    "description": "Software factory in Ecuador: custom software, web and mobile apps, AI, cloud and UI/UX design.",
+    "tagline": "We turn ideas into digital solutions.",
     "ogAlt": "DevZeroEc: software factory"
   },
   "Common": {
@@ -27,70 +27,82 @@
     "services": "Services",
     "technologies": "Technologies",
     "projects": "Projects",
-    "process": "Process",
     "contact": "Contact",
-    "faq": "FAQ",
-    "quote": "Get a quote"
+    "quote": "Let's talk about your project",
+    "home": "Home",
+    "quoteShort": "Let's talk"
   },
   "Hero": {
-    "eyebrow": "Software Engineering · Digital Innovation",
-    "title": "We build <accent>what's next.</accent>",
-    "text": "We design and build technology solutions that turn ideas into digital products.",
-    "primary": "Get a quote",
-    "secondary": "See services"
+    "eyebrow": "Software factory · Ecuador",
+    "title": "We turn ideas into <accent>digital solutions.</accent>",
+    "text": "We design and build custom software to grow businesses, streamline processes and create digital experiences.",
+    "highlights": {
+      "web": "Web development",
+      "mobile": "Mobile apps",
+      "business": "Business solutions"
+    },
+    "primary": "Start a project",
+    "secondary": "See services",
+    "disciplines": "Design · Development · Innovation"
   },
   "About": {
-    "title": "About us",
-    "text": "We are a team of software engineers who turn ideas into digital products. We work closely, iteratively and transparently, from the first conversation to going live.",
+    "title": "More than building software, we create solutions with purpose.",
+    "text": "At DevZeroEc we are a software factory focused on designing and building technology solutions that answer real needs. We combine software engineering, creativity and innovation to turn ideas into digital products that work, scale and put people first.",
     "principles": {
-      "quality": {
-        "title": "Clean code",
-        "text": "Clear architecture and tests, so the product is easy to maintain."
+      "mission": {
+        "title": "Our mission",
+        "text": "Turn real needs into useful, well-built technology solutions."
       },
-      "delivery": {
-        "title": "Iterative delivery",
-        "text": "Visible progress in short cycles, with your feedback at every step."
+      "vision": {
+        "title": "Our vision",
+        "text": "To be a trusted technology partner for businesses and startups, from Ecuador."
       },
-      "communication": {
-        "title": "Direct communication",
-        "text": "We speak plainly and often, without unnecessary jargon."
+      "approach": {
+        "title": "Our approach",
+        "text": "Understand the problem first, work in short cycles and communicate clearly."
       }
     }
   },
   "Services": {
-    "title": "Services",
-    "text": "Everything you need to take your idea from screen to production.",
+    "title": "Technology designed to solve real challenges.",
+    "text": "From a website to a complete system for your company.",
+    "more": "See all services",
     "items": {
       "web": {
         "title": "Web development",
-        "summary": "Fast, accessible and scalable websites and web applications."
+        "summary": "Websites, digital platforms, dashboards and custom web applications.",
+        "tags": "Websites · Web Apps · E-commerce · Dashboards"
       },
       "mobile": {
-        "title": "Mobile apps",
-        "summary": "iOS and Android applications designed around your users."
+        "title": "Mobile development",
+        "summary": "Intuitive, functional mobile apps for Android and iOS.",
+        "tags": "Android · iOS · Cross-platform"
       },
       "custom": {
         "title": "Custom software",
-        "summary": "Internal systems and platforms tailored to your operation."
+        "summary": "Business systems that automate processes and improve management.",
+        "tags": "ERP · CRM · Management · Automation"
       },
-      "integrations": {
-        "title": "Integrations and APIs",
-        "summary": "We connect your systems and services so they work together."
+      "ai": {
+        "title": "AI and data",
+        "summary": "AI integration, data analysis and smart automation for better decisions.",
+        "tags": "AI Integration · Data Analytics · Machine Learning"
+      },
+      "cloud": {
+        "title": "Cloud and DevOps",
+        "summary": "Deployment, infrastructure, continuous integration and application maintenance.",
+        "tags": "Cloud · Docker · CI/CD · Deployment"
       },
       "design": {
         "title": "UI/UX design",
-        "summary": "Clear, attractive interfaces validated with real users."
-      },
-      "consulting": {
-        "title": "Technical consulting",
-        "summary": "Architecture, code review and support for your team."
+        "summary": "Modern interfaces and intuitive, accessible, appealing digital experiences.",
+        "tags": "Research · Prototyping · Design Systems"
       }
-    },
-    "more": "See all services"
+    }
   },
   "Technologies": {
-    "title": "Our technology stack",
-    "text": "We leverage modern technologies to build scalable, secure, and high-performance digital solutions.",
+    "title": "We build with modern technologies.",
+    "text": "We choose tools according to each project's needs, prioritising performance, security, scalability and maintainability.",
     "groups": {
       "frontend": {
         "title": "Frontend",
@@ -123,43 +135,77 @@
     }
   },
   "Projects": {
-    "title": "Projects",
-    "text": "A selection of what we have built.",
-    "items": {}
+    "title": "Ideas that become digital products.",
+    "text": "Real examples of what we build.",
+    "problem": "Problem it solves",
+    "technologies": "Technologies used",
+    "visit": "View project",
+    "kinds": {
+      "own": "Own project",
+      "academic": "Academic project",
+      "experiment": "Experimental",
+      "client": "Client work"
+    },
+    "items": {
+      "devzeroec": {
+        "category": "Company website",
+        "title": "DevZeroEc website",
+        "summary": "This very site: two languages, light and dark themes and a contact form.",
+        "problem": "Present our services clearly and receive project requests."
+      }
+    }
   },
   "Process": {
-    "title": "How we work",
-    "text": "A clear process, from idea to production.",
+    "title": "From idea to product, step by step.",
+    "text": "This is what happens when you work with us.",
     "steps": {
       "discover": {
         "title": "Discovery",
-        "text": "We understand your business, your users and the goals of the project."
+        "text": "We understand the business, its needs, goals and problems."
       },
       "design": {
-        "title": "Design",
-        "text": "We define the solution, the architecture and the user experience."
+        "title": "Strategy and design",
+        "text": "We define requirements, architecture and user experience."
       },
       "build": {
         "title": "Development",
-        "text": "We build in short cycles, with continuous reviews and testing."
+        "text": "We build the solution with engineering processes and good practices."
+      },
+      "test": {
+        "title": "Testing",
+        "text": "We validate functionality, performance, security and user experience."
       },
       "launch": {
-        "title": "Launch and support",
-        "text": "We go live, measure and keep improving with you."
+        "title": "Deployment",
+        "text": "We release the product and prepare its production environment."
+      },
+      "evolve": {
+        "title": "Support",
+        "text": "We offer maintenance, improvements and ongoing technical support."
       }
     }
   },
   "Cta": {
+    "eyebrow": "Let's build something great",
     "title": "Have an idea? Let's make it real.",
-    "text": "Tell us about your project and we will get back to you with a proposal.",
-    "button": "Request a quote"
+    "text": "Tell us what you need. We are ready to help you turn your next challenge into a digital solution.",
+    "button": "Start a conversation",
+    "note": "Personal reply · No initial commitment",
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "linkedin": "LinkedIn"
+    }
   },
   "Footer": {
     "subtitle": "Software Engineering · Digital Innovation",
     "rights": "© {year} DevZeroEc. All rights reserved.",
     "explore": "Explore",
     "more": "More",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "description": "A software factory that designs and builds custom digital solutions.",
+    "location": "Ecuador",
+    "services": "Services"
   },
   "NotFound": {
     "title": "Page not found",
@@ -175,11 +221,11 @@
       "name": "Name",
       "email": "Email",
       "company": "Company",
-      "service": "Service of interest",
+      "service": "Project type",
       "message": "Message"
     },
     "optional": "optional",
-    "servicePlaceholder": "Select a service",
+    "servicePlaceholder": "Select a project type",
     "submit": "Send request",
     "sending": "Sending…",
     "success": {
@@ -200,7 +246,7 @@
         "tooLong": "The company name is too long (100 characters maximum)."
       },
       "service": {
-        "invalid": "Select a service from the list."
+        "invalid": "Select an option from the list."
       },
       "message": {
         "required": "Tell us about your project.",
@@ -214,105 +260,113 @@
     }
   },
   "WhyUs": {
-    "title": "Why us",
-    "text": "How we like to work.",
+    "title": "We don't just write code. We build solutions.",
+    "text": "What you can expect from us.",
     "reasons": {
-      "architecture": {
-        "title": "Maintainable code",
-        "text": "Clear, modular architecture so the product can grow."
+      "personal": {
+        "title": "Tailored approach",
+        "text": "Every project starts from your business's real needs."
       },
-      "transparency": {
-        "title": "Transparency",
-        "text": "You know what we are doing, what comes next and why."
+      "quality": {
+        "title": "Quality engineering",
+        "text": "Maintainable code, clear architecture and good practices."
       },
-      "performance": {
-        "title": "Performance and accessibility",
-        "text": "Fast interfaces that everyone can use."
+      "modern": {
+        "title": "Current technology",
+        "text": "Modern tools and solutions ready to evolve."
       },
       "support": {
-        "title": "Ongoing support",
-        "text": "We stay available after launch."
+        "title": "Ongoing partnership",
+        "text": "Communication and support throughout the project's life."
       }
     }
   },
   "Faq": {
     "title": "Frequently asked questions",
     "items": {
-      "start": {
-        "question": "How does a project start?",
-        "answer": "With a conversation to understand your idea and goal. From there we prepare a proposal."
+      "types": {
+        "question": "What kind of projects does DevZeroEc build?",
+        "answer": "Websites and web apps, mobile apps, business systems, AI and data integrations, cloud infrastructure and UI/UX design."
+      },
+      "scratch": {
+        "question": "Do you take projects from scratch?",
+        "answer": "Yes. We can start from an idea and help you define it before building."
+      },
+      "custom": {
+        "question": "Can you build custom software for my company?",
+        "answer": "Yes. We design the solution around your processes."
       },
       "time": {
-        "question": "How long does it take?",
+        "question": "How long does it take to build an app?",
         "answer": "It depends on the scope. The proposal describes stages and estimated timelines."
       },
       "price": {
-        "question": "How much does it cost?",
-        "answer": "Each project is quoted according to its needs. Tell us about yours and we will reply with a proposal."
-      },
-      "ownership": {
-        "question": "Who owns the code?",
-        "answer": "It is defined in writing in the proposal before we start."
+        "question": "How is the cost of a project determined?",
+        "answer": "By scope, complexity and timelines. Every project gets a tailored quote."
       },
       "support": {
-        "question": "Do you offer support after launch?",
-        "answer": "Yes, maintenance and later improvements can be agreed."
+        "question": "Do you offer maintenance and support after launch?",
+        "answer": "Yes, we can agree on maintenance, improvements and support."
+      },
+      "remote": {
+        "question": "Can you work with companies in other cities or countries?",
+        "answer": "Yes, we can work remotely and coordinate by video call and messages."
       }
     }
   },
   "ServicesPage": {
     "metaTitle": "Services",
-    "metaDescription": "Web, mobile and custom development, integrations, design and software consulting.",
+    "metaDescription": "Web and mobile development, custom software, AI and data, cloud, DevOps and UI/UX design.",
     "title": "Services",
     "text": "What we can build with you.",
     "quote": "Get a quote",
     "items": {
       "web": {
-        "detail": "Websites and web applications designed for your business, fast and easy to use.",
+        "detail": "Websites, digital platforms, dashboards and custom web applications.",
         "points": {
-          "p1": "Responsive design for mobile and desktop",
-          "p2": "SEO and performance best practices",
-          "p3": "Admin panel or integrations as needed"
+          "p1": "Websites and online stores",
+          "p2": "Platforms and dashboards",
+          "p3": "Performance, SEO and responsive design"
         }
       },
       "mobile": {
-        "detail": "Mobile applications that reach your users where they are.",
+        "detail": "Intuitive, functional mobile apps for Android and iOS.",
         "points": {
-          "p1": "Android and iOS",
+          "p1": "Cross-platform apps",
           "p2": "Clear, consistent interface",
-          "p3": "Store publication"
+          "p3": "Store release preparation"
         }
       },
       "custom": {
-        "detail": "Software tailored to your processes.",
+        "detail": "Business systems that automate processes and improve management.",
         "points": {
-          "p1": "Requirements discovery",
-          "p2": "Staged deliveries",
-          "p3": "Documented code"
+          "p1": "Management systems",
+          "p2": "Process automation",
+          "p3": "Integration with your tools"
         }
       },
-      "integrations": {
-        "detail": "We connect your systems so information flows without manual work.",
+      "ai": {
+        "detail": "AI integration, data analysis and smart automation for better decisions.",
         "points": {
-          "p1": "APIs and third-party services",
-          "p2": "Task automation",
-          "p3": "Careful data handling"
+          "p1": "AI model integration",
+          "p2": "Data analysis and visualisation",
+          "p3": "Smart automation"
+        }
+      },
+      "cloud": {
+        "detail": "Deployment, infrastructure, continuous integration and application maintenance.",
+        "points": {
+          "p1": "Cloud infrastructure",
+          "p2": "Containers and continuous integration",
+          "p3": "Maintenance and monitoring"
         }
       },
       "design": {
-        "detail": "Experience and interface design centred on people.",
+        "detail": "Modern interfaces and intuitive, accessible, appealing digital experiences.",
         "points": {
-          "p1": "Prototypes before coding",
-          "p2": "Consistent visual system",
-          "p3": "Accessibility from the start"
-        }
-      },
-      "consulting": {
-        "detail": "Technical guidance for sound decisions.",
-        "points": {
-          "p1": "Architecture review",
-          "p2": "Prioritised improvement plan",
-          "p3": "Team support"
+          "p1": "User research",
+          "p2": "Prototypes before coding",
+          "p3": "Design systems"
         }
       }
     }
