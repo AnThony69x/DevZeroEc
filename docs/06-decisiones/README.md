@@ -27,3 +27,4 @@ Cada decisión importante se escribe aquí en pocas líneas, **para que nadie (p
 | [0005](0005-server-action-para-contacto.md) | Server Action para el formulario de contacto | Aceptada |
 | [0006](0006-motion-por-defecto.md) | Motion por defecto; GSAP condicional | Aceptada |
 | [0007](0007-reglas-con-lint.md) | Reglas de arquitectura verificadas con lint | Aceptada |
+| [0008](0008-fuentes-visuales-y-motores.md) | Fuentes visuales y motores de animación | Aceptada |

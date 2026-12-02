@@ -20,6 +20,7 @@ Stack: Next.js (App Router) + TypeScript estricto + Tailwind CSS + next-intl (es
 | | [contenido.md](docs/02-arquitectura/contenido.md) | Texto (i18n) vs. estructura (`content/`) |
 | | [seo.md](docs/02-arquitectura/seo.md) | Metadatos, hreflang, sitemap, JSON-LD |
 | `03-diseno/` | [design-system.md](docs/03-diseno/design-system.md) | Paleta de marca, tipografía |
+| | [componentes-de-terceros.md](docs/03-diseno/componentes-de-terceros.md) | Registro de componentes copiados y licencias |
 | | [temas-claro-oscuro.md](docs/03-diseno/temas-claro-oscuro.md) | Tokens semánticos y temas |
 | | [componentes-y-efectos.md](docs/03-diseno/componentes-y-efectos.md) | Componentes UI y efectos |
 | | [rendimiento-y-accesibilidad.md](docs/03-diseno/rendimiento-y-accesibilidad.md) | Presupuestos y reglas |
@@ -28,7 +29,8 @@ Stack: Next.js (App Router) + TypeScript estricto + Tailwind CSS + next-intl (es
 | | [testing.md](docs/04-desarrollo/testing.md) | Estrategia de pruebas |
 | | [ci-y-despliegue.md](docs/04-desarrollo/ci-y-despliegue.md) | CI, entornos, Vercel |
 | | [setup.md](docs/04-desarrollo/setup.md) | Instalación y variables de entorno |
-| | [claude-code.md](docs/04-desarrollo/claude-code.md) | Qué contiene `.claude/` (permisos, reglas, comandos) |
+| | [claude-code.md](docs/04-desarrollo/claude-code.md) | Qué contiene `.claude/` (reglas, skills, agentes, hooks, MCP) |
+| | [skills-externas.md](docs/04-desarrollo/skills-externas.md) | Skills de terceros: origen, auditoría y adaptaciones |
 | `05-modulos/` | [README.md](docs/05-modulos/README.md) | home y contact |
 | `06-decisiones/` | [README.md](docs/06-decisiones/README.md) | ADR: por qué se decidió cada cosa |
 
@@ -45,7 +47,14 @@ Stack: Next.js (App Router) + TypeScript estricto + Tailwind CSS + next-intl (es
 9. Toda animación respeta `prefers-reduced-motion` y el presupuesto de [rendimiento](docs/03-diseno/rendimiento-y-accesibilidad.md).
 10. Todo input externo (incluida la Server Action) se valida en el servidor.
 11. Una decisión importante nueva o cambiada se registra como ADR en `docs/06-decisiones/`.
-12. Commits y push: sigue la sección siguiente.
+12. **Animación:** Motion (`motion/react`) es el motor por defecto. GSAP solo para secuencias y scroll complejos; nunca los dos sobre el mismo elemento. Las skills `gsap-*` recomiendan GSAP por defecto: aquí no. Lenis no se instala sin justificarlo (ADR-0008).
+13. **Efectos de terceros** (React Bits, Magic UI, Aceternity): se copian componentes sueltos con `pnpm dlx shadcn@latest add`, adaptados a tokens, i18n y ambos temas, y se registran en `docs/03-diseno/componentes-de-terceros.md`. Detalle en `.claude/rules/animaciones-y-efectos.md`.
+14. **Iconos:** solo `lucide-react`, sin SVG dibujados a mano.
+15. Commits y push: sigue la sección siguiente.
+
+## Cómo trabajar
+
+Tarea difícil → `planner`/`software-architect`. Investigar → `code-explorer`. Implementar con las skills del proyecto (`nueva-seccion`, `nuevo-componente-ui`, `nuevo-adr`). Luego `/verificar`, `revisor-proyecto` y `/bitacora`. Las reglas por ruta de `.claude/rules/` se cargan solas; la guardia de commit (hook) bloquea commits sin bitácora o con atribución a IA.
 
 ## Subir cambios (commit y push)
 

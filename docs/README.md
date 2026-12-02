@@ -16,6 +16,7 @@ docs/
 │   └── seo.md
 ├── 03-diseno/          cómo se ve
 │   ├── design-system.md
+│   ├── componentes-de-terceros.md
 │   ├── temas-claro-oscuro.md
 │   ├── componentes-y-efectos.md
 │   └── rendimiento-y-accesibilidad.md
@@ -25,6 +26,8 @@ docs/
 │   ├── testing.md
 │   ├── ci-y-despliegue.md
 │   ├── claude-code.md
+│   ├── skills-externas.md
+│   ├── licencias/
 │   └── setup.md
 ├── 05-modulos/         un documento por módulo de src/modules/
 │   ├── README.md
@@ -32,7 +35,7 @@ docs/
 │   └── contact/README.md
 └── 06-decisiones/      ADR: por qué se decidió cada cosa
     ├── README.md
-    └── 0001 … 0007
+    └── 0001 … 0008
 ```
 
 Regla: un documento por tema. Si un tema nuevo no encaja en ninguna carpeta, se crea una carpeta nueva numerada y se añade aquí y en `CLAUDE.md`.

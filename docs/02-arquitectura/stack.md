@@ -30,13 +30,14 @@ Principio: **se instala una librería cuando existe una necesidad concreta**, no
 | Upstash Ratelimit (+ Redis) | Límite de envíos por IP, **si** el volumen lo justifica | 6 |
 | Vitest + Testing Library | Pruebas unitarias | 1 (config) |
 | Playwright | Pruebas e2e | 7 |
-| GSAP | Scroll avanzado, solo si Motion no alcanza | 4, condicional |
+| GSAP + `@gsap/react` | Secuencias y scroll complejos (ScrollTrigger). Nunca sobre el mismo elemento que Motion | 4, condicional |
+| Lenis | Scroll suave. **No por defecto**: ver [ADR-0008](../06-decisiones/0008-fuentes-visuales-y-motores.md) | Solo con necesidad medida |
 | Vercel | Despliegue | 7 |
 
 ## Decisiones
 
 - **Motion vs GSAP:** Motion por defecto. GSAP solo si un efecto concreto no se resuelve con Motion. Nunca ambos sobre el mismo elemento. Ver [ADR-0006](../06-decisiones/0006-motion-por-defecto.md).
-- **shadcn/ui, React Bits, Aceternity:** son código copiado en `src/shared/presentation/components/`, no dependencias. Al copiarlos se adaptan a los tokens, a i18n y a ambos temas.
+- **shadcn/ui, React Bits, Magic UI, Aceternity:** son código copiado en `src/shared/presentation/components/`, no dependencias. Al copiarlos se adaptan a los tokens, a i18n y a ambos temas, y se registran en [componentes-de-terceros.md](../03-diseno/componentes-de-terceros.md). Sus dependencias (three, ogl, matter-js…) se evalúan una a una: no se instalan por un efecto decorativo.
 - **Rate limit:** empezar con honeypot + límite de tamaño; Upstash solo si aparece spam real.
 
 ## Registro de dependencias añadidas

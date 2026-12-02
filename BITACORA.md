@@ -19,6 +19,34 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-01 · Skills de animación y efectos visuales (auditoría e instalación)
+
+- **Qué se hizo:** auditados cinco repositorios y, de las 13 skills pedidas, instaladas 10: `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-utils`, `gsap-react`, `gsap-performance` (oficiales de GreenSock), `magic-ui` (oficial), `aceternity-ui` y `react-bits` (comunitarias). **No instaladas:** `24-lenis`, `26-motion-react`, `40-cursor-effects`. Nueva regla `.claude/rules/animaciones-y-efectos.md`, ADR-0008, `docs/03-diseno/componentes-de-terceros.md`, licencias en `docs/04-desarrollo/licencias/`, y secciones nuevas en `skills-externas.md`, `stack.md` y `CLAUDE.md` (reglas 12-14).
+- **Archivos / módulos:** `.claude/skills/**`, `.claude/rules/animaciones-y-efectos.md`, `CLAUDE.md`, `docs/{02-arquitectura/stack,03-diseno/componentes-de-terceros,04-desarrollo/{skills-externas,claude-code},06-decisiones/*}.md`.
+- **Decisiones:** (1) las tres skills de `frontend-ai-skills` son una misma plantilla genérica de 65 líneas sin ninguna API de Lenis, Motion ni cursores: descartadas. (2) El contenido de terceros no se tocó; las correcciones van en archivos propios. (3) Lenis no se instala por defecto (ADR-0008). (4) Las skills `gsap-*` recomiendan GSAP por defecto: la regla 12 de `CLAUDE.md` lo contrarresta. (5) No se instaló ninguna librería npm (`motion`, `gsap`, `lenis`…): llegan en la fase 4.
+- **Verificado:** las 10 skills son idénticas a su original (`diff`); solo Markdown, sin scripts; sin patrones sospechosos; los 130 nombres del catálogo de React Bits existen en el repositorio oficial; licencia y registro de React Bits confirmados en su repositorio; `registries` y `aliases` de shadcn confirmados en su documentación.
+- **Pendiente / riesgos:** (a) confirmar en la fase 2 el registro `@magicui` y la URL de `@aceternity`; (b) licencias: React Bits (MIT + Commons Clause), Aceternity (bloques Pro de pago), GSAP (licencia propia gratuita); (c) Claude Code carga skills y reglas al abrir sesión: comprobar en una sesión nueva; (d) tanto `react-bits` como `aceternity-ui` son comunitarias: revisar su diff antes de actualizarlas.
+- **Commit:** véase `git log`
+
+## 2026-12-01 · Skills de terceros y skills propias
+
+- **Qué se hizo:** instaladas 8 skills de `PyModel/react-frontend-skills` (commit `85f6b47`, MIT): `nextjs`, `react`, `tailwind`, `vitest`, `feature-arch`, `ui-design`, `web-design-guidelines`, `vercel-react-best-practices`. Creadas 5 skills propias: `eslint-quality`, `prettier-formatting`, `react-testing-library`, `architecture-boundaries`, `pnpm-workflow`. Nuevo `docs/04-desarrollo/skills-externas.md` (origen, auditoría, compatibilidad, adaptaciones) y copia de la licencia en `docs/04-desarrollo/licencias/`.
+- **Archivos / módulos:** `.claude/skills/**`, `.claude/settings.json`, `.claude/hooks/guardia-commit.mjs`, `docs/04-desarrollo/{skills-externas,claude-code}.md`, `CLAUDE.md`, `docs/README.md`.
+- **Decisiones:** (1) **no se ejecutó `npx skills add`**: se clonó el repositorio en una carpeta aislada, se auditó y se copiaron las 8 carpetas (mismo resultado, sin ejecutar código de terceros). (2) El contenido original no se tocó; solo se añadió un bloque "Adaptación DevZeroEc" tras el frontmatter en 7 skills. (3) Las demás skills del repositorio no se instalaron. (4) `pnpm format` pasa de permitido a "preguntar" (formatea todo el repo).
+- **Corrección:** la guardia de commit daba un falso positivo cuando un comando solo *mencionaba* la frase "git commit" dentro de un texto. Ahora solo actúa si es un comando real (inicio, tras `;`, `&`, `|`, `(` o salto de línea).
+- **Verificado:** 19 skills con frontmatter válido, nombre igual a su carpeta y sin duplicados; las 8 de terceros son solo Markdown y el resto es idéntico al original (`diff`); archivo remoto de `web-design-guidelines` descargado y leído (7,7 KB, solo reglas); guardia de commit probada con 20 casos en total (falsos positivos y bloqueos reales, en un repositorio temporal para el caso sin bitácora); `pnpm lint`, `pnpm typecheck` y `pnpm test` OK; `package.json`, lockfile y `src/` sin cambios.
+- **Pendiente / riesgos:** (a) comprobar en una sesión nueva que se cargan reglas y skills (en esta ya aparecen como disponibles); (b) `pnpm test` avisa de que `vitest.config.ts` se carga como CommonJS con sintaxis ESM (solo advertencia; arreglarlo es renombrar a `.mts`, no se hizo para no tocar la configuración); (c) `cacheComponents` activo en `next.config.ts`: revisar su efecto al integrar `[locale]` en la fase 2; (d) ESLint 9.39 figura como *deprecated* en npm; (e) `web-design-guidelines` pedirá permiso de red al usarse.
+- **Commit:** véase `git log`
+
+## 2026-12-01 · Carpeta `.claude/` completa (reglas, skills, agente, hooks, MCP)
+
+- **Qué se hizo:** `.claude/` ampliada y verificada contra la documentación oficial. 7 reglas por ruta (nuevas: `typescript`, `seguridad`, `testing`, `idiomas-y-contenido`), 6 skills (`verificar` y `bitacora` pasaron de comandos a skills; nuevas `nueva-seccion`, `nuevo-componente-ui`, `nuevo-adr`, `revision-proyecto`), agente `revisor-proyecto`, 2 hooks (`guardia-commit`, `formatear`), `.mcp.json` con Context7 y `settings.json` con hooks. `docs/04-desarrollo/claude-code.md` reescrito; `CLAUDE.md` con la sección "Cómo trabajar".
+- **Archivos / módulos:** `.claude/**`, `.mcp.json`, `CLAUDE.md`, `docs/04-desarrollo/claude-code.md`.
+- **Decisiones:** adaptación de la guía recibida a una landing: sin reglas/skills de backend ni base de datos, sin output styles, y reutilizando los agentes globales en vez de duplicarlos. Las reglas de commit pasan de texto a **hook que bloquea**.
+- **Verificado:** JSON válido; los dos hooks probados con 8 casos (todos OK). El hook de commit bloqueó un comando real y el de formato reformateó un archivo en esta misma sesión (señal de que Claude Code los carga). Sintaxis de reglas, skills, agentes, hooks y MCP contrastada con la documentación oficial.
+- **Pendiente / riesgos:** abrir una sesión nueva y confirmar con `/memory` y `/skills` que se cargan reglas y skills; confirmar que Context7 arranca con `npx`. **El commit anterior `c5638b6` menciona "Claude Code" en su mensaje, lo que incumple la regla de no nombrar a la herramienta en commits**; no está subido y se puede reescribir con permiso.
+- **Commit:** véase `git log`
+
 ## 2026-12-01 · Carpeta `.claude/` y desarrollo sin PR
 
 - **Qué se hizo:** se creó `.claude/` con permisos del proyecto (`settings.json`), 3 reglas por ruta (`rules/`: arquitectura, interfaz, Next.js) y 2 comandos (`/verificar`, `/bitacora`). Documentado en `docs/04-desarrollo/claude-code.md`. `.claude/settings.local.json` queda ignorado por Git. Se documentó el modo "desarrollo sin PR" en `convenciones.md`.
