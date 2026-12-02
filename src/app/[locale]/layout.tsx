@@ -5,7 +5,16 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { navItems, SITE } from "@/content/site";
 import { HAS_PROJECTS } from "@/modules/home";
 import { routing } from "@/i18n/routing";
+import { JsonLd } from "@/shared/components/seo/json-ld";
 import { getCurrentYear } from "@/shared/lib/current-year";
+import {
+  getSiteUrl,
+  localizedPath,
+  languageAlternates,
+  OG_LOCALES,
+  organizationJsonLd,
+  websiteJsonLd,
+} from "@/shared/lib/seo";
 import { Footer } from "@/shared/components/layout/footer";
 import { LanguageSwitcher } from "@/shared/components/layout/language-switcher";
 import { Navbar } from "@/shared/components/layout/navbar";
@@ -27,8 +36,29 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "Meta" });
 
   return {
+    metadataBase: new URL(getSiteUrl()),
     title: { default: t("title"), template: t("titleTemplate") },
     description: t("description"),
+    alternates: {
+      canonical: localizedPath(locale),
+      languages: languageAlternates(),
+    },
+    openGraph: {
+      type: "website",
+      siteName: SITE.name,
+      title: t("title"),
+      description: t("description"),
+      url: localizedPath(locale),
+      locale: OG_LOCALES[locale],
+      alternateLocale: routing.locales
+        .filter((other) => other !== locale)
+        .map((other) => OG_LOCALES[other]),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("title"),
+      description: t("description"),
+    },
   };
 }
 
@@ -44,6 +74,7 @@ export default async function LocaleLayout({
   const nav = await getTranslations("Nav");
   const footer = await getTranslations("Footer");
   const year = await getCurrentYear();
+  const meta = await getTranslations("Meta");
 
   return (
     <html
@@ -54,6 +85,8 @@ export default async function LocaleLayout({
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
           <ThemeProvider>
+            <JsonLd data={organizationJsonLd(SITE.name, meta("description"))} />
+            <JsonLd data={websiteJsonLd(SITE.name, locale)} />
             <SkipLink href="#contenido" label={common("skipToContent")} />
             <Navbar
               brand={SITE.name}

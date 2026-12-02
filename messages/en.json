@@ -2,7 +2,9 @@
   "Meta": {
     "title": "DevZeroEc",
     "titleTemplate": "%s · DevZeroEc",
-    "description": "We design and build technology solutions that turn ideas into digital products."
+    "description": "We design and build technology solutions that turn ideas into digital products.",
+    "tagline": "We build what's next.",
+    "ogAlt": "DevZeroEc: software factory"
   },
   "Common": {
     "skipToContent": "Skip to content",

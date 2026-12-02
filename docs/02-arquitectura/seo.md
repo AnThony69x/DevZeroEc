@@ -1,5 +1,7 @@
 # SEO
 
+**Estado (fase 5):** implementado `generateMetadata` (título, descripción, canonical, `hreflang` es/en/x-default, Open Graph, Twitter), `opengraph-image.tsx` por idioma (1200×630, tema oscuro), `sitemap.ts`, `robots.ts` y JSON-LD `Organization` + `WebSite`. Las URL salen de `NEXT_PUBLIC_SITE_URL` (`src/shared/lib/seo/`); **en producción hay que definirla** o los canónicos apuntarán a `localhost`. Pendiente: `/contact` en el sitemap (fase 6), logo y redes en `Organization` (no existen), favicon claro/oscuro y Lighthouse (fase 7). Imágenes optimizadas: la landing no tiene imágenes (ni raster ni `next/image`); cuando haya proyectos reales, `next/image` con `alt` y tamaños.
+
 | Elemento | Dónde | Regla |
 | --- | --- | --- |
 | `title` / `description` | `generateMetadata` por página | Únicos, traducidos (namespace `Meta`). Título ≤ 60, descripción ≤ 155 caracteres |

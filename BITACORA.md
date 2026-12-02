@@ -19,6 +19,15 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-01 · Fase 5: SEO base
+
+- **Qué se hizo:** `generateMetadata` con `metadataBase`, canonical, `hreflang` (es, en, x-default), Open Graph y Twitter; `opengraph-image.tsx` por idioma (1200×630); `sitemap.ts` (con alternates por idioma); `robots.ts`; JSON-LD `Organization` y `WebSite` en el layout. Claves `Meta.tagline` y `Meta.ogAlt` en es/en.
+- **Archivos / módulos:** `src/shared/lib/seo/` (URL del sitio, rutas con idioma, hreflang, JSON-LD: puros y probados), `src/shared/components/seo/json-ld/`, `src/app/{sitemap,robots}.ts`, `src/app/[locale]/{layout,opengraph-image}.tsx`, `src/i18n/meta.test.ts` (título ≤ 60 y descripción ≤ 155 en cada idioma), documentación (`seo.md`, roadmap, estructura, setup).
+- **Decisiones:** `JsonLd` escapa `<` para que ningún valor cierre el `<script>`. La imagen Open Graph repite los colores del tema oscuro porque no puede leer los tokens CSS (comentado en el código). No se inventan logo ni redes en `Organization`. No se usa `lastModified` (con `cacheComponents` pedir la fecha exige `"use cache"`).
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (118) · `pnpm build` ✅ · en el servidor de producción: `robots.txt`, `sitemap.xml` (2 URL con hreflang), canonical, hreflang, `og:*`, `twitter:*` y los dos JSON-LD presentes en `/en`; las imágenes Open Graph de `es` y `en` devuelven PNG 1200×630 y se vieron (la de `es`). Un primer intento falló (`div` sin `display: flex`) y se corrigió.
+- **Pendiente / riesgos:** definir `NEXT_PUBLIC_SITE_URL` real en el despliegue (si no, canónicos a `localhost`); `/contact` en el sitemap en la fase 6; logo y redes en `Organization`; favicon claro/oscuro; Lighthouse y validación externa de JSON-LD en la fase 7; no se verificó la vista previa en redes reales.
+- **Commit:** `<hash>` (pendiente de permiso)
+
 ## 2026-12-01 · Hero dividido y fuentes en un solo archivo
 
 - **Qué se hizo:** `hero-section` se divide como en el ejemplo del usuario: `hero-content` (línea superior, `<h1>`, párrafo), `hero-actions` (botones) y `hero-visual` (cuadrícula, foco de luz y partículas), cada uno en su carpeta con `index.ts`; la sección solo los compone. La configuración de Inter, Space Grotesk y JetBrains Mono, repetida en `layout.tsx` y `global-not-found.tsx`, pasa a `src/app/fonts.ts`.

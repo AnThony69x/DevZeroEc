@@ -76,7 +76,7 @@ UPSTASH_REDIS_REST_URL=
 UPSTASH_REDIS_REST_TOKEN=
 
 # Público
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_SITE_URL=http://localhost:3000   # en producción: la URL real (canónicos, sitemap, Open Graph)
 ```
 
 En Vercel se configuran las mismas variables por entorno (Production / Preview).

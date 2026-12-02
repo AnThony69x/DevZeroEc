@@ -29,6 +29,8 @@ DevZeroEc/
 │   │   │   └── (marketing)/
 │   │   │       ├── page.tsx         # landing: compone secciones de modules/home
 │   │   │       └── contact/         # fase 6: page.tsx + actions.ts (Server Action)
+│   │   ├── fonts.ts                 # Inter, Space Grotesk y JetBrains Mono (layout y 404 global)
+│   │   ├── [locale]/opengraph-image.tsx   # imagen 1200×630 por idioma
 │   │   ├── global-not-found.tsx     # 404 real y bilingüe (ADR-0010, experimental)
 │   │   ├── globals.css
 │   │   ├── robots.ts                # fase 5
@@ -63,7 +65,7 @@ DevZeroEc/
 │   │   ├── components/{ui,layout,animations}/<componente>/   # <x>.tsx + prueba + index.ts
 │   │   ├── providers/theme-provider/                         # (motion-provider: no hace falta, ADR-0011)
 │   │   ├── hooks/                   # use-interactive-effects (ratón fino y sin movimiento reducido)
-│   │   ├── lib/                     # una carpeta por pieza: cn (tailwind-merge, solo servidor), cx (clsx, para cliente), card-class, current-year ("use cache")
+│   │   ├── lib/                     # una carpeta por pieza: seo (URL del sitio, hreflang, JSON-LD), cn (tailwind-merge, solo servidor), cx (clsx, para cliente), card-class, current-year ("use cache")
 │   │   └── types/
 │   │
 │   ├── test/client-bundle.test.ts   # ningún componente de cliente arrastra cn() (tailwind-merge)

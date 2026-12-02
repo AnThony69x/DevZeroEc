@@ -48,9 +48,10 @@ Se avanza **fase por fase**. Marcar `[x]` al terminar cada tarea y anotar el ava
 - [ ] ~~`components.json` con registros~~ — se crea cuando se copie el primer componente de un registro (ADR-0009)
 
 ## Fase 5 — SEO base y contenido final
-- [ ] `generateMetadata`, hreflang, Open Graph ([seo.md](../02-arquitectura/seo.md))
-- [ ] `sitemap.ts`, `robots.ts`, JSON-LD
-- [ ] Imágenes optimizadas
+- [x] `generateMetadata`, hreflang, Open Graph ([seo.md](../02-arquitectura/seo.md))
+- [x] `sitemap.ts`, `robots.ts`, JSON-LD, imagen Open Graph por idioma
+- [x] Imágenes optimizadas: no hay imágenes en la landing todavía; la regla queda en seo.md
+- [ ] Pendiente: logo y redes en `Organization`, favicon claro/oscuro, `/contact` en el sitemap (fase 6)
 
 ## Fase 6 — Contacto
 - [ ] Dominio, caso de uso, contrato ([contact](../05-modulos/contact/README.md))
