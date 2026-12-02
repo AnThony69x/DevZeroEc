@@ -26,7 +26,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** a petición del usuario. El PR no se fusiona sin su aprobación.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ · `pnpm check:i18n` ✅ · `pnpm build` ✅
 - **Pendiente / riesgos:** ver la lista de pendientes del PR.
-- **Commit:** `<hash>`
+- **Commit:** `bcf8aa7`
 
 ## 2026-12-02 · Capturas de productos del mismo tamaño
 
@@ -34,7 +34,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Archivos / módulos:** `sections/projects/` (`project-card` sin la variante destacada).
 - **Decisiones:** a petición del usuario, un tamaño estándar; sustituye el «TableOS más grande».
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ · `pnpm check:i18n` ✅ · `pnpm build` ✅ · `next dev`: capturas iguales a 1920, 1366 y 390 px, sin desbordamiento ni errores.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `bcf8aa7`
 
 ## 2026-12-02 · El sitio empieza en modo claro
 
@@ -42,7 +42,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Archivos / módulos:** `theme-toggle`, `theme-provider`, `messages/*`, `temas-claro-oscuro.md`.
 - **Decisiones:** a petición del usuario. Quien eligió oscuro lo conserva; quien tenía «Sistema» guardado ve claro. Revisado también un aviso «Cache disabled» del indicador de Next en desarrollo: sin errores de consola en el servidor local.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (220) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · en `next dev` con el equipo en oscuro: visita nueva en claro, «system» guardado en claro, oscuro recordado, sin errores.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `bcf8aa7`
 
 ## 2026-12-02 · Navegación coherente
 
@@ -51,7 +51,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** `BackHome` es un enlace fijo, sin `router.back()`; Contacto vuelve a la llamada final y Privacidad arriba. Se mantiene `scroll-padding-top` en vez de sumar `scroll-margin-top`, que duplicaría el hueco.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (219) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real, es/en, escritorio y menú móvil: 80 clics de barra desde inicio y páginas internas, recorridos encadenados, volver, footer, URL directa, atrás y adelante del navegador, movimiento reducido, sin errores.
 - **Pendiente / riesgos:** sin Firefox, Safari ni teléfono real.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `bcf8aa7`
 
 ## 2026-12-02 · Reorganización de la landing para vender mejor
 
@@ -60,7 +60,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** esquema y textos aprobados por el usuario. La demostración no vuelve al Hero.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (216) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real: orden de secciones, enlaces de navbar y footer, anclas desde otra página, botones del Hero, 4 pasos, 5 preguntas, 25 tecnologías, es/en, claro/oscuro, 1440 y 390 px sin desbordamiento, páginas Nosotros y Servicios, sin errores. Capturas del sitio en Productos rehechas. Animaciones comprobadas una a una a petición del usuario (cascadas, trazos SVG, Hero, miniaturas, zoom, línea de tiempo, preguntas, botón magnético, navbar y fundido): todas funcionan.
 - **Pendiente / riesgos:** los detalles de la página Servicios y la cabecera de Nosotros conservan sus textos. Sin Firefox, Safari, teléfono real ni Lighthouse.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `bcf8aa7`
 
 ## 2026-12-02 · Se retira la demostración del Hero
 
