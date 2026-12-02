@@ -37,15 +37,18 @@ DevZeroEc/
 │   │   └── sitemap.ts               # fase 5
 │   │
 │   ├── content/                     # solo lo transversal
+│   │   ├── services/                # lista de servicios (home, services y contact)
 │   │   └── site/                    # site.ts (nombre y navegación; navItems(hasProjects)) + site.test.ts + index.ts
 │   │
 │   ├── modules/                     # cada módulo expone un index.ts (modularidad.md, ADR-0012)
+│   │   ├── services/                # detalle de servicios (/services)
+│   │   ├── legal/                   # privacidad (/privacy)
 │   │   ├── home/
 │   │   │   ├── presentation/sections/<sección>/    # hero, about, services, technologies, projects, process, cta
 │   │   │   │   ├── <x>-section.tsx · index.ts
 │   │   │   │   └── components/<pieza>/<pieza>.tsx · <pieza>.test.tsx · index.ts
 │   │   │   ├── data/                # estructura no traducible de la landing + data.test.ts
-│   │   │   │   └── about/ process/ projects/ services/ technologies/ terminal/   # cada una: <x>.ts + index.ts; más index.ts
+│   │   │   │   └── about/ faq/ process/ projects/ technologies/ terminal/ why-us/   # cada una: <x>.ts + index.ts; más index.ts
 │   │   │   └── index.ts             # API pública: secciones y HAS_PROJECTS
 │   │   └── contact/                 # fase 6 (hecha)
 │   │       ├── domain/

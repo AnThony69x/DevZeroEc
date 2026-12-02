@@ -5,11 +5,13 @@ import { routing } from "@/i18n/routing";
 import {
   AboutSection,
   CtaSection,
+  FaqSection,
   HeroSection,
   ProcessSection,
   ProjectsSection,
   ServicesSection,
   TechnologiesSection,
+  WhyUsSection,
 } from "@/modules/home";
 
 // La página solo compone secciones; el contenido vive en modules/home y en messages/.
@@ -23,9 +25,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <HeroSection />
       <AboutSection />
       <ServicesSection />
+      <WhyUsSection />
       <TechnologiesSection />
       <ProjectsSection />
       <ProcessSection />
+      <FaqSection />
       <CtaSection />
     </>
   );

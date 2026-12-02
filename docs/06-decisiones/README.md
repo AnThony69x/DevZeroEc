@@ -21,7 +21,7 @@ Cada decisión importante se escribe aquí en pocas líneas, **para que nadie (p
 | ADR | Decisión | Estado |
 | --- | --- | --- |
 | [0001](0001-arquitectura-modular-pragmatica.md) | Arquitectura modular pragmática | Aceptada |
-| [0002](0002-una-sola-pagina.md) | Landing de una sola página + contacto | Aceptada |
+| [0002](0002-una-sola-pagina.md) | Landing de una sola página + contacto | Sustituida por 0013 |
 | [0003](0003-i18n-next-intl.md) | Idiomas es/en con next-intl | Aceptada |
 | [0004](0004-temas-con-tokens-semanticos.md) | Temas claro/oscuro con tokens semánticos | Aceptada |
 | [0005](0005-server-action-para-contacto.md) | Server Action para el formulario de contacto | Aceptada |
@@ -32,3 +32,4 @@ Cada decisión importante se escribe aquí en pocas líneas, **para que nadie (p
 | [0010](0010-404-global-bilingue.md) | 404 global bilingüe con `global-not-found` (experimental) | Aceptada, con riesgo |
 | [0011](0011-efectos-del-paquete-b-sin-motor.md) | Efectos del paquete B con código propio y sin motor de animación | Aceptada |
 | [0012](0012-modulos-con-api-publica.md) | Módulos con API pública (`index.ts`) y un componente por carpeta | Aceptada |
+| [0013](0013-sitio-multipagina.md) | El sitio pasa a tener varias páginas | Aceptada |

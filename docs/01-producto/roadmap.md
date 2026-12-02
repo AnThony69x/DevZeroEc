@@ -62,13 +62,15 @@ Se avanza **fase por fase**. Marcar `[x]` al terminar cada tarea y anotar el ava
 
 ## Fase 7 — Diseño y páginas
 Va antes de optimizar: no tiene sentido medir páginas que aún cambian. El sitio hoy es de una sola página ([ADR-0002](../06-decisiones/0002-una-sola-pagina.md)): **antes de crear páginas se registra el cambio en un ADR nuevo**. Cada página en es/en y en claro/oscuro.
-- [ ] Diseño base: navbar (página activa, botón de cotización, menú móvil), footer completo y cabecera común de páginas interiores
-- [ ] Inicio: jerarquía y ritmo entre secciones; secciones «Por qué nosotros» y preguntas frecuentes
-- [ ] Página de Servicios con el detalle de cada servicio
-- [ ] Página Nosotros (historia, principios, proceso)
-- [ ] Página de Privacidad (texto provisional; debe revisarlo un responsable: el formulario recoge datos personales)
+- [x] ADR-0013: sitio multipágina
+- [x] Diseño base: navbar (página activa, botón «Cotizar», menú móvil que se cierra), footer con enlaces y cabecera común de páginas interiores
+- [x] Inicio: secciones «Por qué nosotros» y preguntas frecuentes
+- [x] Página de Servicios con el detalle de cada servicio
+- [x] Página Nosotros (compone secciones del inicio; **falta la historia real**)
+- [x] Página de Privacidad (borrador visible; **requiere revisión legal**)
 - [ ] Página de Proyectos — **solo cuando haya proyectos reales**
-- [ ] Sitemap, metadatos y navegación de las páginas nuevas
+- [x] Sitemap, metadatos y navegación de las páginas nuevas
+- [ ] Refinamiento visual con referencias de diseño, logo y contenido real
 
 ## Fase 8 — Optimización y despliegue
 - [ ] Playwright e2e + axe (es/en, claro/oscuro)

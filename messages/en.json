@@ -28,7 +28,9 @@
     "technologies": "Technologies",
     "projects": "Projects",
     "process": "Process",
-    "contact": "Contact"
+    "contact": "Contact",
+    "faq": "FAQ",
+    "quote": "Get a quote"
   },
   "Hero": {
     "eyebrow": "Software Engineering · Digital Innovation",
@@ -83,7 +85,8 @@
         "title": "Technical consulting",
         "summary": "Architecture, code review and support for your team."
       }
-    }
+    },
+    "more": "See all services"
   },
   "Technologies": {
     "title": "Our technology stack",
@@ -153,7 +156,10 @@
   },
   "Footer": {
     "subtitle": "Software Engineering · Digital Innovation",
-    "rights": "© {year} DevZeroEc. All rights reserved."
+    "rights": "© {year} DevZeroEc. All rights reserved.",
+    "explore": "Explore",
+    "more": "More",
+    "privacy": "Privacy"
   },
   "NotFound": {
     "title": "Page not found",
@@ -204,6 +210,150 @@
       "form": {
         "invalid": "Check the data and try again.",
         "sendFailed": "We could not send your request. Please try again in a few minutes."
+      }
+    }
+  },
+  "WhyUs": {
+    "title": "Why us",
+    "text": "How we like to work.",
+    "reasons": {
+      "architecture": {
+        "title": "Maintainable code",
+        "text": "Clear, modular architecture so the product can grow."
+      },
+      "transparency": {
+        "title": "Transparency",
+        "text": "You know what we are doing, what comes next and why."
+      },
+      "performance": {
+        "title": "Performance and accessibility",
+        "text": "Fast interfaces that everyone can use."
+      },
+      "support": {
+        "title": "Ongoing support",
+        "text": "We stay available after launch."
+      }
+    }
+  },
+  "Faq": {
+    "title": "Frequently asked questions",
+    "items": {
+      "start": {
+        "question": "How does a project start?",
+        "answer": "With a conversation to understand your idea and goal. From there we prepare a proposal."
+      },
+      "time": {
+        "question": "How long does it take?",
+        "answer": "It depends on the scope. The proposal describes stages and estimated timelines."
+      },
+      "price": {
+        "question": "How much does it cost?",
+        "answer": "Each project is quoted according to its needs. Tell us about yours and we will reply with a proposal."
+      },
+      "ownership": {
+        "question": "Who owns the code?",
+        "answer": "It is defined in writing in the proposal before we start."
+      },
+      "support": {
+        "question": "Do you offer support after launch?",
+        "answer": "Yes, maintenance and later improvements can be agreed."
+      }
+    }
+  },
+  "ServicesPage": {
+    "metaTitle": "Services",
+    "metaDescription": "Web, mobile and custom development, integrations, design and software consulting.",
+    "title": "Services",
+    "text": "What we can build with you.",
+    "quote": "Get a quote",
+    "items": {
+      "web": {
+        "detail": "Websites and web applications designed for your business, fast and easy to use.",
+        "points": {
+          "p1": "Responsive design for mobile and desktop",
+          "p2": "SEO and performance best practices",
+          "p3": "Admin panel or integrations as needed"
+        }
+      },
+      "mobile": {
+        "detail": "Mobile applications that reach your users where they are.",
+        "points": {
+          "p1": "Android and iOS",
+          "p2": "Clear, consistent interface",
+          "p3": "Store publication"
+        }
+      },
+      "custom": {
+        "detail": "Software tailored to your processes.",
+        "points": {
+          "p1": "Requirements discovery",
+          "p2": "Staged deliveries",
+          "p3": "Documented code"
+        }
+      },
+      "integrations": {
+        "detail": "We connect your systems so information flows without manual work.",
+        "points": {
+          "p1": "APIs and third-party services",
+          "p2": "Task automation",
+          "p3": "Careful data handling"
+        }
+      },
+      "design": {
+        "detail": "Experience and interface design centred on people.",
+        "points": {
+          "p1": "Prototypes before coding",
+          "p2": "Consistent visual system",
+          "p3": "Accessibility from the start"
+        }
+      },
+      "consulting": {
+        "detail": "Technical guidance for sound decisions.",
+        "points": {
+          "p1": "Architecture review",
+          "p2": "Prioritised improvement plan",
+          "p3": "Team support"
+        }
+      }
+    }
+  },
+  "AboutPage": {
+    "metaTitle": "About us",
+    "metaDescription": "Who we are at DevZeroEc, a software factory from Ecuador, and how we work.",
+    "title": "About us",
+    "text": "We are an Ecuadorian software factory that turns ideas into digital products."
+  },
+  "Privacy": {
+    "metaTitle": "Privacy",
+    "metaDescription": "What data the DevZeroEc contact form collects and what it is used for.",
+    "title": "Privacy",
+    "text": "What data we collect and why.",
+    "draft": "Provisional text pending legal review. It is not a final policy yet.",
+    "contact": "Contact us about your data",
+    "sections": {
+      "collected": {
+        "title": "Data we collect",
+        "text": "What you type in the contact form: name, email, company and service (optional), message and language."
+      },
+      "use": {
+        "title": "How we use it",
+        "text": "Only to answer your request and prepare a proposal."
+      },
+      "providers": {
+        "title": "Providers",
+        "text": "The form is delivered by email through Resend, an external provider."
+      },
+      "cookies": {
+        "title": "Preferences in your browser",
+        "text": "We store your theme preference in the browser and a cookie may be used to remember your language. We use no advertising or analytics."
+      },
+      "retention": {
+        "title": "Retention",
+        "text": "How long messages are kept is yet to be defined."
+      },
+      "rights": {
+        "title": "Your rights",
+        "text": "You can ask to see, correct or delete your data by writing to us."
       }
     }
   }

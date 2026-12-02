@@ -10,7 +10,9 @@ La fase 3 se construyó con **textos y datos provisionales** para poder ver y va
 | Descripción del Hero | `Hero.text` | Es la descripción de `README.md`/metadatos | Revisión |
 | Botones del Hero y CTA | `Hero.primary/secondary`, `Cta.*` | Los textos; ambos llevan a `/contact`, que **no existe hasta la fase 6** | Fase 6 |
 | Quiénes somos | `About.*`, `src/modules/home/data/about/` | Párrafo y tres principios genéricos | Historia, misión y valores reales |
-| **Servicios** | `Services.items.*`, `src/modules/home/data/services/` | **Los 6 servicios son un supuesto razonable de software factory** (web, apps, a medida, integraciones, UI/UX, consultoría) | **Lista real de servicios** |
+| **Servicios** | `Services.items.*`, `src/content/services/` | **Los 6 servicios son un supuesto razonable de software factory** (web, apps, a medida, integraciones, UI/UX, consultoría) | **Lista real de servicios** |
+| Páginas nuevas | `WhyUs.*`, `Faq.*`, `ServicesPage.*`, `AboutPage.*` | Motivos, preguntas y respuestas, detalle de cada servicio (incluye Android/iOS y publicación en tiendas) e introducción de Nosotros: **textos supuestos** | Confirmar o reescribir; las respuestas del FAQ son compromisos comerciales |
+| Privacidad | `Privacy.*` | **Borrador**; el plazo de conservación está sin definir | Revisión legal (la web recoge datos personales) |
 | Tecnologías | `Technologies.*`, `src/modules/home/data/technologies/` | **Siete categorías (Frontend, Backend, Bases de datos, Móvil, Cloud y DevOps, IA y datos, Herramientas) con una selección inicial propuesta**: no está confirmado qué dominan o usan de verdad. No mostrar nada que no trabajen; si se quiere, distinguir «dominamos» de «usamos» | Lista real por categoría (y qué se muestra) |
 | Proceso | `Process.steps.*`, `src/modules/home/data/process/` | Cuatro pasos genéricos (descubrimiento, diseño, desarrollo, lanzamiento) | Proceso real de trabajo |
 | Terminal del Hero | `src/modules/home/data/terminal/` | Líneas decorativas | Se animará en la fase 4 |

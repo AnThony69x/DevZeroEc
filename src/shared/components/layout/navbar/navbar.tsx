@@ -2,6 +2,8 @@ import { Menu } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/shared/components/layout/container";
+import { buttonStyles } from "@/shared/components/ui/button";
+import { NavLink } from "@/shared/components/layout/nav-link";
 
 export interface NavbarItem {
   href: string;
@@ -15,18 +17,18 @@ interface NavbarProps {
   navLabel: string;
   /** Texto del botón del menú en móvil. */
   menuLabel: string;
+  /** Llamada a la acción destacada (p. ej. pedir cotización). */
+  cta: NavbarItem;
   /** Controles de la derecha (tema, idioma…). */
   actions?: ReactNode;
 }
-
-const linkClass =
-  "text-muted hover:text-foreground rounded-md px-3 py-2 text-sm transition-colors";
 
 export function Navbar({
   brand,
   items,
   navLabel,
   menuLabel,
+  cta,
   actions,
 }: NavbarProps) {
   return (
@@ -40,13 +42,11 @@ export function Navbar({
         </Link>
 
         {/* Escritorio */}
-        <nav aria-label={navLabel} className="hidden md:block">
+        <nav aria-label={navLabel} className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {items.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={linkClass}>
-                  {item.label}
-                </Link>
+                <NavLink href={item.href}>{item.label}</NavLink>
               </li>
             ))}
           </ul>
@@ -54,9 +54,15 @@ export function Navbar({
 
         <div className="flex items-center gap-2">
           {actions}
+          <Link
+            href={cta.href}
+            className={buttonStyles({ size: "sm", className: "max-sm:hidden" })}
+          >
+            {cta.label}
+          </Link>
 
           {/* Móvil: <details> es accesible por teclado y no necesita JavaScript */}
-          <details className="group relative md:hidden">
+          <details className="group relative lg:hidden">
             <summary
               aria-label={menuLabel}
               className="border-border text-foreground hover:bg-elevated flex size-10 cursor-pointer list-none items-center justify-center rounded-md border [&::-webkit-details-marker]:hidden"
@@ -68,11 +74,16 @@ export function Navbar({
               className="border-border bg-surface absolute top-12 right-0 w-56 rounded-xl border p-2 shadow-lg"
             >
               <ul className="flex flex-col">
+                <li className="sm:hidden">
+                  <NavLink href={cta.href} className="text-accent block">
+                    {cta.label}
+                  </NavLink>
+                </li>
                 {items.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className={`${linkClass} block`}>
+                    <NavLink href={item.href} className="block">
                       {item.label}
-                    </Link>
+                    </NavLink>
                   </li>
                 ))}
               </ul>

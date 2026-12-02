@@ -74,6 +74,12 @@ export default async function LocaleLayout({
   const nav = await getTranslations("Nav");
   const footer = await getTranslations("Footer");
   const year = await getCurrentYear();
+  const links = navItems(HAS_PROJECTS).map(({ id, href }) => ({
+    id,
+    href,
+    label: nav(id),
+  }));
+  const mainLinks = links.filter((link) => link.id !== "contact");
   const meta = await getTranslations("Meta");
 
   return (
@@ -90,10 +96,8 @@ export default async function LocaleLayout({
             <SkipLink href="#contenido" label={common("skipToContent")} />
             <Navbar
               brand={SITE.name}
-              items={navItems(HAS_PROJECTS).map(({ id, href }) => ({
-                href,
-                label: nav(id),
-              }))}
+              items={mainLinks}
+              cta={{ href: "/contact", label: nav("quote") }}
               navLabel={common("mainNav")}
               menuLabel={common("menu")}
               actions={
@@ -108,6 +112,16 @@ export default async function LocaleLayout({
             </main>
             <Footer
               brand={SITE.name}
+              columns={[
+                { title: footer("explore"), links: mainLinks },
+                {
+                  title: footer("more"),
+                  links: [
+                    { href: "/contact", label: nav("contact") },
+                    { href: "/privacy", label: footer("privacy") },
+                  ],
+                },
+              ]}
               subtitle={footer("subtitle")}
               rights={footer("rights", { year })}
             />

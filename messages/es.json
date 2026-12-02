@@ -28,7 +28,9 @@
     "technologies": "Tecnologías",
     "projects": "Proyectos",
     "process": "Proceso",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "faq": "Preguntas",
+    "quote": "Cotizar"
   },
   "Hero": {
     "eyebrow": "Ingeniería de software · Innovación digital",
@@ -83,7 +85,8 @@
         "title": "Consultoría técnica",
         "summary": "Arquitectura, revisión de código y acompañamiento a tu equipo."
       }
-    }
+    },
+    "more": "Ver todos los servicios"
   },
   "Technologies": {
     "title": "Nuestro stack tecnológico",
@@ -153,7 +156,10 @@
   },
   "Footer": {
     "subtitle": "Software Engineering · Digital Innovation",
-    "rights": "© {year} DevZeroEc. Todos los derechos reservados."
+    "rights": "© {year} DevZeroEc. Todos los derechos reservados.",
+    "explore": "Explorar",
+    "more": "Más",
+    "privacy": "Privacidad"
   },
   "NotFound": {
     "title": "Página no encontrada",
@@ -204,6 +210,150 @@
       "form": {
         "invalid": "Revisa los datos e inténtalo de nuevo.",
         "sendFailed": "No pudimos enviar tu solicitud. Inténtalo de nuevo en unos minutos."
+      }
+    }
+  },
+  "WhyUs": {
+    "title": "Por qué nosotros",
+    "text": "Cómo nos gusta trabajar.",
+    "reasons": {
+      "architecture": {
+        "title": "Código que se puede mantener",
+        "text": "Arquitectura clara y modular para que el producto pueda crecer."
+      },
+      "transparency": {
+        "title": "Transparencia",
+        "text": "Sabes en qué estamos, qué sigue y por qué."
+      },
+      "performance": {
+        "title": "Rendimiento y accesibilidad",
+        "text": "Interfaces rápidas y usables por todas las personas."
+      },
+      "support": {
+        "title": "Acompañamiento",
+        "text": "Seguimos disponibles después de publicar."
+      }
+    }
+  },
+  "Faq": {
+    "title": "Preguntas frecuentes",
+    "items": {
+      "start": {
+        "question": "¿Cómo empieza un proyecto?",
+        "answer": "Con una conversación para entender tu idea y tu objetivo. A partir de ahí preparamos una propuesta."
+      },
+      "time": {
+        "question": "¿Cuánto tarda?",
+        "answer": "Depende del alcance. En la propuesta indicamos etapas y plazos estimados."
+      },
+      "price": {
+        "question": "¿Cuánto cuesta?",
+        "answer": "Cada proyecto se cotiza según lo que necesita. Cuéntanos el tuyo y te respondemos con una propuesta."
+      },
+      "ownership": {
+        "question": "¿De quién es el código?",
+        "answer": "Se define por escrito en la propuesta antes de empezar."
+      },
+      "support": {
+        "question": "¿Dan soporte después de publicar?",
+        "answer": "Sí, se puede acordar mantenimiento y mejoras posteriores."
+      }
+    }
+  },
+  "ServicesPage": {
+    "metaTitle": "Servicios",
+    "metaDescription": "Desarrollo web, móvil y a medida, integraciones, diseño y consultoría de software.",
+    "title": "Servicios",
+    "text": "Lo que podemos construir contigo.",
+    "quote": "Cotizar",
+    "items": {
+      "web": {
+        "detail": "Sitios y aplicaciones web pensados para tu negocio, rápidos y fáciles de usar.",
+        "points": {
+          "p1": "Diseño adaptable a móvil y escritorio",
+          "p2": "Buenas prácticas de SEO y rendimiento",
+          "p3": "Panel o integraciones según se necesite"
+        }
+      },
+      "mobile": {
+        "detail": "Aplicaciones móviles para llegar a tus usuarios donde están.",
+        "points": {
+          "p1": "Android e iOS",
+          "p2": "Interfaz clara y consistente",
+          "p3": "Publicación en las tiendas"
+        }
+      },
+      "custom": {
+        "detail": "Software hecho a la medida de tus procesos.",
+        "points": {
+          "p1": "Levantamiento de necesidades",
+          "p2": "Entregas por etapas",
+          "p3": "Código documentado"
+        }
+      },
+      "integrations": {
+        "detail": "Conectamos tus sistemas para que la información fluya sin trabajo manual.",
+        "points": {
+          "p1": "APIs y servicios de terceros",
+          "p2": "Automatización de tareas",
+          "p3": "Manejo cuidadoso de los datos"
+        }
+      },
+      "design": {
+        "detail": "Diseño de experiencia e interfaz centrado en las personas.",
+        "points": {
+          "p1": "Prototipos antes de programar",
+          "p2": "Sistema visual coherente",
+          "p3": "Accesibilidad desde el inicio"
+        }
+      },
+      "consulting": {
+        "detail": "Orientación técnica para decidir con criterio.",
+        "points": {
+          "p1": "Revisión de arquitectura",
+          "p2": "Plan de mejora por prioridades",
+          "p3": "Acompañamiento al equipo"
+        }
+      }
+    }
+  },
+  "AboutPage": {
+    "metaTitle": "Nosotros",
+    "metaDescription": "Quiénes somos en DevZeroEc, una software factory de Ecuador, y cómo trabajamos.",
+    "title": "Nosotros",
+    "text": "Somos una software factory ecuatoriana que convierte ideas en productos digitales."
+  },
+  "Privacy": {
+    "metaTitle": "Privacidad",
+    "metaDescription": "Qué datos recoge el formulario de contacto de DevZeroEc y para qué se usan.",
+    "title": "Privacidad",
+    "text": "Qué datos recogemos y para qué.",
+    "draft": "Texto provisional pendiente de revisión legal. No es todavía una política definitiva.",
+    "contact": "Escríbenos sobre tus datos",
+    "sections": {
+      "collected": {
+        "title": "Datos que recogemos",
+        "text": "Lo que escribes en el formulario de contacto: nombre, correo, empresa y servicio (opcionales), mensaje e idioma."
+      },
+      "use": {
+        "title": "Para qué los usamos",
+        "text": "Solo para responder a tu solicitud y preparar una propuesta."
+      },
+      "providers": {
+        "title": "Proveedores",
+        "text": "El formulario se envía por correo mediante Resend, un proveedor externo."
+      },
+      "cookies": {
+        "title": "Preferencias en tu navegador",
+        "text": "Guardamos tu preferencia de tema en el navegador y puede usarse una cookie para recordar el idioma. No usamos publicidad ni analítica."
+      },
+      "retention": {
+        "title": "Conservación",
+        "text": "El plazo de conservación de los mensajes está por definir."
+      },
+      "rights": {
+        "title": "Tus derechos",
+        "text": "Puedes pedir ver, corregir o eliminar tus datos escribiéndonos."
       }
     }
   }

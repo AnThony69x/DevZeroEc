@@ -19,6 +19,15 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-02 · Fase 7: diseño base y páginas
+
+- **Qué se hizo:** páginas `/services`, `/about` y `/privacy` (es/en); en el inicio, secciones «Por qué nosotros» y preguntas frecuentes (`<details>`) y enlace a todos los servicios; navbar con página activa, botón «Cotizar», corte a `lg` y menú móvil que se cierra al navegar; footer con columnas de enlaces; `PageHeader` común (contacto incluido); `pageMetadata()` y sitemap con 5 rutas × 2 idiomas.
+- **Archivos / módulos:** módulos nuevos `services` y `legal`; `content/services/` (la lista pasa desde `home/data`, ahora con su icono; desaparece `SERVICE_SLUGS`); `home` (`why-us`, `faq`); `shared/components/layout/{page-header,nav-link,navbar,footer}`; `shared/lib/seo`; `app/**`; `messages/*`; ADR-0013 y documentación.
+- **Decisiones:** [ADR-0013](docs/06-decisiones/0013-sitio-multipagina.md) sustituye al 0002. Nosotros no tiene módulo: compone secciones de `home`. Sin proyectos inventados. Todo en la rama `feature/contacto`, sin crear ramas nuevas (pedido del usuario).
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (222) · `pnpm build` ✅ · `next start`: 200, una `<h1>`, título e imagen Open Graph en las páginas probadas, sitemap con 10 URL · Chrome real: capturas en claro y oscuro, escritorio, 800 px y móvil sin desbordamiento; navegación sin recarga, ancla desde otra página, FAQ, pie a privacidad, cambio de idioma, menú móvil y sin errores de consola (9/9) · JS inicial del inicio 198,2 kB gzip.
+- **Pendiente / riesgos:** textos de las páginas nuevas supuestos (las respuestas del FAQ comprometen comercialmente); privacidad es un borrador sin revisión legal; página de Proyectos sin datos; sin logo ni referencias de diseño, el refinamiento visual fue limitado; no se repitió la batería anterior de 37 comprobaciones de efectos (el guion temporal se perdió).
+- **Commit:** `<hash>` (pendiente de permiso)
+
 ## 2026-12-02 · Fase 7 nueva en el roadmap: diseño y páginas
 
 - **Qué se hizo:** nueva fase 7 «Diseño y páginas» (navbar y footer, secciones «Por qué nosotros» y preguntas frecuentes, páginas de Servicios, Nosotros y Privacidad; Proyectos solo con proyectos reales). «Optimización y despliegue» pasa a ser la fase 8 y se actualizan las referencias en la documentación y en una skill.

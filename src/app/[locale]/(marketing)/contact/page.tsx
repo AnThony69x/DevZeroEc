@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { SERVICES } from "@/content/services";
 import { routing } from "@/i18n/routing";
 import { ContactForm } from "@/modules/contact";
-import { SERVICE_SLUGS } from "@/modules/home";
-import { Section } from "@/shared/components/layout/section";
-import { SectionHeading } from "@/shared/components/ui/section-heading";
-import { languageAlternates, localizedPath } from "@/shared/lib/seo";
+import { Container } from "@/shared/components/layout/container";
+import { PageHeader } from "@/shared/components/layout/page-header";
+import { pageMetadata } from "@/shared/lib/seo";
 import { sendContactMessage } from "./actions";
 
 export async function generateMetadata({
@@ -16,18 +16,12 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "Contact" });
-  const path = localizedPath(locale, "/contact");
-
-  return {
+  return pageMetadata({
+    locale,
+    path: "/contact",
     title: t("metaTitle"),
     description: t("metaDescription"),
-    alternates: { canonical: path, languages: languageAlternates("/contact") },
-    openGraph: {
-      title: t("metaTitle"),
-      description: t("metaDescription"),
-      url: path,
-    },
-  };
+  });
 }
 
 export default async function ContactPage({
@@ -40,25 +34,20 @@ export default async function ContactPage({
   const tServices = await getTranslations("Services");
 
   return (
-    <Section id="contact-form">
-      <div className="mx-auto max-w-2xl">
-        <SectionHeading
-          as="h1"
-          id="contact-form-title"
-          title={t("title")}
-          description={t("text")}
-        />
-        <div className="mt-10">
+    <>
+      <PageHeader title={t("title")} description={t("text")} />
+      <Container className="py-16 sm:py-20">
+        <div className="mx-auto max-w-2xl">
           <ContactForm
             action={sendContactMessage}
             locale={locale}
-            services={SERVICE_SLUGS.map((slug) => ({
+            services={SERVICES.map(({ slug }) => ({
               value: slug,
               label: tServices(`items.${slug}.title`),
             }))}
           />
         </div>
-      </div>
-    </Section>
+      </Container>
+    </>
   );
 }

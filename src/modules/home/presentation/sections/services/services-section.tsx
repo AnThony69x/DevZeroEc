@@ -1,5 +1,8 @@
 import { useTranslations } from "next-intl";
-import { SERVICES } from "@/modules/home/data";
+import { ArrowRight } from "lucide-react";
+import { SERVICES } from "@/content/services";
+import { Link } from "@/i18n/navigation";
+import { buttonStyles } from "@/shared/components/ui/button";
 import { Reveal } from "@/shared/components/animations/reveal";
 import { Section } from "@/shared/components/layout/section";
 import { SectionHeading } from "@/shared/components/ui/section-heading";
@@ -28,6 +31,13 @@ export function ServicesSection() {
           </Reveal>
         ))}
       </ul>
+      <Link
+        href="/services"
+        className={buttonStyles({ variant: "outline", className: "mt-10" })}
+      >
+        {t("more")}
+        <ArrowRight aria-hidden className="size-4" />
+      </Link>
     </Section>
   );
 }

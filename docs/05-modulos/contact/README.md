@@ -11,7 +11,7 @@
 | `name` | string | obligatorio, 2–100 caracteres (`name.required`, `name.tooShort`, `name.tooLong`) |
 | `email` | string | obligatorio, email válido (`email.required`, `email.invalid`) |
 | `company` | string | opcional, ≤ 100 |
-| `service` | string | opcional, uno de los identificadores de `SERVICES` de `modules/home/data` (`service.invalid`; llega a la acción por `SERVICE_SLUGS` de `@/modules/home`) |
+| `service` | string | opcional, uno de los identificadores de `SERVICES` de `content/services/` (`service.invalid`) |
 | `message` | string | obligatorio, 10–2000 caracteres (`message.required`, `message.tooShort`, `message.tooLong`) |
 | `website` | string | **honeypot**: oculto; si viene relleno, se descarta en silencio |
 

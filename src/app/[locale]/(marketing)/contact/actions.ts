@@ -1,8 +1,8 @@
 "use server";
 
 import { hasLocale } from "next-intl";
+import { SERVICES } from "@/content/services";
 import { routing } from "@/i18n/routing";
-import { SERVICE_SLUGS } from "@/modules/home";
 import {
   createResendContactMessageSender,
   SendContactMessageUseCase,
@@ -43,7 +43,7 @@ export async function sendContactMessage(
   // configuración del correo; si falta, el caso de uso lo registra y responde `form.sendFailed`.
   const useCase = new SendContactMessageUseCase(
     { send: (message) => createResendContactMessageSender().send(message) },
-    { services: SERVICE_SLUGS },
+    { services: SERVICES.map((service) => service.slug) },
   );
 
   const result = await useCase.execute(raw);

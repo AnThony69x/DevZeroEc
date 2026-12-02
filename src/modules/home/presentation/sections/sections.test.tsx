@@ -5,9 +5,11 @@ import en from "../../../../../messages/en.json";
 import es from "../../../../../messages/es.json";
 import { NAV_ITEMS, navItems } from "@/content/site";
 import { PROJECTS } from "@/modules/home/data";
-import { SERVICES } from "@/modules/home/data";
+import { SERVICES } from "@/content/services";
 import { AboutSection } from "./about";
 import { CtaSection } from "./cta";
+import { FaqSection } from "./faq";
+import { WhyUsSection } from "./why-us";
 import { HeroSection } from "./hero";
 import { ProcessSection } from "./process";
 import { ProjectsSection } from "./projects";
@@ -23,9 +25,11 @@ function renderLanding(locale: "es" | "en") {
       <HeroSection />
       <AboutSection />
       <ServicesSection />
+      <WhyUsSection />
       <TechnologiesSection />
       <ProjectsSection />
       <ProcessSection />
+      <FaqSection />
       <CtaSection />
     </NextIntlClientProvider>,
   );
@@ -53,8 +57,10 @@ describe("landing", () => {
     expect(titulos).toEqual([
       "Quiénes somos",
       "Servicios",
+      "Por qué nosotros",
       "Nuestro stack tecnológico",
       "Cómo trabajamos",
+      "Preguntas frecuentes",
       "¿Tienes una idea? Hagámosla realidad.",
     ]);
   });
@@ -66,8 +72,10 @@ describe("landing", () => {
     ).toEqual([
       "About us",
       "Services",
+      "Why us",
       "Our technology stack",
       "How we work",
+      "Frequently asked questions",
       "Have an idea? Let's make it real.",
     ]);
   });
@@ -122,6 +130,16 @@ describe("landing", () => {
       .map((a) => a.getAttribute("href"));
     expect(hrefs.some((h) => h?.endsWith("/contact"))).toBe(true);
     expect(hrefs.some((h) => h?.endsWith("#services"))).toBe(true);
+    expect(hrefs.some((h) => h?.endsWith("/services"))).toBe(true);
+  });
+
+  it("las preguntas frecuentes se despliegan con <details> y la respuesta está en el HTML", () => {
+    const { container } = renderLanding("es");
+    const items = container.querySelectorAll("#faq details");
+    expect(items.length).toBeGreaterThan(0);
+    for (const item of items) {
+      expect(item.querySelector("p")?.textContent).toMatch(/\S/);
+    }
   });
 
   it("no hay sección de proyectos mientras no haya proyectos reales", () => {

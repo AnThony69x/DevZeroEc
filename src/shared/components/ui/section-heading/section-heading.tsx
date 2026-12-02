@@ -6,8 +6,6 @@ interface SectionHeadingProps {
   title: string;
   description?: string;
   className?: string;
-  /** Nivel del título: h2 en la landing; h1 en páginas con una sola sección (p. ej. contacto). */
-  as?: "h1" | "h2";
 }
 
 export function SectionHeading({
@@ -15,16 +13,15 @@ export function SectionHeading({
   title,
   description,
   className,
-  as: Heading = "h2",
 }: SectionHeadingProps) {
   return (
     <header className={cn("max-w-2xl", className)}>
-      <Heading
+      <h2
         id={id}
         className="font-display text-foreground text-3xl font-semibold tracking-tight sm:text-4xl"
       >
         {title}
-      </Heading>
+      </h2>
       {description ? (
         <p className="text-muted mt-4 text-lg">{description}</p>
       ) : null}

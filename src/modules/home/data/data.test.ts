@@ -1,14 +1,16 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
+import { SERVICES } from "@/content/services";
 import { navItems } from "@/content/site";
 import en from "../../../../messages/en.json";
 import es from "../../../../messages/es.json";
 
 import {
+  FAQ_IDS,
   PRINCIPLES,
+  REASONS,
   PROCESS_STEPS,
   PROJECTS,
-  SERVICES,
   TECHNOLOGY_GROUPS,
   TERMINAL_LINES,
 } from ".";
@@ -37,6 +39,18 @@ describe("content ↔ messages", () => {
     ...PRINCIPLES.map(({ id }): [string, string[]] => [
       `About.principles.${id}`,
       ["title", "text"],
+    ]),
+    ...SERVICES.map(({ slug }): [string, string[]] => [
+      `ServicesPage.items.${slug}`,
+      ["detail", "points.p1", "points.p2", "points.p3"],
+    ]),
+    ...REASONS.map(({ id }): [string, string[]] => [
+      `WhyUs.reasons.${id}`,
+      ["title", "text"],
+    ]),
+    ...FAQ_IDS.map((id): [string, string[]] => [
+      `Faq.items.${id}`,
+      ["question", "answer"],
     ]),
     ...PROCESS_STEPS.map(({ id }): [string, string[]] => [
       `Process.steps.${id}`,
@@ -100,7 +114,7 @@ describe("content", () => {
       .filter((i) => i.href.startsWith("/#"))
       .map((i) => i.href.slice(2));
     expect(anchors).toEqual(
-      expect.arrayContaining(["about", "services", "technologies", "process"]),
+      expect.arrayContaining(["technologies", "process", "faq"]),
     );
   });
 });

@@ -10,7 +10,7 @@ Para no duplicar y para que i18n funcione, el contenido se separa en dos capas:
 Los archivos de `content/` referencian el texto **por clave**:
 
 ```ts
-// src/modules/home/data/services/
+// src/content/services/
 export interface ServiceItem {
   slug: string;          // también es la clave: Services.<slug>.title / .summary
   icon: LucideIconName;
