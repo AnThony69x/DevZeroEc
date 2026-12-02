@@ -19,13 +19,21 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-01 · Repositorio remoto en GitHub
+
+- **Qué se hizo:** se creó el repositorio privado `AnThony69x/DevZeroEc` (https://github.com/AnThony69x/DevZeroEc), se configuró `origin` y se subieron `main` y `develop`.
+- **Archivos / módulos:** configuración de Git (sin cambios en el código).
+- **Verificado:** `gh repo view` confirma visibilidad PRIVATE; ambas ramas rastrean `origin`.
+- **Pendiente / riesgos:** ninguno por ahora.
+- **Commit:** véase `git log`
+
 ## 2026-12-01 · Inicialización de Git
 
 - **Qué se hizo:** `git init` con rama `main`. La rama `develop` se crea a partir del primer commit (Git no permite ramas sin commits).
 - **Archivos / módulos:** `.git/`.
 - **Verificado:** `git status` lista `BITACORA.md`, `CLAUDE.md`, `README.md` y `docs/` sin versionar.
 - **Pendiente / riesgos:** primer commit en `main` y creación de `develop`, a la espera de autorización. Sin remoto configurado.
-- **Commit:** —
+- **Commit:** `322fed0`
 
 ## 2026-12-01 · Documentación inicial del proyecto
 
