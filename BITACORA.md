@@ -19,6 +19,15 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-01 · Fase 1: proyecto base y herramientas
+
+- **Qué se hizo:** proyecto Next.js 16.4.6 (React 19.3, Tailwind 4.3, TypeScript strict) generado en carpeta temporal y copiado al repo sin pisar `README.md`. Añadidos Prettier (+ plugin de Tailwind), Vitest (jsdom, alias `@`), ESLint con `eslint-plugin-boundaries` (reglas de capas), scripts de `package.json`, `.env.example` y CI de GitHub Actions.
+- **Archivos / módulos:** `package.json`, `eslint.config.mjs`, `vitest.config.ts`, `.prettierrc.json`, `.prettierignore`, `.env.example`, `.github/workflows/ci.yml`, `src/` (plantilla por defecto sin tocar), `AGENTS.md` (generado por Next), docs de stack, setup, calidad, CI y roadmap.
+- **Decisiones / hallazgos:** `@types/node` pasó de 20 a 24 (peer de Vitest 5). `typecheck` ejecuta `next typegen` antes de `tsc` (si no, falla en un checkout limpio por tipos globales como `LayoutProps`). `.gitignore` ignoraba `.env.example`: se añadió la excepción. Se conserva `AGENTS.md`.
+- **Verificado:** `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` y `pnpm audit` OK desde un árbol limpio. Reglas de capas probadas con 4 importaciones prohibidas (todas fallan) y una cadena válida (pasa). Vitest probado con un test temporal (borrado).
+- **Pendiente / riesgos:** el workflow de CI no se ha ejecutado en GitHub. Protección de ramas sin configurar (es un cambio en GitHub y puede requerir plan de pago en repos privados). La página por defecto de Next sigue ahí hasta la fase 2/3.
+- **Commit:** véase `git log`
+
 ## 2026-12-01 · Documentación v2: idiomas, temas, calidad y decisiones
 
 - **Qué se hizo:** se amplió la documentación antes de programar. Nuevos: `i18n.md` (es/en con next-intl), `temas-claro-oscuro.md` (tokens semánticos), `contenido.md` (texto vs estructura), `seo.md`, `rendimiento-y-accesibilidad.md`, `calidad.md` (lint que hace cumplir las capas), `testing.md`, `ci-y-despliegue.md` y `docs/06-decisiones/` con 7 ADR. Se reescribieron arquitectura, estructura de carpetas, stack, setup, convenciones, módulos, roadmap (ahora 8 fases) y reglas de `CLAUDE.md`.

@@ -5,6 +5,8 @@ Stack: Next.js (App Router) + TypeScript estricto + Tailwind CSS + next-intl (es
 
 **Bitácora:** [BITACORA.md](BITACORA.md) (raíz). Cada avance se anota ahí; ver reglas abajo.
 
+> Next.js 16 difiere de lo que muchos modelos conocen: lee [`AGENTS.md`](AGENTS.md) y consulta `node_modules/next/dist/docs/` antes de escribir código de Next.js.
+
 ## Antes de tocar código, lee el documento que aplique
 
 | Carpeta | Documento | Tema |

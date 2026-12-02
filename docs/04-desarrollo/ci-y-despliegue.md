@@ -8,13 +8,13 @@ Archivo `.github/workflows/ci.yml`, en cada PR y push a `develop`/`main`:
 2. `pnpm install --frozen-lockfile`
 3. `pnpm lint`
 4. `pnpm typecheck`
-5. `pnpm check:i18n`
-6. `pnpm test`
-7. `pnpm build`
-8. `pnpm audit --audit-level=high`
+5. `pnpm test`
+6. `pnpm build`
+7. `pnpm audit --audit-level=high`
+8. (Fase 2) `pnpm check:i18n`
 9. (Fase 7) e2e con Playwright y Lighthouse CI.
 
-Un PR no se mezcla si el CI falla. Proteger `main` y `develop` en GitHub: PR obligatorio y CI verde.
+El workflow existe (`.github/workflows/ci.yml`) pero **aún no se ha ejecutado en GitHub**; las versiones de las acciones (`checkout`, `setup-node`, `pnpm/action-setup`) están por confirmar en su primera ejecución. Un PR no se mezcla si el CI falla. Proteger `main` y `develop` en GitHub: PR obligatorio y CI verde.
 
 ## Entornos
 

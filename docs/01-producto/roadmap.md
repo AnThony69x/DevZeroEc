@@ -9,11 +9,11 @@ Se avanza **fase por fase**. Marcar `[x]` al terminar cada tarea y anotar el ava
 - [ ] Textos de cada sección en español e inglés
 
 ## Fase 1 — Configuración del proyecto
-- [ ] Crear proyecto Next.js con pnpm ([setup.md](../04-desarrollo/setup.md))
-- [ ] TypeScript strict, ESLint (fronteras), Prettier
-- [ ] Vitest configurado y scripts de [calidad.md](../04-desarrollo/calidad.md)
-- [ ] CI en GitHub Actions ([ci-y-despliegue.md](../04-desarrollo/ci-y-despliegue.md))
-- [ ] Protección de ramas `main` y `develop`
+- [x] Crear proyecto Next.js con pnpm ([setup.md](../04-desarrollo/setup.md))
+- [x] TypeScript strict, ESLint (fronteras verificadas), Prettier
+- [x] Vitest configurado y scripts de [calidad.md](../04-desarrollo/calidad.md)
+- [x] CI en GitHub Actions escrito ([ci-y-despliegue.md](../04-desarrollo/ci-y-despliegue.md)); falta verlo correr en GitHub
+- [ ] Protección de ramas `main` y `develop` (requiere decidir; ver BITACORA)
 
 ## Fase 2 — Fundaciones: idiomas, temas y design system
 - [ ] `next-intl`: rutas `[locale]`, `messages/es.json` y `en.json`, `check:i18n`

@@ -43,4 +43,10 @@ Principio: **se instala una librería cuando existe una necesidad concreta**, no
 
 | Fecha | Paquete | Versión | Motivo |
 | --- | --- | --- | --- |
-| — | — | — | — |
+| 2026-12-01 | `next` / `react` / `react-dom` | 16.4.6 / 19.3.0 / 19.3.0 | Base (create-next-app) |
+| 2026-12-01 | `tailwindcss` / `@tailwindcss/turbopack` | 4.3.3 | Estilos (base) |
+| 2026-12-01 | `typescript`, `eslint` (9), `eslint-config-next` | 5.9.3 / 9.39.5 / 16.4.6 | Base |
+| 2026-12-01 | `@types/node` | 24.x | Alinear con Node 24 y con el peer de Vitest (create-next-app instalaba 20) |
+| 2026-12-01 | `prettier`, `prettier-plugin-tailwindcss` | 3.10.1 / 0.8.1 | Formato |
+| 2026-12-01 | `eslint-plugin-boundaries`, `eslint-import-resolver-typescript` | 7.4.5 / 4.4.5 | Reglas de capas; el resolver permite entender el alias `@/*` |
+| 2026-12-01 | `vitest`, `@vitejs/plugin-react`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom` | 5.1.2 / 6.3.0 / 31.0.1 / 16.3.3 / 8.0.0 | Pruebas unitarias y de componentes |
