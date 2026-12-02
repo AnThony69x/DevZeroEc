@@ -19,6 +19,7 @@ docs/
 ├── 03-diseno/          cómo se ve
 │   ├── design-system.md
 │   ├── componentes-de-terceros.md
+│   ├── catalogo-de-efectos.md
 │   ├── temas-claro-oscuro.md
 │   ├── componentes-y-efectos.md
 │   └── rendimiento-y-accesibilidad.md

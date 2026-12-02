@@ -98,7 +98,7 @@ Las tres son **la misma plantilla de 65 líneas** con solo el título cambiado (
 | Dependencias pesadas (`three`, `ogl`, `matter-js`, rapier…) | `react-bits` | No instalar sin medir y sin anotar en `stack.md` |
 | Remite a skills inexistentes aquí (`hue`, `impeccable-*`, `interface-design`, `baseline-ui`…) | `react-bits` | Se ignoran esas referencias |
 | Tailwind v3 en el ejemplo de `spotlight` | `aceternity-ui` | La propia skill indica el equivalente v4 (`@theme`) |
-| Sin comprobar: que `@magicui` esté preconfigurado en shadcn y que la URL de `@aceternity` sea la oficial | Magic UI, Aceternity | Confirmar al ejecutar `shadcn init` (fase 2) |
+| ~~Sin comprobar: registros de Magic UI y Aceternity~~ | Magic UI, Aceternity | **Resuelto** en el [catálogo de efectos](../03-diseno/catalogo-de-efectos.md): ambos registros responden (`magicui.design/r/{name}.json`, `ui.aceternity.com/registry/{name}.json`). Queda ver si `shadcn` los trae preconfigurados al crear `components.json` (fase 4) |
 
 ## Precedencia
 

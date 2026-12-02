@@ -23,6 +23,7 @@ Stack: Next.js (App Router) + TypeScript estricto + Tailwind CSS + next-intl (es
 | | [cache-components.md](docs/02-arquitectura/cache-components.md) | **Leer antes de usar fecha, `params`, `usePathname` o `notFound()`**: trampas de `cacheComponents` |
 | `03-diseno/` | [design-system.md](docs/03-diseno/design-system.md) | Paleta de marca, tipografía |
 | | [componentes-de-terceros.md](docs/03-diseno/componentes-de-terceros.md) | Registro de componentes copiados y licencias |
+| | [catalogo-de-efectos.md](docs/03-diseno/catalogo-de-efectos.md) | Efectos candidatos con peso medido, paquetes A/B/C y decisiones pendientes |
 | | [temas-claro-oscuro.md](docs/03-diseno/temas-claro-oscuro.md) | Tokens semánticos y temas |
 | | [componentes-y-efectos.md](docs/03-diseno/componentes-y-efectos.md) | Componentes UI y efectos |
 | | [rendimiento-y-accesibilidad.md](docs/03-diseno/rendimiento-y-accesibilidad.md) | Presupuestos y reglas |

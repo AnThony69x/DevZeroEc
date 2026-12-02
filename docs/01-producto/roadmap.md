@@ -35,6 +35,8 @@ Se avanza **fase por fase**. Marcar `[x]` al terminar cada tarea y anotar el ava
 - [x] CTA
 
 ## Fase 4 — Experiencia interactiva
+- [ ] **Elegir los efectos** del [catálogo](../03-diseno/catalogo-de-efectos.md) (paquete A, B o C) y registrar la decisión como ADR
+- [ ] `components.json` con los registros verificados y `aliases` hacia `src/shared/` (ADR-0009)
 - [ ] Motion provider con reduced motion
 - [ ] Terminal animada
 - [ ] Spotlight / glow cards

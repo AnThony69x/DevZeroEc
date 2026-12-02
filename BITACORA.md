@@ -19,6 +19,17 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-01 · Catálogo de efectos visuales (propuesta para la fase 4)
+
+- **Qué se hizo:** `docs/03-diseno/catalogo-de-efectos.md`: candidatos de React Bits, Magic UI y Aceternity por sección (fondo y terminal del Hero, cursor, tarjetas, CTA, tecnologías, proceso), con técnica, peso **medido** y motor que arrastra; tres paquetes (A mínimo, B recomendado, C alto impacto), lo descartado, reglas de adopción y las 8 decisiones pendientes. No se instaló ni escribió ningún efecto.
+- **Archivos / módulos:** solo documentación: catálogo nuevo; `rendimiento-y-accesibilidad.md`, `.claude/rules/animaciones-y-efectos.md`, `skills-externas.md`, `roadmap.md`, `CLAUDE.md`, `docs/README.md`.
+- **Decisiones:** ninguna de diseño todavía (hay que elegir). Propuesta: paquete B, GSAP descartado, Lenis no, fragmentos de código con el cursor como componente propio.
+- **Corrección importante:** el presupuesto "≤ 170 kB de JS inicial" era **inalcanzable**: una app de Next 16.4.6 vacía pesa 180,1 kB gzip y el sitio actual 196,4 kB (+16 kB nuestros). Nuevo presupuesto sobre el suelo: ruta crítica ≤ 215 kB y efectos diferidos ≤ 80 kB. Es una propuesta a validar con Lighthouse en la fase 7.
+- **Hallazgos:** (1) el código de cada efecto pesa 0,4–9 kB; lo caro es el motor: Motion núcleo 5,5 kB + funciones 29,1 kB diferidas (o 47,8 kB con `motion.div`), GSAP 27,7–45,3 kB, Lenis 6,1 kB. (2) Magic UI y Aceternity no tratan `prefers-reduced-motion` (React Bits sí, a verificar por componente). (3) `card-spotlight` de Aceternity arrastra `three` + `@react-three/fiber`. (4) Algunos componentes de Aceternity devuelven 401 (no gratuitos). (5) Los registros de React Bits, Magic UI y Aceternity responden: queda resuelto ese pendiente de las skills.
+- **Verificado:** descarga y análisis de 45 componentes de los tres registros (dependencias, técnica, señales de movimiento reducido, peso minificado y comprimido); medición de los motores en un proyecto aparte con esbuild; medición del sitio y de una app vacía de Next 16 sobre builds de producción reales.
+- **Pendiente / riesgos:** (a) **elegir paquete y efectos** (tabla del apartado 7 del catálogo). (b) No medido: CPU/GPU en ejecución, batería, LCP/INP ni Lighthouse; los pesos son estáticos. (c) Los componentes de React Bits piden `motion@^12`; se instalaría la 14: compatibilidad de importación esperada pero no probada. (d) El soporte de `animation-timeline: view()` no está verificado. (e) Las sumas de los paquetes son aproximadas.
+- **Commit:** véase `git log`
+
 ## 2026-12-01 · Fase 3: landing principal con contenido provisional
 
 - **Qué se hizo:** la landing completa como Server Components: `HeroSection` (lema con acento en rich text, descripción, dos CTA y terminal decorativa), `AboutSection` (+3 principios), `ServicesSection` (6 tarjetas), `TechnologiesSection`, `ProjectsSection` (oculta mientras no haya proyectos), `ProcessSection` (lista ordenada de 4 pasos) y `CtaSection`. Componentes compartidos nuevos: `Section` (ancla + `aria-labelledby`) y `SectionHeading`. Datos en `src/content/{services,about,technologies,process,projects,terminal}.ts`; textos en `messages/` (es y en). La navegación incluye "Nosotros" y oculta "Proyectos" sin proyectos reales. Se retiró la página provisional "Sitio en construcción".

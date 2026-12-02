@@ -10,10 +10,15 @@ Los efectos visuales son el mayor riesgo de rendimiento. Estos límites son **re
 | LCP | ≤ 2.5 s |
 | INP | ≤ 200 ms |
 | CLS | ≤ 0.1 |
-| JS inicial de la ruta `/[locale]` | ≤ 170 kB gzip (ajustar al medir el primer build) |
+| JS de la ruta crítica de `/[locale]` | **≤ 215 kB gzip**. Medido el 2026-12-01: una app de Next 16.4.6 **vacía** ya pesa 180,1 kB y el sitio actual 196,4 kB (el 170 anterior era inalcanzable) |
+| JS de efectos, **diferido** (tras pintar) | ≤ 80 kB gzip adicionales (Motion `domAnimation` 29 kB, WebGL…). Ver [catalogo-de-efectos.md](catalogo-de-efectos.md) |
 | Peso de imagen hero | ≤ 200 kB (AVIF/WebP vía `next/image`) |
 
 ## Reglas
+
+- **El `<h1>` del Hero es el elemento LCP**: ningún efecto puede dejarlo invisible hasta que cargue JavaScript.
+- Motion con `LazyMotion` y `m` (núcleo 5,5 kB; las funciones se cargan diferidas), nunca `motion.div` (47,8 kB).
+- Para medir: `pnpm build`, servidor de producción y gzip -9 de cada `.js` de la ruta (método en el catálogo de efectos).
 
 - Server Components por defecto; `'use client'` solo en hojas.
 - Efectos pesados (canvas, partículas, grid dinámico) con `next/dynamic` y `ssr: false`, cargados **después** del contenido principal, y pausados cuando no están en pantalla (`IntersectionObserver`).

@@ -11,13 +11,14 @@ Efectos visuales y animación. **Esta regla prevalece sobre las skills de tercer
 **Comandos y destino**
 - Solo pnpm: `pnpm dlx shadcn@latest add …` (no `npx`), `pnpm add …` (no `npm i`). Lo que instala un registro es código de terceros que pasa a ser nuestro: léelo antes de aceptarlo.
 - Los componentes copiados no van a `components/ui`: en `components.json` los `aliases` apuntan a nuestra arquitectura (`ui` → `@/shared/presentation/components/ui`, `utils` → `@/shared/lib/utils`, `components` → `@/shared/presentation/components`, `lib` → `@/shared/lib`, `hooks` → `@/shared/hooks`). Fondos y efectos de cursor se mueven a `.../components/animations/`.
-- Registros: `@react-bits` = `https://reactbits.dev/r/{name}.json` (README oficial); `@aceternity` = `https://ui.aceternity.com/registry/{name}.json` (según su skill; confirmar en su web); `@magicui`: confirmar en su documentación si shadcn lo trae preconfigurado. React Bits: variante `TS-TW`.
+- Registros **verificados** (responden y entregan el código): `@react-bits` = `https://reactbits.dev/r/{name}.json` (variante `TS-TW`); `@magicui` = `https://magicui.design/r/{name}.json`; `@aceternity` = `https://ui.aceternity.com/registry/{name}.json` (solo componentes gratuitos: algunos devuelven 401). Si `shadcn` no los trae preconfigurados, se declaran en `registries`.
 - Cada componente copiado se anota en `docs/03-diseno/componentes-de-terceros.md`.
 
 **Adaptar al instalar**
 - Colores fijos (`white`, `black`, `neutral-950`, hex) → tokens semánticos. Aceternity y React Bits son *dark-first*: prueba también el tema claro.
 - Textos por i18n o props; `'use client'` solo si hace falta.
-- Imports de `motion/react`, nunca `framer-motion`.
+- Imports de `motion/react`, nunca `framer-motion`. Usa `m` con `LazyMotion` (funciones cargadas de forma diferida), no `motion.div`. El `<h1>` del Hero no espera a ningún efecto (es el LCP).
+- Elige los efectos del [catálogo](../../docs/03-diseno/catalogo-de-efectos.md) (peso medido de cada uno); no añadas uno fuera de él sin medirlo.
 
 **Motores de animación**
 - Motion es el motor por defecto. GSAP solo para secuencias y scroll complejos, con `useGSAP` (`@gsap/react`). Nunca los dos sobre el mismo elemento.
