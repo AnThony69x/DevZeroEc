@@ -8,7 +8,7 @@
 
 - Node.js LTS
 - pnpm (`corepack enable`)
-- Cuenta de Resend (fase 6) y de Vercel (fase 7)
+- Cuenta de Resend (fase 6) y de Vercel (fase 8)
 
 ## Crear el proyecto (solo una vez, fase 1)
 
@@ -47,7 +47,7 @@ pnpm add motion
 pnpm add zod react-hook-form @hookform/resolvers resend
 pnpm dlx shadcn@latest add input textarea label
 
-# Fase 7 — e2e y accesibilidad
+# Fase 8 — e2e y accesibilidad
 pnpm add -D @playwright/test @axe-core/playwright
 
 # Solo si hace falta (ver stack.md)

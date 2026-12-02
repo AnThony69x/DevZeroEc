@@ -19,6 +19,15 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-02 · Fase 7 nueva en el roadmap: diseño y páginas
+
+- **Qué se hizo:** nueva fase 7 «Diseño y páginas» (navbar y footer, secciones «Por qué nosotros» y preguntas frecuentes, páginas de Servicios, Nosotros y Privacidad; Proyectos solo con proyectos reales). «Optimización y despliegue» pasa a ser la fase 8 y se actualizan las referencias en la documentación y en una skill.
+- **Archivos / módulos:** `roadmap.md`, `seo.md`, `testing.md`, `claude-code.md`, `setup.md`, `ci-y-despliegue.md`, `contenido-provisional.md`, `catalogo-de-efectos.md`, `.claude/skills/react-testing-library`.
+- **Decisiones:** el diseño y las páginas van antes de optimizar. Crear páginas cambia el ADR-0002 (sitio de una sola página): se registrará un ADR nuevo al empezar la fase. Las entradas anteriores de la bitácora conservan la numeración antigua. La prueba de envío real con Resend queda aplazada por decisión del usuario.
+- **Verificado:** solo documentación; búsqueda de referencias a «fase 7» revisada. No se ejecutaron pruebas.
+- **Pendiente / riesgos:** confirmar páginas, referencias de diseño y contenido real; publicar páginas con contenido provisional sin avisar.
+- **Commit:** (hash en la siguiente entrada)
+
 ## 2026-12-01 · Fase 6: formulario de contacto
 
 - **Qué se hizo:** módulo `contact` con las cuatro capas: dominio (`ContactMessage.create`, códigos de error, contrato `ContactMessageSender`), aplicación (esquema Zod de forma y tamaño, `SendContactMessageUseCase` con honeypot), infraestructura (`ResendContactMessageSender`, texto plano, `replyTo` = email del visitante, `from` = remitente verificado) y presentación (`ContactForm` con `useActionState`, errores traducidos con `aria-describedby`, foco al primer error, conserva lo escrito). Página `/[locale]/contact` con metadatos, Server Action `actions.ts` y `/contact` en el sitemap. Textos es/en (`Contact.*`), token `--danger` en claro y oscuro con contraste AA probado, `SectionHeading` admite `h1`.
@@ -27,7 +36,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Seguridad:** auditoría independiente (`security-auditor`): sin hallazgos altos. Corregidos tres bajos: el email ya no admite varias direcciones ni formato `"Nombre" <x@y>`, `name` y `company` quedan en una línea (no se pueden forjar líneas del correo) y `locale` solo admite `xx` o `xx-XX`. Pendientes: cabeceras de seguridad (CSP, etc.) en la fase 7; límite de envíos si aparece spam (conviene alarma de cuota en Resend); `import "server-only"` en el sender (no añadido: ningún componente de cliente importa el módulo y evita otra dependencia).
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (186) · `pnpm build` ✅ · mutaciones (quitar el honeypot y poner el email del visitante en `from` hacen fallar pruebas) · Chrome real con `next start`: envío vacío → tres errores traducidos, foco en el nombre; envío válido sin configuración de correo → mensaje genérico y datos conservados; una sola `<h1>`; título «Contacto · DevZeroEc».
 - **Pendiente / riesgos:** **no se envió ningún correo real** (no hay clave de Resend ni correos definitivos): falta una prueba real con `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (dominio verificado) y `CONTACT_TO_EMAIL`; el 404 de prefetch de `/contact` desaparece, comprobar en Lighthouse; el correo al equipo va siempre en español.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `f3c35c5`
 
 ## 2026-12-01 · Sección de tecnologías por categorías
 

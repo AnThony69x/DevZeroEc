@@ -121,7 +121,7 @@ El peso crítico es lo que se suma a los 196,4 kB actuales; lo diferido carga de
 | Riesgo | Muy bajo | Bajo | Medio: GPU, batería, móvil |
 | Sensación | Sobria, técnica | **Equilibrada** | Cinematográfica |
 
-> Cómo se suma. **A**: `grid-pattern` 0,5 + `spotlight` 0,6 + terminal propia ~1 + fragmentos de código ~1,5 + `SpotlightCard` 2,8 + `shimmer-button` 0,8 + revelado CSS ~0,5 ≈ 7,7 kB. **B**: lo anterior con `terminal` + `typing-animation` (2,3) y `blur-fade` (0,5), más `Magnet` (2,0) y el núcleo de Motion (5,5) ≈ 17 kB; las funciones de Motion (29,1) van diferidas. **C**: B + `FaultyTerminal` (7,8, diferido). En B quedan unos 2 kB de margen en la ruta crítica, así que **cualquier efecto adicional debe ir diferido**. Son aproximaciones: el número que decide es **Lighthouse en móvil** (fase 7).
+> Cómo se suma. **A**: `grid-pattern` 0,5 + `spotlight` 0,6 + terminal propia ~1 + fragmentos de código ~1,5 + `SpotlightCard` 2,8 + `shimmer-button` 0,8 + revelado CSS ~0,5 ≈ 7,7 kB. **B**: lo anterior con `terminal` + `typing-animation` (2,3) y `blur-fade` (0,5), más `Magnet` (2,0) y el núcleo de Motion (5,5) ≈ 17 kB; las funciones de Motion (29,1) van diferidas. **C**: B + `FaultyTerminal` (7,8, diferido). En B quedan unos 2 kB de margen en la ruta crítica, así que **cualquier efecto adicional debe ir diferido**. Son aproximaciones: el número que decide es **Lighthouse en móvil** (fase 8).
 
 ## 5. Descartado y por qué
 

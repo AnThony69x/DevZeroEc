@@ -60,7 +60,17 @@ Se avanza **fase por fase**. Marcar `[x]` al terminar cada tarea y anotar el ava
 - [x] Pruebas de dominio, caso de uso, acción y formulario
 - [x] `/contact` en el sitemap
 
-## Fase 7 — Optimización y despliegue
+## Fase 7 — Diseño y páginas
+Va antes de optimizar: no tiene sentido medir páginas que aún cambian. El sitio hoy es de una sola página ([ADR-0002](../06-decisiones/0002-una-sola-pagina.md)): **antes de crear páginas se registra el cambio en un ADR nuevo**. Cada página en es/en y en claro/oscuro.
+- [ ] Diseño base: navbar (página activa, botón de cotización, menú móvil), footer completo y cabecera común de páginas interiores
+- [ ] Inicio: jerarquía y ritmo entre secciones; secciones «Por qué nosotros» y preguntas frecuentes
+- [ ] Página de Servicios con el detalle de cada servicio
+- [ ] Página Nosotros (historia, principios, proceso)
+- [ ] Página de Privacidad (texto provisional; debe revisarlo un responsable: el formulario recoge datos personales)
+- [ ] Página de Proyectos — **solo cuando haya proyectos reales**
+- [ ] Sitemap, metadatos y navegación de las páginas nuevas
+
+## Fase 8 — Optimización y despliegue
 - [ ] Playwright e2e + axe (es/en, claro/oscuro)
 - [ ] Lighthouse CI ≥ 90 / SEO ≥ 95
 - [ ] Cabeceras de seguridad

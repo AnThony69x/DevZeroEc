@@ -1,6 +1,6 @@
 # Contenido provisional
 
-La fase 3 se construyó con **textos y datos provisionales** para poder ver y validar la estructura. Nada de esto está decidido por DevZeroEc. **No se publica en producción sin revisarlo** (fase 7).
+La fase 3 se construyó con **textos y datos provisionales** para poder ver y validar la estructura. Nada de esto está decidido por DevZeroEc. **No se publica en producción sin revisarlo** (fase 8).
 
 ## Qué es provisional y dónde está
 

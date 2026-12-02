@@ -82,7 +82,7 @@ Limitaciones conocidas: la guardia solo considera `git commit` cuando es un coma
 
 ## MCP (`.mcp.json`)
 
-Solo **Context7** (documentación actualizada de librerías), muy útil con Next.js 16, next-intl y Tailwind 4, cuyas APIs cambian. Claude Code pedirá aprobarlo la primera vez. Se añadirán cuando haga falta: **Playwright** (fase 7, e2e) y **GitHub** (si se pasa al flujo con PR). No se instala nada "por si acaso".
+Solo **Context7** (documentación actualizada de librerías), muy útil con Next.js 16, next-intl y Tailwind 4, cuyas APIs cambian. Claude Code pedirá aprobarlo la primera vez. Se añadirán cuando haga falta: **Playwright** (fase 8, e2e) y **GitHub** (si se pasa al flujo con PR). No se instala nada "por si acaso".
 
 ## Qué no se creó, a propósito
 
