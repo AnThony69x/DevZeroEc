@@ -70,7 +70,7 @@ Para lo que debe ocurrir **siempre**, sin depender de que alguien lo recuerde:
 | `PreToolUse` · `Bash` | `guardia-commit.mjs` | Bloquea `git commit` si el mensaje menciona a una IA o añade coautor, o si `BITACORA.md` no tiene cambios |
 | `PostToolUse` · `Edit\|Write` | `formatear.mjs` | Formatea con Prettier el archivo editado (no bloquea nunca) |
 
-Limitaciones conocidas: la guardia solo considera `git commit` cuando es un comando real (al inicio o tras `;`, `&`, `|`, `(` o salto de línea), así que un texto que solo lo menciona no se bloquea; inspecciona únicamente lo que va **después** de `git commit`, y exige cambios pendientes en la bitácora, no que sean correctos. No hay un hook `Stop` que ejecute `build` (es lento); para eso está `/verificar`.
+Limitaciones conocidas: la guardia solo considera `git commit` cuando es un comando real (al inicio o tras `;`, `&`, `|`, `(` o salto de línea), así que un texto que solo lo menciona no se bloquea; inspecciona únicamente los argumentos del propio commit (hasta el primer `;`, `&`, `|` o salto de línea fuera de comillas), no lo que se encadene después, y exige cambios pendientes en la bitácora, no que sean correctos. No hay un hook `Stop` que ejecute `build` (es lento); para eso está `/verificar`.
 
 ## Permisos
 

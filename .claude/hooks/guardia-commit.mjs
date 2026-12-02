@@ -20,8 +20,25 @@ const found =
   );
 if (!found) process.exit(0);
 
-// Solo se inspecciona lo que va DESPUÉS de "git commit" (el mensaje), para no confundir rutas como ".claude/".
-const message = command.slice(found.index + found[0].length);
+// Solo se inspeccionan los argumentos del propio commit: desde "git commit" hasta el primer separador de comandos
+// (; & | o salto de línea) que no esté entre comillas. Lo encadenado después (p. ej. `&& git merge feature/claude-x`)
+// y rutas como ".claude/" anteriores no cuentan.
+const rest = command.slice(found.index + found[0].length);
+let quote = null;
+let end = rest.length;
+for (let i = 0; i < rest.length; i++) {
+  const c = rest[i];
+  if (quote) {
+    if (c === quote) quote = null;
+    else if (c === "\\" && quote === '"') i++;
+  } else if (c === '"' || c === "'") quote = c;
+  else if (c === "\\") i++;
+  else if (c === ";" || c === "&" || c === "|" || c === "\n") {
+    end = i;
+    break;
+  }
+}
+const message = rest.slice(0, end);
 if (
   /co-authored-by|generated with|anthropic|\bclaude\b|\b(opus|sonnet|haiku|fable)\b/i.test(
     message,

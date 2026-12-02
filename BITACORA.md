@@ -19,6 +19,15 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-01 · Historial corregido, guardia afinada e integración en develop y main
+
+- **Qué se hizo:** (1) reescrito el mensaje de un commit local que nombraba a la herramienta de IA (incumplía la regla de commits sin atribución) y reconstruido el commit siguiente encima; (2) afinada la guardia de commit: daba un segundo falso positivo al encadenar el commit con otro comando cuyo texto contenía "claude" (el nombre de una rama), ahora solo revisa los argumentos del propio commit; (3) integradas las ramas de trabajo en `develop` y `develop` en `main`, por avance directo (sin commits de merge).
+- **Archivos / módulos:** `.claude/hooks/guardia-commit.mjs`, `docs/04-desarrollo/claude-code.md`, `BITACORA.md`. En el historial el contenido de los archivos es idéntico (`git diff` entre el commit original y el reconstruido: vacío).
+- **Decisiones:** no se tocó ningún commit que estuviera en GitHub (los reescritos eran solo locales). La rama `feature/setup-proyecto`, que aún apuntaba al commit original, se movió al corregido. El push a GitHub queda como paso separado y con permiso.
+- **Verificado:** `pnpm lint`, `pnpm typecheck`, `pnpm test` y `pnpm build` OK antes de integrar en `main`; todo el historial revisado: ningún mensaje menciona IA ni coautor; autor único `AnThony69x`; guardia probada con 10 casos nuevos (encadenados, comillas, heredoc, coautor, modelo) y sin regresión en las suites anteriores.
+- **Pendiente / riesgos:** `main` y `develop` locales van por delante de GitHub; sin push no están publicados. Las ramas `feature/*` ya integradas pueden borrarse.
+- **Commit:** véase `git log`
+
 ## 2026-12-01 · Skills de animación y efectos visuales (auditoría e instalación)
 
 - **Qué se hizo:** auditados cinco repositorios y, de las 13 skills pedidas, instaladas 10: `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-utils`, `gsap-react`, `gsap-performance` (oficiales de GreenSock), `magic-ui` (oficial), `aceternity-ui` y `react-bits` (comunitarias). **No instaladas:** `24-lenis`, `26-motion-react`, `40-cursor-effects`. Nueva regla `.claude/rules/animaciones-y-efectos.md`, ADR-0008, `docs/03-diseno/componentes-de-terceros.md`, licencias en `docs/04-desarrollo/licencias/`, y secciones nuevas en `skills-externas.md`, `stack.md` y `CLAUDE.md` (reglas 12-14).
