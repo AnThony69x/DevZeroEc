@@ -9,7 +9,7 @@ import {
   PROCESS_STEPS,
   PROJECTS,
   SERVICES,
-  TECHNOLOGIES,
+  TECHNOLOGY_GROUPS,
   TERMINAL_LINES,
 } from ".";
 
@@ -29,6 +29,10 @@ describe("content ↔ messages", () => {
   const casos: [string, readonly string[]][] = [
     ...SERVICES.flatMap(({ slug }): [string, string[]][] => [
       [`Services.items.${slug}`, ["title", "summary"]],
+    ]),
+    ...TECHNOLOGY_GROUPS.map(({ id }): [string, string[]] => [
+      `Technologies.groups.${id}`,
+      ["title", "text"],
     ]),
     ...PRINCIPLES.map(({ id }): [string, string[]] => [
       `About.principles.${id}`,
@@ -64,6 +68,7 @@ describe("content", () => {
       SERVICES.map((s) => s.slug),
       PRINCIPLES.map((p) => p.id),
       PROCESS_STEPS.map((p) => p.id),
+      TECHNOLOGY_GROUPS.map((g) => g.id),
     ]) {
       expect(new Set(ids).size).toBe(ids.length);
     }
@@ -72,8 +77,15 @@ describe("content", () => {
   it("hay al menos un servicio, un paso y una tecnología", () => {
     expect(SERVICES.length).toBeGreaterThan(0);
     expect(PROCESS_STEPS.length).toBeGreaterThan(0);
-    expect(TECHNOLOGIES.length).toBeGreaterThan(0);
+    expect(TECHNOLOGY_GROUPS.length).toBeGreaterThan(0);
     expect(TERMINAL_LINES.length).toBeGreaterThan(0);
+  });
+
+  it("cada categoría de tecnologías tiene elementos y sin repetir dentro de ella", () => {
+    for (const { id, items } of TECHNOLOGY_GROUPS) {
+      expect(items.length, id).toBeGreaterThan(0);
+      expect(new Set(items).size, id).toBe(items.length);
+    }
   });
 
   it('"projects" solo está en la navegación si hay proyectos reales', () => {

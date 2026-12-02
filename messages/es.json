@@ -86,9 +86,38 @@
     }
   },
   "Technologies": {
-    "title": "Tecnologías",
-    "text": "Herramientas modernas, elegidas según las necesidades de cada proyecto.",
-    "listLabel": "Tecnologías que utilizamos"
+    "title": "Nuestro stack tecnológico",
+    "text": "Aprovechamos tecnologías modernas para construir soluciones digitales escalables, seguras y de alto rendimiento.",
+    "groups": {
+      "frontend": {
+        "title": "Frontend",
+        "text": "Interfaces modernas, rápidas y responsivas."
+      },
+      "backend": {
+        "title": "Backend",
+        "text": "APIs, lógica de negocio y servicios escalables."
+      },
+      "database": {
+        "title": "Bases de datos",
+        "text": "Almacenamiento y gestión de datos, con rendimiento."
+      },
+      "mobile": {
+        "title": "Móvil",
+        "text": "Aplicaciones multiplataforma para iOS y Android."
+      },
+      "cloud": {
+        "title": "Cloud y DevOps",
+        "text": "Despliegue, infraestructura y automatización."
+      },
+      "ai": {
+        "title": "IA y datos",
+        "text": "Inteligencia artificial y análisis de datos aplicados al negocio."
+      },
+      "tools": {
+        "title": "Herramientas",
+        "text": "Control de versiones, colaboración y diseño."
+      }
+    }
   },
   "Projects": {
     "title": "Proyectos",

@@ -86,9 +86,38 @@
     }
   },
   "Technologies": {
-    "title": "Technologies",
-    "text": "Modern tools, chosen to fit the needs of each project.",
-    "listLabel": "Technologies we use"
+    "title": "Our technology stack",
+    "text": "We leverage modern technologies to build scalable, secure, and high-performance digital solutions.",
+    "groups": {
+      "frontend": {
+        "title": "Frontend",
+        "text": "Modern, fast and responsive interfaces."
+      },
+      "backend": {
+        "title": "Backend",
+        "text": "APIs, business logic and scalable services."
+      },
+      "database": {
+        "title": "Databases",
+        "text": "Data storage and management, built for performance."
+      },
+      "mobile": {
+        "title": "Mobile",
+        "text": "Cross-platform apps for iOS and Android."
+      },
+      "cloud": {
+        "title": "Cloud & DevOps",
+        "text": "Deployment, infrastructure and automation."
+      },
+      "ai": {
+        "title": "AI & Data",
+        "text": "Artificial intelligence and data analysis applied to business."
+      },
+      "tools": {
+        "title": "Tools",
+        "text": "Version control, collaboration and design."
+      }
+    }
   },
   "Projects": {
     "title": "Projects",

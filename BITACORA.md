@@ -19,6 +19,15 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-01 · Sección de tecnologías por categorías
+
+- **Qué se hizo:** la lista plana de 6 tecnologías pasa a **siete categorías** (Frontend, Backend, Bases de datos, Móvil, Cloud y DevOps, IA y datos, Herramientas): tarjetas con icono, título, descripción y etiquetas, cuadrícula de 3 columnas (la última tarjeta ocupa todo el ancho), revelado escalonado. Título «Nuestro stack tecnológico» / «Our technology stack» con la frase propuesta.
+- **Archivos / módulos:** `modules/home/data/technologies/` (ahora `TECHNOLOGY_GROUPS`), `sections/technologies/` (`technology-group` nuevo y `technology-list` reutilizado), `messages/{es,en}.json` (`Technologies.groups.*`; se elimina `listLabel`), `data.test.ts` y `sections.test.tsx`, documentación.
+- **Decisiones:** de los tres modelos mostrados se eligió el de **categorías con etiquetas** (el segundo): es el que mejor se lee, no pesa JavaScript y es accesible. No se usan logotipos oficiales (iconos solo de `lucide-react`, regla 14; además exigen licencias y peso por marca) ni pestañas o filtros (serían JavaScript de cliente para ocultar siete tarjetas pequeñas) ni el apilado isométrico (3D decorativo, poco legible en móvil). Se reconoce el riesgo de «todo como especialidad»: la selección es provisional hasta confirmar qué dominan y qué solo usan.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (133) · `pnpm build` ✅ · capturas en Chrome real: escritorio oscuro, escritorio claro y móvil (390 px). Un primer intento dejaba la última tarjeta a dos tercios por conflicto de variantes de Tailwind y se corrigió.
+- **Pendiente / riesgos:** confirmar la lista real de tecnologías; el enlace «Tecnologías» de la navegación no coincide con el nuevo título de la sección (es una etiqueta corta; revisar si se quiere igualar); no se midió el peso del JavaScript tras el cambio (es solo servidor, sin cliente nuevo).
+- **Commit:** `<hash>` (pendiente de permiso)
+
 ## 2026-12-01 · Fase 5: SEO base
 
 - **Qué se hizo:** `generateMetadata` con `metadataBase`, canonical, `hreflang` (es, en, x-default), Open Graph y Twitter; `opengraph-image.tsx` por idioma (1200×630); `sitemap.ts` (con alternates por idioma); `robots.ts`; JSON-LD `Organization` y `WebSite` en el layout. Claves `Meta.tagline` y `Meta.ogAlt` en es/en.
@@ -26,7 +35,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** `JsonLd` escapa `<` para que ningún valor cierre el `<script>`. La imagen Open Graph repite los colores del tema oscuro porque no puede leer los tokens CSS (comentado en el código). No se inventan logo ni redes en `Organization`. No se usa `lastModified` (con `cacheComponents` pedir la fecha exige `"use cache"`).
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (118) · `pnpm build` ✅ · en el servidor de producción: `robots.txt`, `sitemap.xml` (2 URL con hreflang), canonical, hreflang, `og:*`, `twitter:*` y los dos JSON-LD presentes en `/en`; las imágenes Open Graph de `es` y `en` devuelven PNG 1200×630 y se vieron (la de `es`). Un primer intento falló (`div` sin `display: flex`) y se corrigió.
 - **Pendiente / riesgos:** definir `NEXT_PUBLIC_SITE_URL` real en el despliegue (si no, canónicos a `localhost`); `/contact` en el sitemap en la fase 6; logo y redes en `Organization`; favicon claro/oscuro; Lighthouse y validación externa de JSON-LD en la fase 7; no se verificó la vista previa en redes reales.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `0ec752a`
 
 ## 2026-12-01 · Hero dividido y fuentes en un solo archivo
 

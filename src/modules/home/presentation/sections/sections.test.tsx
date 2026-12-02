@@ -53,7 +53,7 @@ describe("landing", () => {
     expect(titulos).toEqual([
       "Quiénes somos",
       "Servicios",
-      "Tecnologías",
+      "Nuestro stack tecnológico",
       "Cómo trabajamos",
       "¿Tienes una idea? Hagámosla realidad.",
     ]);
@@ -66,7 +66,7 @@ describe("landing", () => {
     ).toEqual([
       "About us",
       "Services",
-      "Technologies",
+      "Our technology stack",
       "How we work",
       "Have an idea? Let's make it real.",
     ]);
@@ -89,7 +89,11 @@ describe("landing", () => {
 
   it("cada sección está nombrada por su encabezado", () => {
     renderLanding("es");
-    for (const name of ["Quiénes somos", "Servicios", "Tecnologías"]) {
+    for (const name of [
+      "Quiénes somos",
+      "Servicios",
+      "Nuestro stack tecnológico",
+    ]) {
       expect(screen.getByRole("region", { name })).toBeInTheDocument();
     }
   });

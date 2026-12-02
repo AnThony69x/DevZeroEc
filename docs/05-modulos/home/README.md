@@ -11,7 +11,7 @@
 | 1 | `hero-section` | — (es el `<h1>`) | Lema, descripción, CTA a `/contact` y a `#services`, terminal decorativa | Terminal que escribe (CSS), cuadrícula, foco de luz, fragmentos de código con el cursor, destello en el botón |
 | 2 | `about-section` | `#about` | Quiénes somos + 3 principios (`data/about/`) | Revelado al hacer scroll |
 | 3 | `services-section` | `#services` | Tarjetas de `data/services/` | `SpotlightCard` (foco con el cursor) + revelado escalonado |
-| 4 | `technologies-section` | `#technologies` | `data/technologies/` | — |
+| 4 | `technologies-section` | `#technologies` | Categorías de `data/technologies/` (`TechnologyGroup`: icono, título, descripción y etiquetas) | Revelado escalonado; etiquetas con borde de acento al pasar el cursor |
 | 5 | `projects-section` | `#projects` | `data/projects/`. **No se muestra mientras esté vacío** (y su enlace tampoco) | — |
 | 6 | `process-section` | `#process` | `data/process/`, lista ordenada | Revelado escalonado |
 | 7 | `cta-section` | `#contact` | Llamada final a `/contact` | Botón magnético y destello |
