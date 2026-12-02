@@ -1,7 +1,7 @@
 import { Container } from "@/shared/components/layout/container";
 import { HeroActions, HeroContent, HeroVisual } from "./components";
 
-// El Hero no usa <Reveal>: su <h1> es el LCP y no puede esperar a JavaScript.
+// El <h1> es el LCP: no se anima ni espera a JavaScript.
 export function HeroSection() {
   return (
     <section

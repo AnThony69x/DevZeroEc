@@ -12,7 +12,8 @@ description: |
 # Anime.js v4 Skill
 
 > **En DevZeroEc** (origen: `BowTiedSwan/animejs-skills`@`cf2bed8`, adaptada; ADR-0015). Instalada: **animejs 4.5.0**. Reglas del proyecto, que **prevalecen** sobre esta skill:
-> - **CSS primero** (`src/styles/animations.css`, `Reveal`). Anime.js solo para secuencias, `stagger`, líneas de tiempo o gestos que CSS no resuelve.
+> - **La capa existente es `PageMotion`** (`src/shared/components/animations/page-motion/`, ADR-0016): amplíala con atributos `data-motion`.
+> - **CSS primero** (`src/styles/animations.css`). Anime.js solo para secuencias, `stagger`, líneas de tiempo o gestos que CSS no resuelve.
 > - `'use client'` solo en la hoja; anima dentro de `createScope({ root })` en un `useEffect` y **devuelve `scope.revert()`**.
 > - Movimiento reducido siempre (`createScope({ mediaQueries: { reduced: "(prefers-reduced-motion: reduce)" } })`) o no crear la animación. Solo `transform` y `opacity`. El `<h1>` del Hero (LCP) no espera a ninguna animación.
 > - No animes elementos que ya mueve CSS (`.rise`, `[data-reveal]`, `.btn-shimmer`) ni lo que React vuelve a pintar.

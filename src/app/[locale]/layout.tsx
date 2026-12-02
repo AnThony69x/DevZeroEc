@@ -11,6 +11,7 @@ import {
 } from "@/content/site";
 import { HAS_PROJECTS } from "@/modules/home";
 import { routing } from "@/i18n/routing";
+import { PageMotion } from "@/shared/components/animations/page-motion";
 import { JsonLd } from "@/shared/components/seo/json-ld";
 import { getCurrentYear } from "@/shared/lib/current-year";
 import {
@@ -102,6 +103,7 @@ export default async function LocaleLayout({
           <ThemeProvider>
             <JsonLd data={organizationJsonLd(SITE.name, meta("description"))} />
             <JsonLd data={websiteJsonLd(SITE.name, locale)} />
+            <PageMotion />
             <SkipLink href="#contenido" label={common("skipToContent")} />
             <Navbar
               brand={SITE.name}

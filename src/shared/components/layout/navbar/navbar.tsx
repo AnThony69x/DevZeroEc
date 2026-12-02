@@ -47,7 +47,7 @@ export function Navbar({
 
         {/* Escritorio */}
         <nav aria-label={navLabel} className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="nav-in flex items-center gap-1">
             {items.map((item) => (
               <li key={item.href}>
                 <NavLink href={item.href}>{item.label}</NavLink>

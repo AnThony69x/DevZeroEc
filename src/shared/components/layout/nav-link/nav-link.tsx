@@ -22,7 +22,7 @@ export function NavLink({ href, className, children }: NavLinkProps) {
         event.currentTarget.closest("details")?.removeAttribute("open")
       }
       className={cx(
-        "text-muted hover:text-foreground aria-[current=page]:text-accent rounded-md px-3 py-2 text-sm transition-colors",
+        "nav-link text-muted hover:text-foreground aria-[current=page]:text-accent data-active:text-foreground rounded-md px-3 py-2 text-sm transition-colors",
         className,
       )}
     >

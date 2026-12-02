@@ -20,7 +20,7 @@ Efectos visuales y animación. **Esta regla prevalece sobre las skills de tercer
 - Una animación copiada que use Motion o GSAP se reescribe en CSS o, si no basta, con Anime.js. El `<h1>` del Hero no espera a ningún efecto (es el LCP).
 - Elige los efectos del [catálogo](../../docs/03-diseno/catalogo-de-efectos.md) (peso medido de cada uno); no añadas uno fuera de él sin medirlo.
 
-**Estado (ADR-0011 y ADR-0015):** los efectos de la landing son CSS y código propio. **Anime.js 4.5.0 está instalado y aún sin uso**; Motion y GSAP no están instalados. Antes de animar con JavaScript, comprueba si basta con CSS (`animations.css`) o `IntersectionObserver`.
+**Estado (ADR-0016):** el movimiento de la página lo hace `PageMotion` (Anime.js 4.5.0, diferido): para animar una sección, declara `data-motion="stagger|draw|tilt|bars|float|parallax|line"` en vez de crear otro mecanismo. Motion y GSAP no están instalados. Lo que CSS resuelve se queda en `animations.css`.
 - **Componentes de cliente: `cx()` (`@/shared/lib/cx`), nunca `cn()`**: `cn()` envía `tailwind-merge` (~10 kB) al navegador.
 - Todo CSS animado necesita su regla en el bloque `prefers-reduced-motion` de `src/styles/animations.css` (lo comprueba una prueba).
 

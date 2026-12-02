@@ -26,11 +26,11 @@ export function FaqSection() {
           </Link>
         </div>
         {/* <details> nativo: accesible por teclado, sin JavaScript y con el texto siempre en el HTML */}
-        <div className="grid gap-3">
+        <div data-motion="stagger" className="grid gap-3">
           {FAQ_IDS.map((id) => (
             <details
               key={id}
-              className="group border-border bg-surface open:border-accent/40 hover:border-accent/40 rounded-xl border transition-colors"
+              className="faq-item group border-border bg-surface open:border-accent/40 hover:border-accent/40 rounded-xl border transition-colors"
             >
               <summary className="text-foreground flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-medium [&::-webkit-details-marker]:hidden">
                 {t(`items.${id}.question`)}

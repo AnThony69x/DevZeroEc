@@ -19,16 +19,21 @@ interface ProjectCardProps {
 
 export function ProjectCard(props: ProjectCardProps) {
   return (
-    <Card className="group grid gap-8 overflow-hidden lg:grid-cols-5 lg:items-center">
+    <Card
+      data-motion="tilt"
+      className="group hover:border-accent/40 grid gap-8 overflow-hidden transition-colors lg:grid-cols-5 lg:items-center"
+    >
       <div className="border-border bg-elevated overflow-hidden rounded-lg border lg:col-span-3">
-        <Image
-          src={props.image.src}
-          alt={props.image.alt}
-          width={1440}
-          height={900}
-          sizes="(min-width: 1024px) 640px, 100vw"
-          className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none motion-reduce:transition-none"
-        />
+        <div data-motion="parallax" className="scale-[1.04]">
+          <Image
+            src={props.image.src}
+            alt={props.image.alt}
+            width={1440}
+            height={900}
+            sizes="(min-width: 1024px) 640px, 100vw"
+            className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none motion-reduce:transition-none"
+          />
+        </div>
       </div>
       <div className="lg:col-span-2">
         <div className="flex flex-wrap items-center justify-between gap-2">

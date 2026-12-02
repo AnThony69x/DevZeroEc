@@ -40,7 +40,10 @@ export function TechnologyGroup({
   return (
     <div className="grid items-center gap-4 p-5 sm:p-6 md:grid-cols-[20rem_1fr]">
       <div className="flex items-start gap-4">
-        <span className="bg-elevated text-accent flex size-10 shrink-0 items-center justify-center rounded-lg">
+        <span
+          data-motion="draw"
+          className="bg-elevated text-accent flex size-10 shrink-0 items-center justify-center rounded-lg"
+        >
           <Icon aria-hidden className="size-5" />
         </span>
         <div>

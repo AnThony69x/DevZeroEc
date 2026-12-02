@@ -3,19 +3,71 @@
  * Todo es CSS: sin motor de animación. Cada bloque respeta prefers-reduced-motion.
  */
 
-/* ── Revelado al hacer scroll (componente Reveal) ─────────────────────────────
- * El contenido es visible por defecto (sin JS, buscadores, lectores de pantalla).
- * Reveal solo lo oculta DESPUÉS de montar y únicamente si está bajo el pliegue. */
-[data-reveal] {
-  transition:
-    opacity 0.6s ease-out var(--reveal-delay, 0ms),
-    transform 0.6s ease-out var(--reveal-delay, 0ms),
-    filter 0.6s ease-out var(--reveal-delay, 0ms);
+/* Las entradas al desplazarse, el dibujo de iconos y la profundidad las hace Anime.js (PageMotion, ADR-0016).
+ * Aquí queda lo que CSS resuelve solo. */
+
+/* ── Barra: entrada de los enlaces y subrayado de la sección activa ─────────── */
+.nav-in > li {
+  animation: nav-in 0.5s ease-out both;
 }
-[data-reveal="hidden"] {
+.nav-in > li:nth-child(2) {
+  animation-delay: 60ms;
+}
+.nav-in > li:nth-child(3) {
+  animation-delay: 120ms;
+}
+.nav-in > li:nth-child(4) {
+  animation-delay: 180ms;
+}
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.2rem;
+  left: 0.75rem;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link[data-active]::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* ── Menú móvil y preguntas: apertura y cierre fluidos (solo CSS) ───────────── */
+header details::details-content,
+.faq-item::details-content {
   opacity: 0;
-  transform: translateY(16px);
-  filter: blur(6px);
+  transition:
+    opacity 0.3s ease,
+    height 0.35s ease,
+    content-visibility 0.35s allow-discrete;
+}
+header details[open]::details-content,
+.faq-item[open]::details-content {
+  opacity: 1;
+}
+.faq-item {
+  interpolate-size: allow-keywords;
+}
+.faq-item::details-content {
+  height: 0;
+  overflow: clip;
+}
+.faq-item[open]::details-content {
+  height: auto;
 }
 
 /* ── Foco de luz del Hero ──────────────────────────────────────────────────── */
@@ -109,12 +161,13 @@
     animation: none;
   }
 
-  [data-reveal],
-  [data-reveal="hidden"] {
+  .nav-in > li {
+    animation: none;
+  }
+  .nav-link::after,
+  header details::details-content,
+  .faq-item::details-content {
     transition: none;
-    opacity: 1;
-    transform: none;
-    filter: none;
   }
   .hero-glow,
   .rise {

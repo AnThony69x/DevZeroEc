@@ -7,7 +7,6 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { REASONS, type ReasonIcon } from "@/modules/home/data";
-import { Reveal } from "@/shared/components/animations/reveal";
 import { Section } from "@/shared/components/layout/section";
 import { Card } from "@/shared/components/ui/card";
 import { SectionHeading } from "@/shared/components/ui/section-heading";
@@ -24,20 +23,25 @@ export function WhyUsSection() {
 
   return (
     <Section id="why-us">
-      <Reveal>
+      <div>
         <SectionHeading
           id="why-us-title"
           title={t("title")}
           description={t("text")}
         />
-      </Reveal>
-      <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {REASONS.map(({ id, icon }, index) => {
+      </div>
+      <ul
+        data-motion="stagger"
+        className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+      >
+        {REASONS.map(({ id, icon }) => {
           const Icon = ICONS[icon];
           return (
-            <Reveal as="li" key={id} delay={index * 90}>
+            <li key={id}>
               <Card className="h-full">
-                <Icon aria-hidden className="text-accent size-6" />
+                <span data-motion="draw" className="text-accent block w-fit">
+                  <Icon aria-hidden className="size-6" />
+                </span>
                 <h3 className="font-display text-foreground mt-4 text-lg font-semibold">
                   {t(`reasons.${id}.title`)}
                 </h3>
@@ -45,7 +49,7 @@ export function WhyUsSection() {
                   {t(`reasons.${id}.text`)}
                 </p>
               </Card>
-            </Reveal>
+            </li>
           );
         })}
       </ul>

@@ -51,7 +51,7 @@ Stack: Next.js (App Router) + TypeScript estricto + Tailwind CSS + next-intl (es
 9. Toda animación respeta `prefers-reduced-motion` y el presupuesto de [rendimiento](docs/03-diseno/rendimiento-y-accesibilidad.md).
 10. Todo input externo (incluida la Server Action) se valida en el servidor.
 11. Una decisión importante nueva o cambiada se registra como ADR en `docs/06-decisiones/`.
-12. **Animación:** CSS primero; los efectos actuales son CSS y código propio (ADR-0011). Si CSS no basta, **Anime.js** (`animejs` 4.5.0, skill `animejs`, ADR-0015); Motion y GSAP no están instalados y las skills `gsap-*` no cambian esto. Lenis no se instala sin justificarlo. **Componentes de cliente: `cx()`, nunca `cn()`** (arrastra ~10 kB).
+12. **Animación:** Anime.js (4.5.0) mediante `PageMotion` y atributos `data-motion` (ADR-0016); CSS para lo que CSS resuelve. Motion y GSAP no están instalados y las skills `gsap-*` no cambian esto. Nada visible se oculta, el `<h1>` no se anima y siempre se respeta movimiento reducido. **Componentes de cliente: `cx()`, nunca `cn()`** (arrastra ~10 kB).
 13. **Efectos de terceros** (React Bits, Magic UI, Aceternity): se copian componentes sueltos con `pnpm dlx shadcn@latest add`, adaptados a tokens, i18n y ambos temas, y se registran en `docs/03-diseno/componentes-de-terceros.md`. Detalle en `.claude/rules/animaciones-y-efectos.md`.
 14. **Iconos:** solo `lucide-react`, sin SVG dibujados a mano.
 15. Commits y push: sigue la sección siguiente.

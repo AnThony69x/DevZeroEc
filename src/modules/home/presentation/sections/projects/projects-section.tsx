@@ -1,6 +1,5 @@
 import { useTranslations } from "next-intl";
 import { PROJECTS, type ProjectItem } from "@/modules/home/data";
-import { Reveal } from "@/shared/components/animations/reveal";
 import { Section } from "@/shared/components/layout/section";
 import { SectionHeading } from "@/shared/components/ui/section-heading";
 import { ProjectCard } from "./components";
@@ -14,18 +13,18 @@ export function ProjectsSection() {
 
   return (
     <Section id="projects" className="bg-surface/40">
-      <Reveal>
+      <div>
         <SectionHeading
           id="projects-title"
           title={t("title")}
           description={t("text")}
         />
-      </Reveal>
-      <ul className="mt-12 grid gap-6">
+      </div>
+      <ul data-motion="stagger" className="mt-12 grid gap-6">
         {PROJECTS.map((project) => {
           const { url }: ProjectItem = project;
           return (
-            <Reveal as="li" key={project.slug}>
+            <li key={project.slug}>
               <ProjectCard
                 image={{
                   src: project.image,
@@ -41,7 +40,7 @@ export function ProjectsSection() {
                 technologiesLabel={t("technologies")}
                 link={url ? { href: url, label: t("visit") } : undefined}
               />
-            </Reveal>
+            </li>
           );
         })}
       </ul>

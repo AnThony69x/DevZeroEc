@@ -13,11 +13,15 @@ export function TechnologyList({
   className,
 }: TechnologyListProps) {
   return (
-    <ul aria-label={label} className={cx("flex flex-wrap gap-2", className)}>
+    <ul
+      data-motion="stagger"
+      aria-label={label}
+      className={cx("flex flex-wrap gap-2", className)}
+    >
       {items.map((name) => (
         <li
           key={name}
-          className="border-border bg-surface text-foreground hover:border-accent hover:text-accent rounded-md border px-3 py-1.5 font-mono text-sm transition-colors"
+          className="border-border bg-surface text-foreground hover:border-accent hover:text-accent rounded-md border px-3 py-1.5 font-mono text-sm transition-[color,border-color,translate] hover:-translate-y-0.5 motion-reduce:transform-none"
         >
           {name}
         </li>

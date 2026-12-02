@@ -3,7 +3,6 @@ import { ArrowRight } from "lucide-react";
 import { SERVICES } from "@/content/services";
 import { Link } from "@/i18n/navigation";
 import { buttonStyles } from "@/shared/components/ui/button";
-import { Reveal } from "@/shared/components/animations/reveal";
 import { Section } from "@/shared/components/layout/section";
 import { SectionHeading } from "@/shared/components/ui/section-heading";
 import { ServiceCard } from "./components";
@@ -13,16 +12,19 @@ export function ServicesSection() {
 
   return (
     <Section id="services">
-      <Reveal>
+      <div>
         <SectionHeading
           id="services-title"
           title={t("title")}
           description={t("text")}
         />
-      </Reveal>
-      <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      </div>
+      <ul
+        data-motion="stagger"
+        className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      >
         {SERVICES.map(({ slug, icon }, index) => (
-          <Reveal as="li" key={slug} delay={(index % 3) * 90}>
+          <li key={slug}>
             <Link
               href={`/services#${slug}`}
               aria-labelledby={`service-${slug}`}
@@ -37,7 +39,7 @@ export function ServicesSection() {
                 summary={t(`items.${slug}.summary`)}
               />
             </Link>
-          </Reveal>
+          </li>
         ))}
       </ul>
       <Link

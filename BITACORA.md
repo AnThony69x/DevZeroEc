@@ -19,6 +19,15 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-02 · Experiencia de movimiento con Anime.js
+
+- **Qué se hizo:** capa `PageMotion` (Anime.js 4.5.0, diferida) para toda la página: entradas escalonadas en Tecnologías, Servicios, Proyectos, Nosotros, Proceso, «Por qué nosotros», preguntas, CTA y pie; iconos que se dibujan; maqueta del Hero con barras vivas, teléfono flotante e inclinación con el cursor; profundidad en las tarjetas de proyecto y parallax leve de sus capturas; línea de progreso en el proceso; sección activa en la barra. En CSS: entrada del Hero y de la barra, subrayado de enlaces y apertura fluida del menú móvil y las preguntas. Se retira `Reveal`. Además se borraron las 8 ramas locales antiguas, ya fusionadas.
+- **Archivos / módulos:** `shared/components/animations/page-motion/` (nuevo), `modules/home/**`, `nav-link`, `navbar`, `footer`, `layout.tsx`, `animations.css` y su prueba; ADR-0016, regla, CLAUDE.md, skill y documentación.
+- **Decisiones:** [ADR-0016](docs/06-decisiones/0016-capa-de-movimiento-con-anime.md). Sin `splitText` ni animación del `<h1>` (LCP y textos que React cambia de idioma), sin Draggable ni partículas.
+- **Verificado:** skill `animejs` consultada y documentación vía Context7 (`onScroll`) · `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (218) · `pnpm build` ✅ · Chrome real: movimiento reducido sin ocultar ni transformar; entradas preparadas bajo el pliegue y nada oculto tras recorrer la página, tras saltar al final y volver, al navegar y en móvil; `<h1>` intacto; barras solo en pantalla; inclinación; línea completada; sección activa; preguntas y menú móvil; sin errores de consola · JS inicial 203,5 kB, +23 kB diferidos. El parallax de las capturas recortaba texto y se redujo.
+- **Pendiente / riesgos:** sin medir CPU ni Lighthouse; las transiciones de `<details>` dependen del soporte del navegador; no se probó en un dispositivo táctil real.
+- **Commit:** `<hash>` (pendiente de permiso)
+
 ## 2026-12-02 · Integración en `develop`
 
 - **Qué se hizo:** commits de lo pendiente en `feature/contacto`, fusión en avance rápido a `develop` y push solo de `develop`. `main` no se toca hasta que el proyecto esté terminado (decisión del usuario).

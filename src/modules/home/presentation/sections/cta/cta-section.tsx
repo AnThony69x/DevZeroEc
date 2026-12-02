@@ -2,7 +2,6 @@ import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CONTACT_CHANNELS, contactChannels } from "@/content/site";
 import { Link } from "@/i18n/navigation";
-import { Reveal } from "@/shared/components/animations/reveal";
 import { Magnetic } from "@/shared/components/animations/magnetic";
 import { Section } from "@/shared/components/layout/section";
 import { buttonStyles } from "@/shared/components/ui/button";
@@ -12,7 +11,10 @@ export function CtaSection() {
 
   return (
     <Section id="contact">
-      <Reveal className="border-accent/30 bg-surface relative isolate overflow-hidden rounded-3xl border px-6 py-20 text-center sm:px-12">
+      <div
+        data-motion="stagger"
+        className="border-accent/30 bg-surface relative isolate overflow-hidden rounded-3xl border px-6 py-20 text-center sm:px-12"
+      >
         <div
           aria-hidden
           className="hero-glow pointer-events-none absolute inset-0 -z-10"
@@ -51,7 +53,7 @@ export function CtaSection() {
             ))}
           </ul>
         )}
-      </Reveal>
+      </div>
     </Section>
   );
 }

@@ -28,6 +28,7 @@ export function HeroVisual() {
     <div className="rise relative mx-auto mt-16 max-w-5xl text-left sm:mt-20">
       <div
         aria-hidden
+        data-motion="tilt"
         className="border-border bg-surface overflow-hidden rounded-2xl border shadow-2xl shadow-black/20"
       >
         <div className="border-border flex items-center gap-1.5 border-b px-4 py-3">
@@ -65,12 +66,15 @@ export function HeroVisual() {
                 </div>
               ))}
             </div>
-            <div className="border-border bg-background flex h-36 items-end gap-1.5 rounded-xl border p-4 sm:h-52 sm:gap-3">
+            <div
+              data-motion="bars"
+              className="border-border bg-background flex h-36 items-end gap-1.5 rounded-xl border p-4 sm:h-52 sm:gap-3"
+            >
               {BARS.map((height, index) => (
                 <span
                   key={index}
                   style={{ height: `${height}%` }}
-                  className="from-accent/10 to-accent/70 flex-1 rounded-t bg-linear-to-t"
+                  className="from-accent/10 to-accent/70 flex-1 origin-bottom rounded-t bg-linear-to-t"
                 />
               ))}
             </div>
@@ -89,17 +93,22 @@ export function HeroVisual() {
       <div
         aria-hidden
         style={{ "--delay": "250ms" } as React.CSSProperties}
-        className="rise border-border bg-surface absolute -right-4 -bottom-10 hidden w-44 space-y-3 rounded-[2rem] border-4 p-3 shadow-2xl shadow-black/30 sm:block lg:-right-12 lg:w-52"
+        className="rise absolute -right-4 -bottom-10 hidden w-44 sm:block lg:-right-12 lg:w-52"
       >
-        <span className="bg-foreground/15 mx-auto block h-1.5 w-16 rounded-full" />
-        <div className="from-accent/60 to-accent/10 h-24 rounded-2xl bg-linear-to-br" />
-        {ROWS.map((width) => (
-          <div key={width} className="bg-background space-y-2 rounded-xl p-3">
-            {line(width)}
-            {line("w-1/3")}
-          </div>
-        ))}
-        <div className="bg-accent mx-auto h-8 w-full rounded-lg" />
+        <div
+          data-motion="float"
+          className="border-border bg-surface space-y-3 rounded-[2rem] border-4 p-3 shadow-2xl shadow-black/30"
+        >
+          <span className="bg-foreground/15 mx-auto block h-1.5 w-16 rounded-full" />
+          <div className="from-accent/60 to-accent/10 h-24 rounded-2xl bg-linear-to-br" />
+          {ROWS.map((width) => (
+            <div key={width} className="bg-background space-y-2 rounded-xl p-3">
+              {line(width)}
+              {line("w-1/3")}
+            </div>
+          ))}
+          <div className="bg-accent mx-auto h-8 w-full rounded-lg" />
+        </div>
       </div>
       <p className="text-muted mt-16 text-center font-mono text-xs tracking-widest uppercase">
         {t("disciplines")}

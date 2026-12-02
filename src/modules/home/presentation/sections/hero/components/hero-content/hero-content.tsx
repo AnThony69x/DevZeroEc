@@ -6,7 +6,7 @@ export function HeroContent() {
 
   return (
     <>
-      <p className="border-border bg-surface text-muted inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium tracking-widest uppercase">
+      <p className="rise border-border bg-surface text-muted inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium tracking-widest uppercase">
         <span aria-hidden className="bg-accent size-1.5 rounded-full" />
         {t("eyebrow")}
       </p>

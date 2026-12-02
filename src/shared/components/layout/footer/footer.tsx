@@ -26,7 +26,10 @@ export function Footer({
 }: FooterProps) {
   return (
     <footer className="border-border bg-surface border-t">
-      <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-5">
+      <Container
+        data-motion="stagger"
+        className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-5"
+      >
         <div className="lg:col-span-2">
           <p className="font-display text-foreground text-lg font-semibold">
             {brand}

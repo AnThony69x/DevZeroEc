@@ -1,5 +1,7 @@
 # Rendimiento y accesibilidad
 
+> **Medición vigente (ADR-0016):** JavaScript inicial 203,5 kB gzip; Anime.js ~23 kB diferidos, no se descargan con movimiento reducido.
+
 Los efectos visuales son el mayor riesgo de rendimiento. Estos límites son **requisitos**, no deseos.
 
 ## Presupuesto de rendimiento (móvil, conexión 4G)

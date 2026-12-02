@@ -24,7 +24,10 @@ export function ServiceCard({
   return (
     <SpotlightCard className="hover:border-accent/50 h-full transition-colors">
       <div className="flex items-center justify-between">
-        <span className="bg-elevated text-accent flex size-11 items-center justify-center rounded-lg">
+        <span
+          data-motion="draw"
+          className="bg-elevated text-accent flex size-11 items-center justify-center rounded-lg"
+        >
           <Icon aria-hidden className="size-5" />
         </span>
         <span aria-hidden className="text-muted font-mono text-sm">
