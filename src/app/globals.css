@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/animations.css";
 
 html {
   scroll-padding-top: 5rem; /* la navbar fija no tapa el destino de un ancla */

@@ -16,6 +16,8 @@ const SIZES = {
 interface ButtonStyleOptions {
   variant?: keyof typeof VARIANTS;
   size?: keyof typeof SIZES;
+  /** Destello periódico (solo CSS; se desactiva con movimiento reducido). Para el botón principal. */
+  shimmer?: boolean;
   className?: string;
 }
 
@@ -23,12 +25,14 @@ interface ButtonStyleOptions {
 export function buttonStyles({
   variant = "primary",
   size = "md",
+  shimmer = false,
   className,
 }: ButtonStyleOptions = {}) {
   return cn(
     "inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50",
     VARIANTS[variant],
     SIZES[size],
+    shimmer && "btn-shimmer",
     className,
   );
 }
@@ -38,6 +42,7 @@ type ButtonProps = ComponentProps<"button"> & ButtonStyleOptions;
 export function Button({
   variant,
   size,
+  shimmer,
   className,
   type = "button",
   ...props
@@ -45,7 +50,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={buttonStyles({ variant, size, className })}
+      className={buttonStyles({ variant, size, shimmer, className })}
       {...props}
     />
   );

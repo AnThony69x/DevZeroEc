@@ -1,5 +1,9 @@
-import { TERMINAL_LINES } from "@/content/terminal";
-import { cn } from "@/shared/lib/utils";
+import type { CSSProperties } from "react";
+import { TERMINAL_LINES, type TerminalLine } from "@/content/terminal";
+
+// Debe coincidir con la duración por carácter de `.typed` en src/styles/animations.css.
+const CHAR_MS = 45;
+const START_MS = 700;
 
 const LINE_STYLES = {
   command: "text-foreground",
@@ -7,7 +11,29 @@ const LINE_STYLES = {
   success: "text-accent",
 } as const;
 
-/** Ilustración decorativa de una terminal. Estática hasta la fase 4 (animación de escritura). */
+interface ScheduledLine extends TerminalLine {
+  chars: number;
+  delay: number;
+}
+
+/** Calcula cuándo empieza a escribirse cada línea y cuándo termina la última. */
+function schedule(lines: readonly TerminalLine[]) {
+  let t = START_MS;
+  const scheduled: ScheduledLine[] = lines.map((line) => {
+    const chars = line.text.length + (line.kind === "command" ? 2 : 0); // "$ "
+    const delay = t;
+    t += chars * CHAR_MS + (line.kind === "command" ? 450 : 200);
+    return { ...line, chars, delay };
+  });
+  return { scheduled, end: t };
+}
+
+const { scheduled, end } = schedule(TERMINAL_LINES);
+
+/**
+ * Ilustración decorativa de una terminal que escribe sola, solo con CSS (sin JavaScript ni librerías).
+ * El texto completo siempre está en el DOM; con movimiento reducido se muestra entero y quieto.
+ */
 export function HeroTerminal() {
   return (
     <div
@@ -20,16 +46,31 @@ export function HeroTerminal() {
         <span className="bg-muted/40 size-3 rounded-full" />
       </div>
       <pre className="overflow-x-auto p-5 font-mono text-sm leading-7">
-        {TERMINAL_LINES.map((line, index) => (
-          <div key={index} className={cn(LINE_STYLES[line.kind])}>
-            {line.kind === "command" ? (
-              <span className="text-accent select-none">$ </span>
-            ) : null}
-            {line.text}
+        {scheduled.map((line, index) => (
+          <div key={index} className={LINE_STYLES[line.kind]}>
+            <span
+              className="typed"
+              style={
+                {
+                  "--chars": line.chars,
+                  "--delay": `${line.delay}ms`,
+                } as CSSProperties
+              }
+            >
+              {line.kind === "command" ? (
+                <span className="text-accent select-none">$ </span>
+              ) : null}
+              {line.text}
+            </span>
           </div>
         ))}
-        <span className="text-accent select-none">$ </span>
-        <span className="bg-accent inline-block h-4 w-2 translate-y-0.5" />
+        <div>
+          <span className="text-accent select-none">$ </span>
+          <span
+            className="caret-block"
+            style={{ "--delay": `${end}ms` } as CSSProperties}
+          />
+        </div>
       </pre>
     </div>
   );

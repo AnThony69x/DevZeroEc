@@ -17,7 +17,10 @@ Los efectos visuales son el mayor riesgo de rendimiento. Estos límites son **re
 ## Reglas
 
 - **El `<h1>` del Hero es el elemento LCP**: ningún efecto puede dejarlo invisible hasta que cargue JavaScript.
-- Motion con `LazyMotion` y `m` (núcleo 5,5 kB; las funciones se cargan diferidas), nunca `motion.div` (47,8 kB).
+- **Medido tras la fase 4: 198,1 kB de JS crítico en `/es`** (suelo del framework 180,1). Margen restante bajo el presupuesto de 215 kB: ~17 kB.
+- Si hace falta Motion: `LazyMotion` y `m` (núcleo 5,5 kB; funciones diferidas), nunca `motion.div` (47,8 kB). Hoy no está instalado ([ADR-0011](../06-decisiones/0011-efectos-del-paquete-b-sin-motor.md)).
+- **Los componentes de cliente (`"use client"`) usan `cx()`, no `cn()`**: `cn()` incluye `tailwind-merge` (~10 kB gzip) y lo enviaría al navegador. Lo vigila `src/shared/lib/client-bundle.test.ts`.
+- Un efecto de cursor o de canvas solo se descarga si el visitante tiene ratón y no pidió movimiento reducido (`useInteractiveEffects`).
 - Para medir: `pnpm build`, servidor de producción y gzip -9 de cada `.js` de la ruta (método en el catálogo de efectos).
 
 - Server Components por defecto; `'use client'` solo en hojas.

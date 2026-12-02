@@ -30,3 +30,4 @@ Cada decisión importante se escribe aquí en pocas líneas, **para que nadie (p
 | [0008](0008-fuentes-visuales-y-motores.md) | Fuentes visuales y motores de animación | Aceptada |
 | [0009](0009-componentes-base-propios.md) | Componentes base propios; shadcn solo como cliente de registros | Aceptada |
 | [0010](0010-404-global-bilingue.md) | 404 global bilingüe con `global-not-found` (experimental) | Aceptada, con riesgo |
+| [0011](0011-efectos-del-paquete-b-sin-motor.md) | Efectos del paquete B con código propio y sin motor de animación | Aceptada |

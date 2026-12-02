@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { PROCESS_STEPS } from "@/content/process";
+import { Reveal } from "@/shared/presentation/components/animations/reveal";
 import { Section } from "@/shared/presentation/components/layout/section";
 import { SectionHeading } from "@/shared/presentation/components/ui/section-heading";
 
@@ -8,14 +9,21 @@ export function ProcessSection() {
 
   return (
     <Section id="process" className="bg-surface/40">
-      <SectionHeading
-        id="process-title"
-        title={t("title")}
-        description={t("text")}
-      />
+      <Reveal>
+        <SectionHeading
+          id="process-title"
+          title={t("title")}
+          description={t("text")}
+        />
+      </Reveal>
       <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {PROCESS_STEPS.map(({ id }, index) => (
-          <li key={id} className="border-border border-t pt-6">
+          <Reveal
+            as="li"
+            key={id}
+            delay={index * 90}
+            className="border-border border-t pt-6"
+          >
             <span
               aria-hidden
               className="text-accent font-mono text-sm tracking-widest"
@@ -26,7 +34,7 @@ export function ProcessSection() {
               {t(`steps.${id}.title`)}
             </h3>
             <p className="text-muted mt-2">{t(`steps.${id}.text`)}</p>
-          </li>
+          </Reveal>
         ))}
       </ol>
     </Section>

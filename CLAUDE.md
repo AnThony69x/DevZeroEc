@@ -50,7 +50,7 @@ Stack: Next.js (App Router) + TypeScript estricto + Tailwind CSS + next-intl (es
 9. Toda animación respeta `prefers-reduced-motion` y el presupuesto de [rendimiento](docs/03-diseno/rendimiento-y-accesibilidad.md).
 10. Todo input externo (incluida la Server Action) se valida en el servidor.
 11. Una decisión importante nueva o cambiada se registra como ADR en `docs/06-decisiones/`.
-12. **Animación:** Motion (`motion/react`) es el motor por defecto. GSAP solo para secuencias y scroll complejos; nunca los dos sobre el mismo elemento. Las skills `gsap-*` recomiendan GSAP por defecto: aquí no. Lenis no se instala sin justificarlo (ADR-0008).
+12. **Animación:** los efectos de la landing son CSS y código propio; **Motion no está instalado** (ADR-0011). Si hace falta un motor, Motion con `LazyMotion`; GSAP solo para secuencias y scroll complejos y nunca los dos sobre el mismo elemento. Las skills `gsap-*` recomiendan GSAP por defecto: aquí no. Lenis no se instala sin justificarlo. **Componentes de cliente: `cx()`, nunca `cn()`** (arrastra ~10 kB).
 13. **Efectos de terceros** (React Bits, Magic UI, Aceternity): se copian componentes sueltos con `pnpm dlx shadcn@latest add`, adaptados a tokens, i18n y ambos temas, y se registran en `docs/03-diseno/componentes-de-terceros.md`. Detalle en `.claude/rules/animaciones-y-efectos.md`.
 14. **Iconos:** solo `lucide-react`, sin SVG dibujados a mano.
 15. Commits y push: sigue la sección siguiente.

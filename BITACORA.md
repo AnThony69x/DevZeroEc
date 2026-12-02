@@ -19,6 +19,15 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-01 · Fase 4: efectos interactivos (paquete B)
+
+- **Qué se hizo:** terminal del Hero que escribe sola (solo CSS), cuadrícula y foco de luz, fragmentos de código que siguen al cursor (canvas, motor puro probado), tarjetas con foco, botón con destello y magnético, revelado al hacer scroll en todas las secciones. Todo con movimiento reducido y solo-ratón para los efectos de cursor.
+- **Archivos / módulos:** `src/styles/animations.css`, `shared/hooks/use-interactive-effects.ts`, `shared/presentation/components/animations/*`, `ui/spotlight-card.tsx`, `ui/card-styles.ts`, `shared/lib/cx.ts`, `src/test/media.ts`, `modules/home/.../{hero-terminal,hero-effects,service-card}` y las secciones; ADR-0011 y documentación asociada (registro de terceros, roadmap, estructura, testing, calidad, reglas, CLAUDE.md).
+- **Decisiones:** [ADR-0011](docs/06-decisiones/0011-efectos-del-paquete-b-sin-motor.md): mismos efectos del paquete B con código propio y **sin instalar Motion** (tras leer el código de los originales). Los componentes de cliente usan `cx()`, no `cn()`: `tailwind-merge` añadía ~10 kB al navegador.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (109 pruebas en la última ejecución completa) · `pnpm build` ✅ · Chrome real 37/37 · JS crítico 198,1 kB gzip (presupuesto 215).
+- **Pendiente / riesgos:** ruido de 404 por prefetch de `/es/contact` hasta la fase 6; no se midió CPU ni Lighthouse de los efectos (fase 7); las partículas pasan por encima del texto de la terminal; el contenido provisional sigue sin reemplazar.
+- **Commit:** `<hash>` (se completa después del commit)
+
 ## 2026-12-01 · Catálogo de efectos visuales (propuesta para la fase 4)
 
 - **Qué se hizo:** `docs/03-diseno/catalogo-de-efectos.md`: candidatos de React Bits, Magic UI y Aceternity por sección (fondo y terminal del Hero, cursor, tarjetas, CTA, tecnologías, proceso), con técnica, peso **medido** y motor que arrastra; tres paquetes (A mínimo, B recomendado, C alto impacto), lo descartado, reglas de adopción y las 8 decisiones pendientes. No se instaló ni escribió ningún efecto.

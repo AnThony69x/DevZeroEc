@@ -64,16 +64,18 @@ DevZeroEc/
 │   ├── shared/
 │   │   ├── presentation/
 │   │   │   ├── components/{ui,layout,animations}/
-│   │   │   └── providers/{theme-provider,motion-provider}.tsx
-│   │   ├── hooks/                   # use-reduced-motion, use-mouse-position…
-│   │   ├── lib/                     # utils.ts (cn), current-year.ts ("use cache")
+│   │   │   └── providers/theme-provider.tsx   # (motion-provider: no hace falta, ADR-0011)
+│   │   ├── hooks/                   # use-interactive-effects (ratón fino y sin movimiento reducido)
+│   │   ├── lib/                     # utils.ts (cn, solo servidor), cx.ts (clsx, para cliente), current-year.ts ("use cache")
 │   │   └── types/
 │   │
 │   ├── test/setup.ts                # jest-dom, limpieza del DOM, stub de matchMedia
+│   ├── test/media.ts                # mockMedia({ fine, reduced }) para probar efectos de cursor
 │   └── styles/
 │       ├── tokens.css               # tokens semánticos claro/oscuro (@theme)
 │       ├── tokens.test.ts           # contraste AA de los dos temas
-│       └── animations.css
+│       ├── animations.css           # revelado, terminal, brillo, destello (con su bloque de movimiento reducido)
+│       └── animations.test.ts       # todo CSS animado tiene regla de movimiento reducido
 │
 ├── .env.example
 ├── components.json                  # fase 4, al instalar el primer componente de un registro (ADR-0009)

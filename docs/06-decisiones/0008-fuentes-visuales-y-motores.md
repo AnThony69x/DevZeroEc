@@ -1,6 +1,6 @@
 # ADR-0008 · Fuentes visuales y motores de animación
 
-- **Estado:** Aceptada (complementa [ADR-0006](0006-motion-por-defecto.md))
+- **Estado:** Aceptada (complementa [ADR-0006](0006-motion-por-defecto.md); matizada por [ADR-0011](0011-efectos-del-paquete-b-sin-motor.md): hoy no se necesita ningún motor)
 - **Fecha:** 2026-12-01
 
 ## Contexto

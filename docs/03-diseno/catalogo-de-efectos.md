@@ -1,6 +1,6 @@
 # Catálogo de efectos visuales (fase 4)
 
-**Estado: propuesta, pendiente de elegir.** No se ha instalado ni escrito ningún efecto. Este documento reúne los candidatos de React Bits, Magic UI y Aceternity UI con su coste **medido**, para elegir qué entra en cada sección antes de programar. Marco: [ADR-0008](../06-decisiones/0008-fuentes-visuales-y-motores.md), [rendimiento-y-accesibilidad.md](rendimiento-y-accesibilidad.md), regla `.claude/rules/animaciones-y-efectos.md`.
+**Estado: decidido. Se eligió el paquete B y se implementó en la fase 4, con código propio y sin Motion ([ADR-0011](../06-decisiones/0011-efectos-del-paquete-b-sin-motor.md)).** El resto de este documento es la propuesta original, que se conserva como referencia y para futuras decisiones. Resultado real: **198,1 kB de JS crítico (+1,7 kB con todos los efectos)**, frente a los ~17 kB que estimaba el paquete B. Este documento reúne los candidatos de React Bits, Magic UI y Aceternity UI con su coste **medido**, para elegir qué entra en cada sección antes de programar. Marco: [ADR-0008](../06-decisiones/0008-fuentes-visuales-y-motores.md), [rendimiento-y-accesibilidad.md](rendimiento-y-accesibilidad.md), regla `.claude/rules/animaciones-y-efectos.md`.
 
 ## 1. Lo que se midió (y lo que cambia)
 

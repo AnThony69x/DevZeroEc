@@ -1,5 +1,7 @@
 # Componentes y efectos visuales
 
+> **Implementado en la fase 4** ([ADR-0011](../06-decisiones/0011-efectos-del-paquete-b-sin-motor.md)): `ui/spotlight-card`, `animations/{reveal,magnetic,grid-background,code-particles}`, `.typed`, `.hero-glow` y `.btn-shimmer` (CSS). Los nombres del árbol siguiente son el plan original; la tabla de [componentes de terceros](componentes-de-terceros.md) tiene la lista real.
+
 ## Componentes compartidos (`src/shared/presentation/`)
 
 ```

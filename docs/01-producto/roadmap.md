@@ -35,15 +35,17 @@ Se avanza **fase por fase**. Marcar `[x]` al terminar cada tarea y anotar el ava
 - [x] CTA
 
 ## Fase 4 — Experiencia interactiva
-- [ ] **Elegir los efectos** del [catálogo](../03-diseno/catalogo-de-efectos.md) (paquete A, B o C) y registrar la decisión como ADR
-- [ ] `components.json` con los registros verificados y `aliases` hacia `src/shared/` (ADR-0009)
-- [ ] Motion provider con reduced motion
-- [ ] Terminal animada
-- [ ] Spotlight / glow cards
-- [ ] Grid background
-- [ ] Code particles / cursor
-- [ ] Animaciones de scroll
-- [ ] Todo verificado en claro/oscuro y contra el presupuesto de rendimiento
+**Hecha** con el paquete B del [catálogo](../03-diseno/catalogo-de-efectos.md), con código propio y sin Motion ([ADR-0011](../06-decisiones/0011-efectos-del-paquete-b-sin-motor.md)).
+- [x] **Elegir los efectos** (paquete B) y registrar la decisión como ADR
+- [x] Terminal animada (solo CSS)
+- [x] Foco de luz y tarjetas con foco que sigue al cursor
+- [x] Cuadrícula de fondo
+- [x] Fragmentos de código con el cursor (componente propio)
+- [x] Animaciones de scroll (revelado) y botón con destello y magnético
+- [x] Movimiento reducido en todo y solo-ratón para los efectos de cursor
+- [x] Verificado en claro/oscuro y contra el presupuesto de rendimiento (198,1 kB)
+- [ ] ~~Motion provider con reduced motion~~ — no hace falta: Motion no está instalado
+- [ ] ~~`components.json` con registros~~ — se crea cuando se copie el primer componente de un registro (ADR-0009)
 
 ## Fase 5 — SEO base y contenido final
 - [ ] `generateMetadata`, hreflang, Open Graph ([seo.md](../02-arquitectura/seo.md))

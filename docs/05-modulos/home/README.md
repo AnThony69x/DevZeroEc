@@ -6,15 +6,15 @@
 
 ## Secciones (en orden, cada una con ancla)
 
-| # | Sección | Ancla | Contenido | Efecto (fase 4) |
+| # | Sección | Ancla | Contenido | Efecto (implementado, fase 4) |
 | --- | --- | --- | --- | --- |
-| 1 | `hero-section` | — (es el `<h1>`) | Lema, descripción, CTA a `/contact` y a `#services`, terminal decorativa | Terminal animada, spotlight, grid, code particles |
-| 2 | `about-section` | `#about` | Quiénes somos + 3 principios (`content/about.ts`) | Text reveal |
-| 3 | `services-section` | `#services` | Tarjetas de `content/services.ts` | Glow cards |
+| 1 | `hero-section` | — (es el `<h1>`) | Lema, descripción, CTA a `/contact` y a `#services`, terminal decorativa | Terminal que escribe (CSS), cuadrícula, foco de luz, fragmentos de código con el cursor, destello en el botón |
+| 2 | `about-section` | `#about` | Quiénes somos + 3 principios (`content/about.ts`) | Revelado al hacer scroll |
+| 3 | `services-section` | `#services` | Tarjetas de `content/services.ts` | `SpotlightCard` (foco con el cursor) + revelado escalonado |
 | 4 | `technologies-section` | `#technologies` | `content/technologies.ts` | — |
 | 5 | `projects-section` | `#projects` | `content/projects.ts`. **No se muestra mientras esté vacío** (y su enlace tampoco) | — |
-| 6 | `process-section` | `#process` | `content/process.ts`, lista ordenada | Scroll reveal |
-| 7 | `cta-section` | `#contact` | Llamada final a `/contact` | Magnetic button |
+| 6 | `process-section` | `#process` | `content/process.ts`, lista ordenada | Revelado escalonado |
+| 7 | `cta-section` | `#contact` | Llamada final a `/contact` | Botón magnético y destello |
 
 Piezas: `hero-terminal`, `service-card`, `technology-list` en `modules/home/presentation/components/`; `Section` (ancla + `aria-labelledby`) y `SectionHeading` son compartidas. Cada sección es un Server Component síncrono con `useTranslations`, sin texto escrito a mano.
 

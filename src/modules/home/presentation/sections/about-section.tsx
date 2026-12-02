@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { PRINCIPLES, type PrincipleIcon } from "@/content/about";
+import { Reveal } from "@/shared/presentation/components/animations/reveal";
 import { Section } from "@/shared/presentation/components/layout/section";
 import { SectionHeading } from "@/shared/presentation/components/ui/section-heading";
 
@@ -22,14 +23,16 @@ export function AboutSection() {
     <Section id="about">
       <div className="grid gap-12 lg:grid-cols-2">
         <div>
-          <SectionHeading id="about-title" title={t("title")} />
-          <p className="text-muted mt-4 max-w-xl text-lg">{t("text")}</p>
+          <Reveal>
+            <SectionHeading id="about-title" title={t("title")} />
+            <p className="text-muted mt-4 max-w-xl text-lg">{t("text")}</p>
+          </Reveal>
         </div>
         <ul className="grid gap-6">
-          {PRINCIPLES.map(({ id, icon }) => {
+          {PRINCIPLES.map(({ id, icon }, index) => {
             const Icon = ICONS[icon];
             return (
-              <li key={id} className="flex gap-4">
+              <Reveal as="li" key={id} delay={index * 90} className="flex gap-4">
                 <span className="bg-elevated text-accent flex size-11 shrink-0 items-center justify-center rounded-lg">
                   <Icon aria-hidden className="size-5" />
                 </span>
@@ -41,7 +44,7 @@ export function AboutSection() {
                     {t(`principles.${id}.text`)}
                   </p>
                 </div>
-              </li>
+              </Reveal>
             );
           })}
         </ul>

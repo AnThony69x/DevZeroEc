@@ -8,7 +8,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { ServiceIcon } from "@/content/services";
-import { Card } from "@/shared/presentation/components/ui/card";
+import { SpotlightCard } from "@/shared/presentation/components/ui/spotlight-card";
 
 const ICONS = {
   globe: Globe,
@@ -29,7 +29,7 @@ export function ServiceCard({ icon, title, summary }: ServiceCardProps) {
   const Icon = ICONS[icon];
 
   return (
-    <Card className="hover:border-accent/50 h-full transition-colors">
+    <SpotlightCard className="hover:border-accent/50 h-full transition-colors">
       <span className="bg-elevated text-accent flex size-11 items-center justify-center rounded-lg">
         <Icon aria-hidden className="size-5" />
       </span>
@@ -37,6 +37,6 @@ export function ServiceCard({ icon, title, summary }: ServiceCardProps) {
         {title}
       </h3>
       <p className="text-muted mt-2">{summary}</p>
-    </Card>
+    </SpotlightCard>
   );
 }
