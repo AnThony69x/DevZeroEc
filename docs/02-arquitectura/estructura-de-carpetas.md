@@ -19,9 +19,9 @@ DevZeroEc/
 │   ├── i18n/
 │   │   ├── global.d.ts              # tipa claves de traducción e idiomas
 │   │   ├── messages.test.ts         # paridad es/en (pnpm check:i18n)
-│   │   ├── routing.ts               # idiomas, idioma por defecto
-│   │   ├── request.ts               # carga de mensajes
-│   │   └── navigation.ts            # Link/redirect con idioma
+│   │   ├── routing/                 # idiomas, idioma por defecto (routing.ts + index.ts)
+│   │   ├── request.ts               # carga de mensajes (lo exige el plugin de next-intl)
+│   │   └── navigation/              # Link/redirect con idioma (navigation.ts + index.ts)
 │   │
 │   ├── app/                         # SOLO rutas, metadatos y puntos de entrada
 │   │   ├── [locale]/
@@ -35,8 +35,7 @@ DevZeroEc/
 │   │   └── sitemap.ts               # fase 5
 │   │
 │   ├── content/                     # solo lo transversal
-│   │   ├── site.ts                  # nombre y navegación (claves); navItems(hasProjects)
-│   │   └── site.test.ts
+│   │   └── site/                    # site.ts (nombre y navegación; navItems(hasProjects)) + site.test.ts + index.ts
 │   │
 │   ├── modules/                     # cada módulo expone un index.ts (modularidad.md, ADR-0012)
 │   │   ├── home/
@@ -44,7 +43,7 @@ DevZeroEc/
 │   │   │   │   ├── <x>-section.tsx · index.ts
 │   │   │   │   └── components/<pieza>/<pieza>.tsx · <pieza>.test.tsx · index.ts
 │   │   │   ├── data/                # estructura no traducible de la landing + data.test.ts
-│   │   │   │   └── about · process · projects · services · technologies · terminal (.ts) · index.ts
+│   │   │   │   └── about/ process/ projects/ services/ technologies/ terminal/   # cada una: <x>.ts + index.ts; más index.ts
 │   │   │   └── index.ts             # API pública: secciones y HAS_PROJECTS
 │   │   └── contact/                 # fase 6
 │   │       ├── domain/
@@ -64,9 +63,10 @@ DevZeroEc/
 │   │   ├── components/{ui,layout,animations}/<componente>/   # <x>.tsx + prueba + index.ts
 │   │   ├── providers/theme-provider/                         # (motion-provider: no hace falta, ADR-0011)
 │   │   ├── hooks/                   # use-interactive-effects (ratón fino y sin movimiento reducido)
-│   │   ├── lib/                     # utils.ts (cn, solo servidor), cx.ts (clsx, para cliente), card-class.ts, current-year.ts ("use cache")
+│   │   ├── lib/                     # una carpeta por pieza: cn (tailwind-merge, solo servidor), cx (clsx, para cliente), card-class, current-year ("use cache")
 │   │   └── types/
 │   │
+│   ├── test/client-bundle.test.ts   # ningún componente de cliente arrastra cn() (tailwind-merge)
 │   ├── test/setup.ts                # jest-dom, limpieza del DOM, stub de matchMedia
 │   ├── test/media.ts                # mockMedia({ fine, reduced }) para probar efectos de cursor
 │   └── styles/
@@ -111,4 +111,4 @@ DevZeroEc/
 - Server Action en lugar de `api/contact/route.ts`.
 - Se eliminan los módulos `about`, `services` y `projects` (ahora son secciones de la landing).
 - `global-not-found.tsx` en lugar de un `not-found.tsx` por idioma ([ADR-0010](../06-decisiones/0010-404-global-bilingue.md)); no existe `public/` hasta que haya recursos.
-- `shared/config` pasa a `content/site.ts`.
+- `shared/config` pasa a `content/site/`.

@@ -5,12 +5,12 @@ Para no duplicar y para que i18n funcione, el contenido se separa en dos capas:
 | Qué | Dónde | Ejemplo |
 | --- | --- | --- |
 | **Texto traducible** | `messages/{es,en}.json` | título y resumen de un servicio |
-| **Estructura no traducible** | `src/modules/<módulo>/data/*.ts` (transversal: `src/content/site.ts`) | slug, icono, orden, imagen, tecnologías, URL |
+| **Estructura no traducible** | `src/modules/<módulo>/data/*.ts` (transversal: `src/content/site/`) | slug, icono, orden, imagen, tecnologías, URL |
 
 Los archivos de `content/` referencian el texto **por clave**:
 
 ```ts
-// src/modules/home/data/services.ts
+// src/modules/home/data/services/
 export interface ServiceItem {
   slug: string;          // también es la clave: Services.<slug>.title / .summary
   icon: LucideIconName;

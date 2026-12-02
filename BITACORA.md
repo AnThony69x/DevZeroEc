@@ -19,6 +19,24 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-01 · Lema y línea superior del Hero traducidos
+
+- **Qué se hizo:** en español, `Hero.eyebrow` pasa a "Ingeniería de software · Innovación digital" y `Hero.title` a "Construimos <accent>lo que viene.</accent>"; en inglés se mantienen. Antes estaban en inglés en los dos idiomas.
+- **Archivos / módulos:** `messages/es.json`, `sections.test.tsx` (el `<h1>` en español y una prueba nueva de que ambos textos difieren entre idiomas), `i18n.md`, `vision-y-marca.md`, `contenido-provisional.md`.
+- **Decisiones:** traducción provisional, pendiente del lema de marca definitivo.
+- **Verificado:** `pnpm test` ✅ (110) · `pnpm lint` ✅ · `pnpm typecheck` ✅.
+- **Pendiente / riesgos:** confirmar la redacción final del lema.
+- **Commit:** `<hash>` (pendiente de permiso)
+
+## 2026-12-01 · Carpeta por pieza también en `lib`, `hooks`, `data`, `content` e `i18n`
+
+- **Qué se hizo:** cada pieza suelta pasó a su carpeta con `index.ts` (`shared/lib/{cn,cx,current-year,card-class}`, `shared/hooks/use-interactive-effects`, `modules/home/data/{about,process,projects,services,technologies,terminal}`, `content/site`, `i18n/{routing,navigation}`). Los imports no cambian (`@/shared/lib/cx` resuelve la carpeta), salvo `@/shared/lib/utils` → `@/shared/lib/cn`. `client-bundle.test.ts` pasó a `src/test/`.
+- **Archivos / módulos:** los indicados; documentación (`modularidad.md`, `estructura-de-carpetas.md`, ADR-0012 y reglas) con las rutas nuevas. Se quedan sueltos solo los archivos que exige el framework (`request.ts`, `global.d.ts`, `proxy.ts`, `src/app/*`, `src/test/setup.ts`).
+- **Decisiones:** esto sustituye lo dicho en la entrada anterior (`lib/` y `hooks/` planos): el usuario pidió carpetas en todo.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (109) · `pnpm build` ✅ (con `.next` limpio). Al mover `utils`→`cn` se descubrió que `client-bundle.test.ts` usaba una expresión con el nombre viejo y habría pasado en falso: corregida y comprobada con una mutación (un componente de cliente que importa `cn` falla la prueba).
+- **Pendiente / riesgos:** el error `Can't resolve '@/shared/presentation/...'` que se vio en el navegador no viene del código (no queda ninguna ruta antigua en `src/`): es un `next dev` que seguía en marcha con la caché anterior a la reorganización. Reiniciar el servidor y borrar `.next`.
+- **Commit:** `<hash>` (pendiente de permiso)
+
 ## 2026-12-01 · Reorganización modular (módulos con API pública)
 
 - **Qué se hizo:** documentación (`docs/02-arquitectura/modularidad.md`, ADR-0012), regla `.claude/rules/modularidad.md` y skill `nuevo-modulo` (más `nueva-seccion` y `nuevo-componente-ui` actualizadas); después, el código: un componente por carpeta con su prueba e `index.ts`, secciones de `home` en carpetas con `components/`, `modules/home/index.ts` como API pública (la página importa solo de `@/modules/home`), `shared/presentation/*` → `shared/components` y `shared/providers`, datos de la landing → `modules/home/data/`.

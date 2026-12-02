@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/shared/lib/cn";
 
 const VARIANTS = {
   primary: "bg-accent text-accent-foreground hover:bg-accent/90",

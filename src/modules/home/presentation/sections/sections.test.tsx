@@ -36,7 +36,13 @@ describe("landing", () => {
     renderLanding("es");
     const h1 = screen.getAllByRole("heading", { level: 1 });
     expect(h1).toHaveLength(1);
-    expect(h1[0]).toHaveTextContent("We build what's next.");
+    expect(h1[0]).toHaveTextContent("Construimos lo que viene.");
+  });
+
+  it("el lema y la línea superior del Hero están traducidos en los dos idiomas", () => {
+    expect(es.Hero.title).not.toBe(en.Hero.title);
+    expect(es.Hero.eyebrow).not.toBe(en.Hero.eyebrow);
+    expect(en.Hero.title).toContain("We build");
   });
 
   it("los títulos de sección (h2) siguen el idioma activo", () => {

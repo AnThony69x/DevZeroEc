@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import en from "../../messages/en.json";
-import es from "../../messages/es.json";
+import en from "../../../messages/en.json";
+import es from "../../../messages/es.json";
 import { NAV_ITEMS } from "./site";
 
 describe("content/site", () => {

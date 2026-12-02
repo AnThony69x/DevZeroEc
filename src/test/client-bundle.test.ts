@@ -12,7 +12,7 @@ function sources(dir: string): string[] {
   });
 }
 
-const root = new URL("../../", import.meta.url).pathname; // src/ (este archivo está en src/shared/lib)
+const root = new URL("../", import.meta.url).pathname; // src/ (este archivo está en src/test)
 const files = sources(root);
 const isClient = (code: string) => /^\s*["']use client["']/.test(code);
 
@@ -27,7 +27,7 @@ describe("JavaScript del navegador", () => {
 
   it("ningún componente de cliente importa cn() (arrastra tailwind-merge, ~10 kB gzip): usar cx()", () => {
     const offenders = clientFiles.filter((f) =>
-      /from\s+["']@\/shared\/lib\/utils["']/.test(readFileSync(f, "utf8")),
+      /from\s+["']@\/shared\/lib\/cn["']/.test(readFileSync(f, "utf8")),
     );
     expect(offenders.map((f) => f.replace(root, "src/"))).toEqual([]);
   });
@@ -35,7 +35,7 @@ describe("JavaScript del navegador", () => {
   it("ningún componente de cliente importa (ni por un index.ts) archivos que usen cn() (Card, Button, Container…)", () => {
     const usesCn = new Set(
       files.filter((f) =>
-        /from\s+["']@\/shared\/lib\/utils["']/.test(readFileSync(f, "utf8")),
+        /from\s+["']@\/shared\/lib\/cn["']/.test(readFileSync(f, "utf8")),
       ),
     );
     // "ruta" puede ser un archivo o una carpeta con index.ts; los index.ts se siguen hasta los archivos reales.

@@ -1,4 +1,4 @@
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@/shared/lib/cn";
 
 interface SectionHeadingProps {
   /** Id del <h2>; debe ser `${id de la sección}-title` para el aria-labelledby de <Section>. */

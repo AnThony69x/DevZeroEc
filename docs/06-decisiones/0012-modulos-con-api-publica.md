@@ -15,7 +15,7 @@ Organizar el código como **módulos encapsulados con `index.ts` como API públi
 - Los datos estructurales de la landing pasan de `src/content/` a `modules/home/data/`; en `src/content/` queda solo lo transversal (`site.ts`).
 - `shared/presentation/components` → `shared/components`; `shared/presentation/providers` → `shared/providers`.
 - **Se hace cumplir con el lint** (`no-restricted-imports`): no se importa el interior de un módulo ni de un componente de `shared`.
-- Se aplica con criterio: sin carpetas vacías, sin `index.ts` por archivo suelto, `lib/` y `hooks/` planos mientras tengan pocos archivos.
+- Se aplica con criterio: sin carpetas vacías, sin `index.ts` en archivos sueltos de uso interno.
 
 ## Alternativas descartadas
 - **Mantener carpetas planas:** más simple, pero sin límites que el lint pueda vigilar.
@@ -25,5 +25,5 @@ Organizar el código como **módulos encapsulados con `index.ts` como API públi
 ## Consecuencias
 - Importaciones más cortas y estables; mover algo interno no rompe a quien lo usa.
 - Más archivos (`index.ts`) y más profundidad de carpetas.
-- Las pruebas de contenido se dividen: lo de `home` junto a `data/`, lo transversal junto a `content/site.ts`.
+- Las pruebas de contenido se dividen: lo de `home` junto a `data/`, lo transversal junto a `content/site/`.
 - Las skills `nuevo-modulo`, `nueva-seccion` y `nuevo-componente-ui` y la regla `.claude/rules/modularidad.md` obligan a seguir esta estructura al construir.

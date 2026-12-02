@@ -22,7 +22,7 @@ Se avanza **fase por fase**. Marcar `[x]` al terminar cada tarea y anotar el ava
 - [x] `button` y `card` propios con nuestros tokens (shadcn init se pospone a la fase 4: [ADR-0009](../06-decisiones/0009-componentes-base-propios.md))
 - [x] `container`, `navbar`, `footer`, `theme-toggle`, `language-switcher`, `skip-link`
 - [x] 404 real bilingüe ([ADR-0010](../06-decisiones/0010-404-global-bilingue.md))
-- [x] `src/content/site.ts`
+- [x] `src/content/site/`
 
 ## Fase 3 — Landing principal (estática)
 **Hecha con contenido provisional** ([contenido-provisional.md](contenido-provisional.md)).

@@ -42,15 +42,15 @@ src/
 ├── shared/
 │   ├── components/{ui,layout,animations}/<componente>/<componente>.tsx + index.ts
 │   ├── providers/<proveedor>/…
-│   ├── hooks/        # archivos planos mientras sean uno o dos
-│   ├── lib/          # cx.ts, utils.ts (cn), current-year.ts
+│   ├── hooks/<hook>/<hook>.ts + index.ts
+│   ├── lib/<utilidad>/<utilidad>.ts + index.ts   # cn, cx, current-year, card-class
 │   └── types/
-├── content/site.ts                   # lo transversal: marca y navegación
-├── i18n/
+├── content/site/                     # lo transversal: marca y navegación (site.ts + prueba + index.ts)
+├── i18n/{routing,navigation}/        # una carpeta por pieza; request.ts y global.d.ts quedan sueltos (los exige next-intl)
 └── styles/
 ```
 
-Diferencias a propósito con el esquema de referencia: las rutas llevan `[locale]` (next-intl); no existen aún los módulos `about`, `services`, `projects` ni `contact` (hoy son secciones de `home`; se separan cuando tengan página propia); no hay `shared/animations/{motion,gsap,lenis}` porque no hay motor de animación ([ADR-0011](../06-decisiones/0011-efectos-del-paquete-b-sin-motor.md)); `lib/` y `hooks/` son planos mientras tengan un archivo por tema.
+Diferencias a propósito con el esquema de referencia: las rutas llevan `[locale]` (next-intl); no existen aún los módulos `about`, `services`, `projects` ni `contact` (hoy son secciones de `home`; se separan cuando tengan página propia); no hay `shared/animations/{motion,gsap,lenis}` porque no hay motor de animación ([ADR-0011](../06-decisiones/0011-efectos-del-paquete-b-sin-motor.md)); `lib/` y `hooks/` también llevan una carpeta por pieza (con `index.ts`).
 
 ## Un componente por carpeta
 
