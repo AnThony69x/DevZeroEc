@@ -19,6 +19,13 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-02 · Integración en `develop`
+
+- **Qué se hizo:** commits de lo pendiente en `feature/contacto`, fusión en avance rápido a `develop` y push solo de `develop`. `main` no se toca hasta que el proyecto esté terminado (decisión del usuario).
+- **Verificado:** `lint`, `typecheck`, `test` (223) y `build` pasaron antes del commit; no se repitieron tras la fusión (avance rápido, mismo contenido).
+- **Pendiente / riesgos:** confirmar autoría, stack y captura de TableOS antes de que llegue a `main`.
+- **Commit:** `dfbb2e2`, `3b6de7e`
+
 ## 2026-12-02 · Anime.js instalado y skill añadida
 
 - **Qué se hizo:** auditoría de animaciones (no había ninguna librería instalada ni importada); `pnpm add animejs` (4.5.0); skill `animejs` auditada, copiada a `.claude/skills/animejs/` y adaptada; ADR-0015, regla de animaciones, CLAUDE.md (regla 12 y stack), stack, skills externas y `animejs` añadido a lo que `domain/` no puede importar.
@@ -26,7 +33,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** [ADR-0015](docs/06-decisiones/0015-anime-js.md). Nada se desinstaló ni se migró: no había qué. No se crean carpetas de animación vacías. No se fuerza la 5.0.0 (publicada ayer, retenida por pnpm, con cambios incompatibles).
 - **Verificado:** `pnpm audit --prod` sin vulnerabilidades; importaciones de la skill contra `animejs@4.5.0`: ninguna inexistente; `lint`, `typecheck`, `test` y `build` (ver respuesta).
 - **Pendiente / riesgos:** `animejs` queda sin uso hasta que haya una animación que lo necesite.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `3b6de7e`
 
 ## 2026-12-02 · Fuentes propias y sección de preguntas reequilibrada
 
@@ -35,7 +42,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** fuentes autoalojadas, sin dependencias nuevas; solo subconjunto latino (cubre es/en).
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (223) · `pnpm build` ✅ · Chrome contra el `next dev` en marcha: Inter y JetBrains Mono cargadas, FAQ a 1920 y 390 px sin desbordamiento ni errores de consola.
 - **Pendiente / riesgos:** un idioma con caracteres fuera del latino necesitaría otro subconjunto.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `3b6de7e`
 
 ## 2026-12-02 · TableOS como proyecto destacado
 
@@ -44,7 +51,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** marcado como «Proyecto propio» porque el usuario pide mostrarlo como proyecto; pendiente de confirmar. No se publican precios ni tecnologías (la web no las dice) y no se usa su número de WhatsApp como contacto de DevZeroEc.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (223) · `pnpm build` ✅ · Chrome real: la sección de proyectos en escritorio oscuro y móvil claro, imagen cargada y sin desbordamiento (vi la de escritorio).
 - **Pendiente / riesgos:** confirmar autoría, stack y permiso sobre la captura (muestra nombre de un restaurante, de un usuario y cifras de ventas).
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `3b6de7e`
 
 ## 2026-12-02 · Rediseño visual: estudio de software
 
@@ -53,14 +60,14 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** [ADR-0014](docs/06-decisiones/0014-rediseno-estudio-de-software.md). Sin Motion ni dependencias nuevas. La maqueta no muestra texto, cifras ni clientes.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (220: se retiraron las pruebas de lo eliminado) · `pnpm build` ✅ · Chrome real: 6 rutas × 360/390/768/1024/1280 px sin desbordamiento, una `<h1>` y sin errores de consola; capturas en claro y oscuro; tarjeta de servicio navega a su ancla; imagen del proyecto carga · JS inicial 203,5 kB gzip (antes 198,2; +5,3 por `next/image`).
 - **Pendiente / riesgos:** sin logo; un solo proyecto (propio); la captura hay que rehacerla si cambia el diseño; no se midió Lighthouse.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `3b6de7e`
 
 ## 2026-12-02 · Corrección: aviso de React por el `<script>` del tema
 
 - **Qué se hizo:** en la consola aparecía «Encountered a script tag while rendering React component» desde `ThemeProvider`. Causa: al volver a pintarse el layout en el navegador (p. ej. al cambiar de idioma), `next-themes` crea su `<script>` anti-parpadeo en el cliente y React 19 avisa. En el cliente se marca ahora como `type="application/json"` (`scriptProps`); en el HTML del servidor sigue siendo ejecutable.
 - **Archivos / módulos:** `shared/providers/theme-provider/{theme-provider.tsx,theme-provider.test.tsx}`.
 - **Verificado:** la prueba nueva reproducía el aviso y falló antes de la corrección; después `pnpm test` ✅ (235) · `pnpm lint` ✅ · `pnpm typecheck` ✅ · `next dev` en Chrome real: carga y tres cambios de idioma sin errores de consola, tema aplicado. No se repitió `pnpm build` tras este cambio.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `dfbb2e2`
 
 ## 2026-12-02 · Contenido comercial de la landing
 
@@ -69,7 +76,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones (del usuario):** publicar los 6 servicios y todo el stack (confirman que pueden entregarlo); en proyectos solo este sitio, como «Proyecto propio»; contacto solo por formulario, con `CONTACT_CHANNELS` vacío hasta tener datos; tecnologías como etiquetas, sin logotipos. No se publicó el proyecto de ejemplo del restaurante (no existe), ni cifras, testimonios, precios o 3D.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (234) · `pnpm build` ✅ · Chrome real: capturas en es oscuro 1280, en claro 1024 y es 390 sin desbordamiento; menú móvil; barra transparente arriba y sólida al bajar; ancla a proyectos desde otra página; enlace de servicio del pie; 6 tipos de proyecto en el formulario; sin errores de consola · JS inicial 198,2 kB gzip.
 - **Pendiente / riesgos:** confirmar misión y visión y los compromisos publicados (FAQ, «sin compromiso inicial», soporte); datos de WhatsApp, correo y LinkedIn; logo; revisión legal de privacidad; la tarjeta del proyecto propio no tiene enlace (no hay URL pública todavía).
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `dfbb2e2`
 
 ## 2026-12-02 · Fase 7: diseño base y páginas
 
@@ -142,7 +149,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** esto sustituye lo dicho en la entrada anterior (`lib/` y `hooks/` planos): el usuario pidió carpetas en todo.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (109) · `pnpm build` ✅ (con `.next` limpio). Al mover `utils`→`cn` se descubrió que `client-bundle.test.ts` usaba una expresión con el nombre viejo y habría pasado en falso: corregida y comprobada con una mutación (un componente de cliente que importa `cn` falla la prueba).
 - **Pendiente / riesgos:** el error `Can't resolve '@/shared/presentation/...'` que se vio en el navegador no viene del código (no queda ninguna ruta antigua en `src/`): es un `next dev` que seguía en marcha con la caché anterior a la reorganización. Reiniciar el servidor y borrar `.next`.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `fe98baa`
 
 ## 2026-12-01 · Reorganización modular (módulos con API pública)
 
