@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
 import Link from "next/link";
 import { createTranslator } from "next-intl";
 import en from "../../messages/en.json";
@@ -7,18 +6,11 @@ import es from "../../messages/es.json";
 import { Container } from "@/shared/components/layout/container";
 import { buttonStyles } from "@/shared/components/ui/button";
 import { ThemeProvider } from "@/shared/providers/theme-provider";
+import { inter, spaceGrotesk } from "./fonts";
 import "./globals.css";
 
 // 404 para URL sin idioma o desconocidas. Se sirve fuera de [locale], así que no conoce el idioma
 // del visitante: muestra los dos con los textos de messages/ (nunca escritos a mano).
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "latin-ext"],
-});
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin", "latin-ext"],
-});
 
 export const metadata: Metadata = { title: "404 · DevZeroEc" };
 

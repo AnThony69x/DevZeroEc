@@ -19,6 +19,15 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-01 · Hero dividido y fuentes en un solo archivo
+
+- **Qué se hizo:** `hero-section` se divide como en el ejemplo del usuario: `hero-content` (línea superior, `<h1>`, párrafo), `hero-actions` (botones) y `hero-visual` (cuadrícula, foco de luz y partículas), cada uno en su carpeta con `index.ts`; la sección solo los compone. La configuración de Inter, Space Grotesk y JetBrains Mono, repetida en `layout.tsx` y `global-not-found.tsx`, pasa a `src/app/fonts.ts`.
+- **Archivos / módulos:** `modules/home/.../hero/**`, `src/app/fonts.ts`, `src/app/[locale]/layout.tsx`, `src/app/global-not-found.tsx`.
+- **Decisiones:** del resto de la revisión de modularidad no se tocó nada a propósito: las tablas de iconos de `about` y `service-card` cubren conjuntos distintos; `code-particles` y `messages/*.json` se parten cuando crezcan; `animations.css` no se parte porque una prueba exige su bloque único de movimiento reducido.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (110) · `pnpm build` ✅ (`.next` limpio) · Chrome real 37/37.
+- **Pendiente / riesgos:** ninguno nuevo.
+- **Commit:** (hash en la siguiente entrada de la bitácora)
+
 ## 2026-12-01 · Lema y línea superior del Hero traducidos
 
 - **Qué se hizo:** en español, `Hero.eyebrow` pasa a "Ingeniería de software · Innovación digital" y `Hero.title` a "Construimos <accent>lo que viene.</accent>"; en inglés se mantienen. Antes estaban en inglés en los dos idiomas.
@@ -26,7 +35,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** traducción provisional, pendiente del lema de marca definitivo.
 - **Verificado:** `pnpm test` ✅ (110) · `pnpm lint` ✅ · `pnpm typecheck` ✅.
 - **Pendiente / riesgos:** confirmar la redacción final del lema.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `fe98baa`
 
 ## 2026-12-01 · Carpeta por pieza también en `lib`, `hooks`, `data`, `content` e `i18n`
 

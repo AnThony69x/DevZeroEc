@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -13,20 +12,8 @@ import { Navbar } from "@/shared/components/layout/navbar";
 import { SkipLink } from "@/shared/components/layout/skip-link";
 import { ThemeToggle } from "@/shared/components/layout/theme-toggle";
 import { ThemeProvider } from "@/shared/providers/theme-provider";
+import { inter, jetbrainsMono, spaceGrotesk } from "../fonts";
 import "../globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "latin-ext"],
-});
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin", "latin-ext"],
-});
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin", "latin-ext"],
-});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
