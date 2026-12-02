@@ -1,41 +1,55 @@
 # Estructura de carpetas
 
-Alias de importación: `@/*` → `src/*` (ej. `import { Button } from '@/shared/presentation/components/ui/button'`).
+Alias de importación: `@/*` → `src/*`.
 
 ```
 DevZeroEc/
+├── messages/
+│   ├── es.json                      # textos en español (idioma por defecto)
+│   └── en.json
 ├── public/
 │   ├── images/{brand,projects,services}/
 │   ├── icons/
-│   ├── fonts/            # solo si una fuente no está en next/font/google
 │   └── videos/
+├── tests/e2e/                       # Playwright
+├── .github/workflows/ci.yml
 │
 ├── src/
-│   ├── app/                              # SOLO rutas, metadatos y entrada de API
-│   │   ├── (marketing)/
-│   │   │   ├── page.tsx                  # Home: compone secciones de modules/home
-│   │   │   ├── about/page.tsx
-│   │   │   ├── services/page.tsx
-│   │   │   ├── projects/page.tsx
-│   │   │   └── contact/page.tsx
-│   │   ├── api/contact/route.ts          # Punto de entrada del caso de uso
-│   │   ├── layout.tsx                    # Fuentes, navbar, footer, providers
-│   │   ├── globals.css                   # Importa tailwind + styles/*
-│   │   ├── not-found.tsx
+│   ├── proxy.ts                     # negociación de idioma (next-intl; "middleware.ts" en versiones anteriores)
+│   ├── i18n/
+│   │   ├── routing.ts               # idiomas, idioma por defecto
+│   │   ├── request.ts               # carga de mensajes
+│   │   └── navigation.ts            # Link/redirect con idioma
+│   │
+│   ├── app/                         # SOLO rutas, metadatos y puntos de entrada
+│   │   ├── [locale]/
+│   │   │   ├── layout.tsx           # fuentes, tema, providers, navbar, footer
+│   │   │   ├── (marketing)/
+│   │   │   │   ├── page.tsx         # landing: compone secciones de modules/home
+│   │   │   │   └── contact/
+│   │   │   │       ├── page.tsx
+│   │   │   │       └── actions.ts   # Server Action (composición del caso de uso)
+│   │   │   ├── not-found.tsx
+│   │   │   └── opengraph-image.tsx
+│   │   ├── globals.css
 │   │   ├── robots.ts
 │   │   └── sitemap.ts
 │   │
+│   ├── content/                     # datos estructurales NO traducibles, tipados
+│   │   ├── services.ts
+│   │   ├── technologies.ts
+│   │   ├── projects.ts
+│   │   ├── process.ts
+│   │   └── site.ts                  # nombre, URL, redes, navegación (claves)
+│   │
 │   ├── modules/
 │   │   ├── home/presentation/{sections,components}/
-│   │   ├── about/presentation/
-│   │   ├── services/{domain,presentation}/
-│   │   ├── projects/{domain,presentation}/
 │   │   └── contact/
 │   │       ├── domain/
 │   │       │   ├── entities/contact-message.ts
 │   │       │   └── contracts/contact-message-sender.ts
 │   │       ├── application/
-│   │       │   ├── dto/send-contact-message.dto.ts     # esquema Zod + tipo
+│   │       │   ├── dto/send-contact-message.dto.ts
 │   │       │   └── use-cases/send-contact-message.use-case.ts
 │   │       ├── infrastructure/
 │   │       │   └── services/resend-contact-message-sender.ts
@@ -46,42 +60,47 @@ DevZeroEc/
 │   ├── shared/
 │   │   ├── presentation/
 │   │   │   ├── components/{ui,layout,animations}/
-│   │   │   └── providers/
-│   │   ├── config/          # site.ts: nombre, URL, redes, navegación
-│   │   ├── hooks/           # use-reduced-motion, use-mouse-position…
-│   │   ├── lib/             # utilidades de terceros (cn = clsx + tailwind-merge)
+│   │   │   └── providers/{theme-provider,motion-provider}.tsx
+│   │   ├── hooks/                   # use-reduced-motion, use-mouse-position…
+│   │   ├── lib/                     # cn() = clsx + tailwind-merge
 │   │   └── types/
 │   │
 │   └── styles/
-│       ├── tokens.css       # @theme: colores, fuentes, radios
-│       └── animations.css   # keyframes reutilizables
+│       ├── tokens.css               # tokens semánticos claro/oscuro (@theme)
+│       └── animations.css
 │
 ├── .env.example
-├── components.json          # config de shadcn/ui
+├── components.json                  # shadcn/ui
 ├── eslint.config.mjs
 ├── next.config.ts
-├── postcss.config.mjs
+├── vitest.config.ts
+├── playwright.config.ts
 ├── tsconfig.json
-├── CLAUDE.md
-└── README.md
+├── CLAUDE.md · README.md · BITACORA.md
+└── docs/
 ```
+
+> Los tests unitarios viven **junto al archivo** que prueban (`x.use-case.test.ts`). Solo los e2e van en `tests/e2e/`.
 
 ## Dónde va cada cosa
 
 | Tengo… | Va en… |
 | --- | --- |
-| Una ruta nueva | `src/app/(marketing)/<ruta>/page.tsx` |
-| Una sección de una página | `src/modules/<módulo>/presentation/sections/` |
-| Un componente usado solo por un módulo | `src/modules/<módulo>/presentation/components/` |
+| Una ruta nueva | `src/app/[locale]/(marketing)/<ruta>/page.tsx` |
+| Una sección de la landing | `src/modules/home/presentation/sections/` |
 | Un componente usado por 2+ módulos | `src/shared/presentation/components/ui/` |
 | Navbar, footer, container | `src/shared/presentation/components/layout/` |
-| Un fondo/efecto decorativo | `src/shared/presentation/components/animations/` |
-| Datos del sitio (nombre, links, nav) | `src/shared/config/site.ts` |
-| Un color o fuente nueva | `src/styles/tokens.css` |
+| Un fondo o efecto decorativo | `src/shared/presentation/components/animations/` |
+| Un texto visible | `messages/es.json` **y** `messages/en.json` |
+| Una lista de servicios/tecnologías/proyectos | `src/content/*.ts` (estructura) + `messages` (textos) |
+| Un color o fuente nueva | `src/styles/tokens.css` (en claro **y** oscuro) |
+| Una variable de entorno | `.env.example` + [setup.md](../04-desarrollo/setup.md) |
+| Una decisión importante | `docs/06-decisiones/` |
 
-## Cambios respecto a la propuesta original
+## Cambios respecto a la versión 1
 
-- `contact/domain/repositories/` → `contact/domain/contracts/`: enviar un correo no es un repositorio.
-- El esquema Zod vive en `application/dto/`, no en `presentation/schemas/`, porque lo usan **el formulario y la API route**. El dominio no puede usar Zod.
-- Se eliminan `shared/{domain,application,infrastructure}`, `shared/constants` y `shared/utils` hasta que haya algo que poner dentro.
-- Se añade `sitemap.ts` para SEO.
+- Rutas bajo `[locale]` (idiomas).
+- Nuevo `src/content/` (adiós excepción de `home` importando otros módulos).
+- Server Action en lugar de `api/contact/route.ts`.
+- Se eliminan los módulos `about`, `services` y `projects` (ahora son secciones de la landing).
+- `shared/config` pasa a `content/site.ts`.

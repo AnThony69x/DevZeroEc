@@ -1,0 +1,29 @@
+# Registro de decisiones (ADR)
+
+Cada decisión importante se escribe aquí en pocas líneas, **para que nadie (persona o IA) la deshaga sin saber por qué se tomó**. Si una decisión cambia, no se borra: se marca `Reemplazada por ADR-XXXX` y se crea una nueva.
+
+## Plantilla
+
+```md
+# ADR-000X · Título
+
+- **Estado:** Aceptada | Reemplazada por ADR-XXXX
+- **Fecha:** AAAA-MM-DD
+
+## Contexto
+## Decisión
+## Alternativas descartadas
+## Consecuencias
+```
+
+## Índice
+
+| ADR | Decisión | Estado |
+| --- | --- | --- |
+| [0001](0001-arquitectura-modular-pragmatica.md) | Arquitectura modular pragmática | Aceptada |
+| [0002](0002-una-sola-pagina.md) | Landing de una sola página + contacto | Aceptada |
+| [0003](0003-i18n-next-intl.md) | Idiomas es/en con next-intl | Aceptada |
+| [0004](0004-temas-con-tokens-semanticos.md) | Temas claro/oscuro con tokens semánticos | Aceptada |
+| [0005](0005-server-action-para-contacto.md) | Server Action para el formulario de contacto | Aceptada |
+| [0006](0006-motion-por-defecto.md) | Motion por defecto; GSAP condicional | Aceptada |
+| [0007](0007-reglas-con-lint.md) | Reglas de arquitectura verificadas con lint | Aceptada |

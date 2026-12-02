@@ -1,30 +1,34 @@
 # Roadmap
 
-Se avanza **fase por fase**. Marcar `[x]` al terminar cada tarea.
+Se avanza **fase por fase**. Marcar `[x]` al terminar cada tarea y anotar el avance en [`BITACORA.md`](../../BITACORA.md).
 
-## Fase 0 — Marca y contenido
-- [ ] Completar los TBD de [vision-y-marca.md](vision-y-marca.md) (idioma, servicios, público, diferenciador)
-- [ ] Logotipo y favicon
-- [ ] Textos de cada sección
+## Fase 0 — Documentación, marca y contenido
+- [x] Documentación modular y ADR iniciales
+- [ ] Completar los TBD de [vision-y-marca.md](vision-y-marca.md) (servicios, público, diferenciador)
+- [ ] Logotipo y favicon (variantes clara y oscura)
+- [ ] Textos de cada sección en español e inglés
 
 ## Fase 1 — Configuración del proyecto
 - [ ] Crear proyecto Next.js con pnpm ([setup.md](../04-desarrollo/setup.md))
-- [ ] TypeScript strict, ESLint, Prettier
-- [ ] Alias `@/*`
-- [ ] Repositorio Git con ramas `main` y `develop`
+- [ ] TypeScript strict, ESLint (fronteras), Prettier
+- [ ] Vitest configurado y scripts de [calidad.md](../04-desarrollo/calidad.md)
+- [ ] CI en GitHub Actions ([ci-y-despliegue.md](../04-desarrollo/ci-y-despliegue.md))
+- [ ] Protección de ramas `main` y `develop`
 
-## Fase 2 — Design System
-- [ ] `tokens.css` (colores, fuentes) y fuentes con `next/font`
+## Fase 2 — Fundaciones: idiomas, temas y design system
+- [ ] `next-intl`: rutas `[locale]`, `messages/es.json` y `en.json`, `check:i18n`
+- [ ] `next-themes` y `tokens.css` con tema claro y oscuro (contraste medido)
+- [ ] Fuentes con `next/font`
 - [ ] shadcn/ui init + `button`, `card`
-- [ ] `container`, `navbar`, `footer`
-- [ ] `shared/config/site.ts`
+- [ ] `container`, `navbar`, `footer`, `theme-toggle`, `language-switcher`, `skip-link`
+- [ ] `src/content/site.ts`
 
-## Fase 3 — Landing principal (contenido estático)
+## Fase 3 — Landing principal (estática)
 - [ ] Hero
 - [ ] About
 - [ ] Services
 - [ ] Technologies
-- [ ] Projects
+- [ ] Projects (solo si hay proyectos reales)
 - [ ] Process
 - [ ] CTA
 
@@ -35,15 +39,21 @@ Se avanza **fase por fase**. Marcar `[x]` al terminar cada tarea.
 - [ ] Grid background
 - [ ] Code particles / cursor
 - [ ] Animaciones de scroll
+- [ ] Todo verificado en claro/oscuro y contra el presupuesto de rendimiento
 
-## Fase 5 — Módulos complementarios
-- [ ] Página Nosotros
-- [ ] Página Servicios
-- [ ] Página Proyectos
-- [ ] Contacto: dominio + caso de uso + Resend + formulario ([contact.md](../05-modulos/contact/README.md))
+## Fase 5 — SEO base y contenido final
+- [ ] `generateMetadata`, hreflang, Open Graph ([seo.md](../02-arquitectura/seo.md))
+- [ ] `sitemap.ts`, `robots.ts`, JSON-LD
+- [ ] Imágenes optimizadas
 
-## Fase 6 — Optimización y despliegue
-- [ ] Metadata, Open Graph, `sitemap.ts`, `robots.ts`
-- [ ] Lighthouse ≥ 90 (móvil)
-- [ ] Accesibilidad (teclado, contraste, lectores de pantalla)
-- [ ] Despliegue en Vercel + dominio
+## Fase 6 — Contacto
+- [ ] Dominio, caso de uso, contrato ([contact](../05-modulos/contact/README.md))
+- [ ] Resend + Server Action
+- [ ] Formulario accesible con errores traducidos
+- [ ] Pruebas de dominio, caso de uso y acción
+
+## Fase 7 — Optimización y despliegue
+- [ ] Playwright e2e + axe (es/en, claro/oscuro)
+- [ ] Lighthouse CI ≥ 90 / SEO ≥ 95
+- [ ] Cabeceras de seguridad
+- [ ] Vercel + dominio + Resend verificado ([ci-y-despliegue.md](../04-desarrollo/ci-y-despliegue.md))

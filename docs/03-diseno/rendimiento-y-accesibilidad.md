@@ -1,0 +1,42 @@
+# Rendimiento y accesibilidad
+
+Los efectos visuales son el mayor riesgo de rendimiento. Estos límites son **requisitos**, no deseos.
+
+## Presupuesto de rendimiento (móvil, conexión 4G)
+
+| Métrica | Objetivo |
+| --- | --- |
+| Lighthouse Performance | ≥ 90 |
+| LCP | ≤ 2.5 s |
+| INP | ≤ 200 ms |
+| CLS | ≤ 0.1 |
+| JS inicial de la ruta `/[locale]` | ≤ 170 kB gzip (ajustar al medir el primer build) |
+| Peso de imagen hero | ≤ 200 kB (AVIF/WebP vía `next/image`) |
+
+## Reglas
+
+- Server Components por defecto; `'use client'` solo en hojas.
+- Efectos pesados (canvas, partículas, grid dinámico) con `next/dynamic` y `ssr: false`, cargados **después** del contenido principal, y pausados cuando no están en pantalla (`IntersectionObserver`).
+- Animar solo `transform` y `opacity`. Nada de animar `width`, `top` ni `box-shadow` en bucle.
+- Un solo bucle de `requestAnimationFrame` compartido por los efectos del cursor.
+- Fuentes con `next/font`; imágenes con `next/image` y `sizes`; sin `<img>` sueltas.
+- Sin librerías de animación duplicadas; revisar el tamaño del bundle antes de añadir una.
+- En táctil o `pointer: coarse` se desactivan los efectos que dependen del cursor.
+- Con `prefers-reduced-motion: reduce`: sin animación de movimiento, sin partículas, sin parallax; los contenidos son visibles desde el inicio.
+- `prefers-reduced-data`/ahorro de datos: no cargar video ni efectos canvas (cuando el navegador lo soporte).
+
+## Accesibilidad (WCAG 2.2 AA)
+
+- Navegación completa por teclado; orden de foco lógico; enlace "Saltar al contenido".
+- Foco visible en ambos temas.
+- HTML semántico: `header`, `nav`, `main`, `footer`, un `<h1>`, jerarquía de encabezados sin saltos.
+- Contraste AA en ambos temas ([temas](temas-claro-oscuro.md)).
+- Formularios: `<label>` por campo, errores asociados con `aria-describedby`, `aria-live="polite"` para el resultado del envío.
+- Elementos decorativos con `aria-hidden="true"`. Contenido que solo aparece al animar debe existir en el DOM.
+- `lang` correcto en `<html>` y `lang` en fragmentos de otro idioma.
+- Objetivos táctiles ≥ 24×24 px (preferible 44×44).
+- Animaciones que duren más de 5 s o parpadeen: prohibidas (parpadeo > 3 veces/segundo).
+
+## Cómo se verifica
+
+Lighthouse en móvil en ambos temas y ambos idiomas, axe (extensión o `@axe-core/playwright` en e2e), prueba manual con teclado y con `prefers-reduced-motion`. Ver [testing.md](../04-desarrollo/testing.md).

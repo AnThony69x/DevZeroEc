@@ -1,26 +1,32 @@
 # Módulo: home
 
 **Propósito:** página principal. Presenta la empresa y lleva al visitante al contacto.
-**Ruta:** `/` → `src/app/(marketing)/page.tsx`
+**Ruta:** `/[locale]` → `src/app/[locale]/(marketing)/page.tsx`
 **Capas:** solo `presentation`.
 
-## Secciones (en orden)
+## Secciones (en orden, cada una con ancla)
 
-| # | Sección | Contenido | Efecto |
-| --- | --- | --- | --- |
-| 1 | `hero-section` | Tagline "We build what's next.", subtítulo, CTA "Cotiza tu proyecto" | Terminal, spotlight, grid, code particles |
-| 2 | `about-section` | Quiénes somos (resumen) + enlace a `/about` | Text reveal |
-| 3 | `services-section` | Tarjetas con los servicios (datos de `modules/services/domain`) | Glow cards |
-| 4 | `technologies-section` | Tecnologías que dominamos | — |
-| 5 | `projects-section` | Proyectos destacados (datos de `modules/projects/domain`) | — |
-| 6 | `process-section` | Pasos de cómo trabajamos | Scroll reveal |
-| 7 | `cta-section` | Llamada final a `/contact` | Magnetic button |
+| # | Sección | Ancla | Contenido | Efecto |
+| --- | --- | --- | --- | --- |
+| 1 | `hero-section` | `#inicio` | Lema, subtítulo, CTA a contacto | Terminal, spotlight, grid, code particles |
+| 2 | `about-section` | `#nosotros` | Quiénes somos | Text reveal |
+| 3 | `services-section` | `#servicios` | Tarjetas de `content/services.ts` | Glow cards |
+| 4 | `technologies-section` | `#tecnologias` | `content/technologies.ts` | — |
+| 5 | `projects-section` | `#proyectos` | `content/projects.ts` (se oculta si está vacío) | — |
+| 6 | `process-section` | `#proceso` | `content/process.ts` | Scroll reveal |
+| 7 | `cta-section` | `#contacto` | Llamada final a `/contact` | Magnetic button |
 
-> La home **lee datos** de `services` y `projects` a través de su `domain/` (tipos + constantes exportadas). Es la única importación entre módulos permitida: datos de solo lectura.
+Los anclas son en español o inglés según el idioma (vienen de i18n); la navbar los enlaza.
+
+## Datos y textos
+
+- Estructura: `src/content/*.ts`. Textos: namespaces `Hero`, `About`, `Services`, `Technologies`, `Projects`, `Process`, `Cta` en `messages/{es,en}.json`.
+- **No importa de ningún otro módulo.**
 
 ## Criterios de aceptación
 
 - `page.tsx` solo compone secciones; sin lógica.
 - Un único `<h1>` (en el hero).
-- Todas las secciones son Server Components; solo los efectos son cliente.
-- Funciona y se lee bien sin JavaScript y con reduced motion.
+- Secciones como Server Components; solo los efectos son cliente.
+- Se lee y funciona sin JavaScript, con reduced motion, en claro y oscuro, en `es` y `en`.
+- Presupuesto de [rendimiento-y-accesibilidad.md](../../03-diseno/rendimiento-y-accesibilidad.md) cumplido.

@@ -1,45 +1,57 @@
 # Setup
 
+> Los comandos de este documento **no se han ejecutado todavía**. Verificar cada uno contra la documentación oficial (Next.js, next-intl, shadcn/ui, Tailwind) al ejecutarlo; las opciones cambian entre versiones.
+
 ## Requisitos
 
 - Node.js LTS
 - pnpm (`corepack enable`)
+- Cuenta de Resend (fase 6) y de Vercel (fase 7)
 
-## Crear el proyecto (solo una vez)
+## Crear el proyecto (solo una vez, fase 1)
 
-Se crea **dentro de esta carpeta**, que ya contiene la documentación:
+La carpeta ya contiene `docs/`, `CLAUDE.md`, `README.md`, `BITACORA.md` y `.git`. `create-next-app` aborta si hay archivos que chocan (p. ej. `README.md`), así que se genera **en una carpeta temporal** y se copia el resultado, **conservando nuestros** `README.md` y la carpeta `.git`:
 
 ```bash
-pnpm create next-app@latest . --ts --tailwind --eslint --app --src-dir --import-alias "@/*" --use-pnpm
+cd <carpeta-temporal>
+pnpm create next-app@latest devzeroec --ts --tailwind --eslint --app --src-dir --import-alias "@/*" --use-pnpm
+# copiar al repo todo excepto README.md y .git
 ```
-
-> Si el asistente se queja de que la carpeta no está vacía, crear el proyecto en una carpeta temporal y mover `docs/`, `CLAUDE.md` y `README.md` al resultado.
 
 Después:
 
-1. Activar `strict: true` en `tsconfig.json` (viene activado por defecto; verificar).
-2. Instalar Prettier: `pnpm add -D prettier prettier-plugin-tailwindcss`.
-3. Crear `src/styles/tokens.css` e importarlo en `globals.css` ([design-system.md](../03-diseno/design-system.md)).
-4. Crear la estructura de carpetas de [estructura-de-carpetas.md](../02-arquitectura/estructura-de-carpetas.md) a medida que se use (no carpetas vacías).
+1. Verificar `strict: true` en `tsconfig.json`.
+2. Prettier: `pnpm add -D prettier prettier-plugin-tailwindcss`.
+3. ESLint con fronteras: `pnpm add -D eslint-plugin-boundaries` ([calidad.md](calidad.md)).
+4. Vitest: `pnpm add -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/jest-dom`.
+5. Scripts de `package.json` según [calidad.md](calidad.md) (`typecheck`, `test`, `check:i18n`, `format`).
+6. Crear carpetas de [estructura-de-carpetas.md](../02-arquitectura/estructura-de-carpetas.md) **a medida que se usen**.
+7. `.github/workflows/ci.yml` ([ci-y-despliegue.md](ci-y-despliegue.md)).
 
 ## Dependencias por fase
 
 ```bash
-# Fase 2 — design system
-pnpm add lucide-react
+# Fase 2 — idiomas, temas y design system
+pnpm add next-intl next-themes lucide-react clsx tailwind-merge
 pnpm dlx shadcn@latest init
 pnpm dlx shadcn@latest add button card
 
-# Fase 3 — animaciones
+# Fase 4 — animaciones
 pnpm add motion
 
-# Módulo contact
+# Fase 6 — contacto
 pnpm add zod react-hook-form @hookform/resolvers resend
-pnpm dlx shadcn@latest add input textarea
+pnpm dlx shadcn@latest add input textarea label
 
-# Solo si se necesita (ver docs/02-arquitectura/stack.md)
+# Fase 7 — e2e y accesibilidad
+pnpm add -D @playwright/test @axe-core/playwright
+
+# Solo si hace falta (ver stack.md)
 pnpm add gsap
+pnpm add @upstash/ratelimit @upstash/redis
 ```
+
+Cada paquete instalado se anota en [stack.md](../02-arquitectura/stack.md).
 
 ## Variables de entorno
 
@@ -51,8 +63,12 @@ RESEND_API_KEY=
 CONTACT_TO_EMAIL=          # quién recibe los mensajes
 CONTACT_FROM_EMAIL=        # remitente verificado en Resend
 
+# Opcional: límite de envíos (solo si se usa Upstash)
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+
 # Público
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-En Vercel se configuran las mismas variables en *Project Settings → Environment Variables*.
+En Vercel se configuran las mismas variables por entorno (Production / Preview).

@@ -6,11 +6,12 @@ Landing page de DevZeroEc, software factory. Diseñamos y desarrollamos solucion
 
 ## Stack
 
-Next.js (App Router) · TypeScript · Tailwind CSS · Motion · Zod · React Hook Form · Resend · Vercel
+Next.js (App Router) · TypeScript · Tailwind CSS · next-intl (es/en) · next-themes (claro/oscuro) · Motion · Zod · React Hook Form · Resend · Vercel
 
 ## Empezar
 
 ```bash
+# (el proyecto Next.js se crea en la fase 1; ver docs/04-desarrollo/setup.md)
 pnpm install
 cp .env.example .env.local   # completa las variables
 pnpm dev                     # http://localhost:3000
@@ -21,7 +22,9 @@ pnpm dev                     # http://localhost:3000
 | `pnpm dev` | Servidor de desarrollo |
 | `pnpm build` | Build de producción |
 | `pnpm start` | Sirve el build |
-| `pnpm lint` | ESLint |
+| `pnpm lint` | ESLint (incluye fronteras de arquitectura) |
+| `pnpm typecheck` | Tipos |
+| `pnpm test` | Pruebas unitarias |
 
 ## Documentación
 

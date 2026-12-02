@@ -19,6 +19,15 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-01 · Documentación v2: idiomas, temas, calidad y decisiones
+
+- **Qué se hizo:** se amplió la documentación antes de programar. Nuevos: `i18n.md` (es/en con next-intl), `temas-claro-oscuro.md` (tokens semánticos), `contenido.md` (texto vs estructura), `seo.md`, `rendimiento-y-accesibilidad.md`, `calidad.md` (lint que hace cumplir las capas), `testing.md`, `ci-y-despliegue.md` y `docs/06-decisiones/` con 7 ADR. Se reescribieron arquitectura, estructura de carpetas, stack, setup, convenciones, módulos, roadmap (ahora 8 fases) y reglas de `CLAUDE.md`.
+- **Archivos / módulos:** `CLAUDE.md`, `README.md`, `docs/**`. Se eliminaron los módulos `about`, `services` y `projects` (pasan a ser secciones de la landing).
+- **Decisiones:** ADR-0001 a 0007. Idiomas es (por defecto) y en; temas claro/oscuro/sistema; una sola página + `/contact`; Server Action en vez de API route; datos en `src/content/`; reglas de capas verificadas con ESLint.
+- **Verificado:** enlaces entre documentos revisados con un script (0 rotos). Los comandos de `setup.md` y los valores del tema claro **no** están verificados.
+- **Pendiente / riesgos:** confirmar contra la documentación oficial las versiones y la API de Next.js, next-intl, Tailwind y shadcn al instalarlas; medir el contraste real del tema claro; completar los TBD de `vision-y-marca.md`.
+- **Commit:** véase `git log`
+
 ## 2026-12-01 · Repositorio remoto en GitHub
 
 - **Qué se hizo:** se creó el repositorio privado `AnThony69x/DevZeroEc` (https://github.com/AnThony69x/DevZeroEc), se configuró `origin` y se subieron `main` y `develop`.

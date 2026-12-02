@@ -16,6 +16,9 @@ components/
 │   ├── navbar.tsx
 │   ├── footer.tsx
 │   ├── container.tsx         # ancho máximo + padding horizontal
+│   ├── theme-toggle.tsx      # sistema / claro / oscuro
+│   ├── language-switcher.tsx # es / en
+│   ├── skip-link.tsx         # "Saltar al contenido"
 │   └── page-transition.tsx
 └── animations/
     ├── code-particles.tsx    # caracteres de código que reaccionan al cursor
@@ -24,10 +27,15 @@ components/
     ├── noise-background.tsx
     └── floating-elements.tsx
 providers/
+├── theme-provider.tsx        # next-themes
 └── motion-provider.tsx       # MotionConfig con reducedMotion="user"
 ```
 
-Estos componentes son **genéricos**: reciben props, no conocen servicios ni textos de negocio.
+Estos componentes son **genéricos**: reciben props, no conocen servicios ni textos de negocio. Reglas para todos:
+
+- **Textos por i18n o por props**; nunca texto fijo en el componente ([i18n.md](../02-arquitectura/i18n.md)).
+- **Solo tokens semánticos**, de modo que funcionen en claro y oscuro ([temas](temas-claro-oscuro.md)).
+- Accesibles por teclado y con `prefers-reduced-motion` respetado.
 
 ## Secciones de la home (`src/modules/home/presentation/`)
 
@@ -47,7 +55,7 @@ components/
 └── technology-list.tsx
 ```
 
-Las secciones son Server Components por defecto; solo las piezas animadas dentro llevan `'use client'`.
+Las secciones son Server Components por defecto; solo las piezas animadas dentro llevan `'use client'`. Las secciones `about`, `services` y `projects` son secciones de la landing, no módulos.
 
 ## Efectos visuales planificados
 
@@ -58,11 +66,10 @@ Las secciones son Server Components por defecto; solo las piezas animadas dentro
 | Terminal Animation — código escribiéndose | `terminal.tsx` | Hero |
 | Interactive Grid — cuadrícula con luz dinámica | `grid-background.tsx` | Fondo global o hero |
 
-## Reglas de rendimiento y accesibilidad
+## Efectos y temas
 
-- Con `prefers-reduced-motion: reduce` → efectos estáticos o desactivados.
-- En táctil / móvil, desactivar efectos que dependen del cursor.
-- Efectos pesados (canvas, partículas) se cargan con `next/dynamic` y `ssr: false`, y solo animan cuando están en pantalla.
-- Animar solo `transform` y `opacity`.
-- Elementos decorativos con `aria-hidden="true"`.
-- Objetivo: Lighthouse ≥ 90 en Performance y Accessibility en móvil.
+Cada efecto se prueba en **claro y oscuro**. En claro, los brillos (*glow*) se sustituyen por sombras suaves y se reduce la opacidad del grid y del spotlight.
+
+## Rendimiento y accesibilidad
+
+Los límites y reglas están en [rendimiento-y-accesibilidad.md](rendimiento-y-accesibilidad.md).
