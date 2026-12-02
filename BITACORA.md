@@ -26,7 +26,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** de los tres modelos mostrados se eligió el de **categorías con etiquetas** (el segundo): es el que mejor se lee, no pesa JavaScript y es accesible. No se usan logotipos oficiales (iconos solo de `lucide-react`, regla 14; además exigen licencias y peso por marca) ni pestañas o filtros (serían JavaScript de cliente para ocultar siete tarjetas pequeñas) ni el apilado isométrico (3D decorativo, poco legible en móvil). Se reconoce el riesgo de «todo como especialidad»: la selección es provisional hasta confirmar qué dominan y qué solo usan.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (133) · `pnpm build` ✅ · capturas en Chrome real: escritorio oscuro, escritorio claro y móvil (390 px). Un primer intento dejaba la última tarjeta a dos tercios por conflicto de variantes de Tailwind y se corrigió.
 - **Pendiente / riesgos:** confirmar la lista real de tecnologías; el enlace «Tecnologías» de la navegación no coincide con el nuevo título de la sección (es una etiqueta corta; revisar si se quiere igualar); no se midió el peso del JavaScript tras el cambio (es solo servidor, sin cliente nuevo).
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `ffe8b54`
 
 ## 2026-12-01 · Fase 5: SEO base
 
