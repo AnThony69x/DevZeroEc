@@ -159,5 +159,52 @@
     "title": "Página no encontrada",
     "text": "La página que buscas no existe o fue movida.",
     "back": "Volver al inicio"
+  },
+  "Contact": {
+    "metaTitle": "Contacto",
+    "metaDescription": "Cuéntanos sobre tu proyecto y te responderemos con una propuesta.",
+    "title": "Cuéntanos sobre tu proyecto",
+    "text": "Completa el formulario y te responderemos con una propuesta lo antes posible.",
+    "fields": {
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "company": "Empresa",
+      "service": "Servicio de interés",
+      "message": "Mensaje"
+    },
+    "optional": "opcional",
+    "servicePlaceholder": "Selecciona un servicio",
+    "submit": "Enviar solicitud",
+    "sending": "Enviando…",
+    "success": {
+      "title": "¡Gracias! Recibimos tu solicitud",
+      "text": "Te responderemos al correo que indicaste en cuanto revisemos los detalles."
+    },
+    "errors": {
+      "name": {
+        "required": "Escribe tu nombre.",
+        "tooShort": "El nombre debe tener al menos 2 caracteres.",
+        "tooLong": "El nombre es demasiado largo (máximo 100 caracteres)."
+      },
+      "email": {
+        "required": "Escribe tu correo electrónico.",
+        "invalid": "Escribe un correo válido, por ejemplo nombre@empresa.com."
+      },
+      "company": {
+        "tooLong": "El nombre de la empresa es demasiado largo (máximo 100 caracteres)."
+      },
+      "service": {
+        "invalid": "Selecciona un servicio de la lista."
+      },
+      "message": {
+        "required": "Cuéntanos sobre tu proyecto.",
+        "tooShort": "El mensaje debe tener al menos 10 caracteres.",
+        "tooLong": "El mensaje es demasiado largo (máximo 2000 caracteres)."
+      },
+      "form": {
+        "invalid": "Revisa los datos e inténtalo de nuevo.",
+        "sendFailed": "No pudimos enviar tu solicitud. Inténtalo de nuevo en unos minutos."
+      }
+    }
   }
 }

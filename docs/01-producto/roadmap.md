@@ -51,13 +51,14 @@ Se avanza **fase por fase**. Marcar `[x]` al terminar cada tarea y anotar el ava
 - [x] `generateMetadata`, hreflang, Open Graph ([seo.md](../02-arquitectura/seo.md))
 - [x] `sitemap.ts`, `robots.ts`, JSON-LD, imagen Open Graph por idioma
 - [x] Imágenes optimizadas: no hay imágenes en la landing todavía; la regla queda en seo.md
-- [ ] Pendiente: logo y redes en `Organization`, favicon claro/oscuro, `/contact` en el sitemap (fase 6)
+- [ ] Pendiente: logo y redes en `Organization`, favicon claro/oscuro
 
 ## Fase 6 — Contacto
-- [ ] Dominio, caso de uso, contrato ([contact](../05-modulos/contact/README.md))
-- [ ] Resend + Server Action
-- [ ] Formulario accesible con errores traducidos
-- [ ] Pruebas de dominio, caso de uso y acción
+- [x] Dominio, caso de uso, contrato ([contact](../05-modulos/contact/README.md))
+- [x] Resend + Server Action (probados con un doble; **falta una prueba real con una clave de Resend y los correos definitivos**)
+- [x] Formulario accesible con errores traducidos
+- [x] Pruebas de dominio, caso de uso, acción y formulario
+- [x] `/contact` en el sitemap
 
 ## Fase 7 — Optimización y despliegue
 - [ ] Playwright e2e + axe (es/en, claro/oscuro)

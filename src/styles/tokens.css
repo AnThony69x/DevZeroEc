@@ -14,6 +14,7 @@
   --border: #0000001a;
   --accent: #007a3d;
   --accent-foreground: #ffffff;
+  --danger: #b42318;
 }
 
 /* Tema oscuro (de marca): obsidian, surface, elevated, neon green */
@@ -26,6 +27,7 @@
   --border: #ffffff1f;
   --accent: #39ff88;
   --accent-foreground: #050505;
+  --danger: #ff6b6b;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -39,6 +41,7 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-danger: var(--danger);
 
   --font-sans: var(--font-inter);
   --font-display: var(--font-space-grotesk);

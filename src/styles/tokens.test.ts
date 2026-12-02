@@ -39,6 +39,8 @@ const PAIRS: [fg: string, bg: string][] = [
   ["accent", "surface"],
   ["accent", "elevated"],
   ["accent-foreground", "accent"],
+  ["danger", "background"],
+  ["danger", "surface"],
 ];
 
 const THEMES = { claro: readTheme(":root"), oscuro: readTheme("\\.dark") };

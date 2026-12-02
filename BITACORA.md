@@ -19,6 +19,16 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-01 · Fase 6: formulario de contacto
+
+- **Qué se hizo:** módulo `contact` con las cuatro capas: dominio (`ContactMessage.create`, códigos de error, contrato `ContactMessageSender`), aplicación (esquema Zod de forma y tamaño, `SendContactMessageUseCase` con honeypot), infraestructura (`ResendContactMessageSender`, texto plano, `replyTo` = email del visitante, `from` = remitente verificado) y presentación (`ContactForm` con `useActionState`, errores traducidos con `aria-describedby`, foco al primer error, conserva lo escrito). Página `/[locale]/contact` con metadatos, Server Action `actions.ts` y `/contact` en el sitemap. Textos es/en (`Contact.*`), token `--danger` en claro y oscuro con contraste AA probado, `SectionHeading` admite `h1`.
+- **Archivos / módulos:** `src/modules/contact/**`, `src/app/[locale]/(marketing)/contact/{page,actions}.ts(x)`, `src/modules/home/index.ts` (`SERVICE_SLUGS`), `button.tsx` (usa `cx` para poder usarse en cliente), `tokens.css`, `messages/*`, `sitemap.ts`; documentación (ADR-0005, módulo, stack, estructura, roadmap, setup).
+- **Decisiones:** sin React Hook Form (`useActionState` + validación en servidor: menos JavaScript); sin límite de envíos por IP (honeypot + topes de tamaño, como decía el módulo); el sender se crea al enviar para devolver errores de validación aunque falte la configuración del correo; dependencias nuevas: `zod` y `resend` (`pnpm audit` sin vulnerabilidades).
+- **Seguridad:** auditoría independiente (`security-auditor`): sin hallazgos altos. Corregidos tres bajos: el email ya no admite varias direcciones ni formato `"Nombre" <x@y>`, `name` y `company` quedan en una línea (no se pueden forjar líneas del correo) y `locale` solo admite `xx` o `xx-XX`. Pendientes: cabeceras de seguridad (CSP, etc.) en la fase 7; límite de envíos si aparece spam (conviene alarma de cuota en Resend); `import "server-only"` en el sender (no añadido: ningún componente de cliente importa el módulo y evita otra dependencia).
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (186) · `pnpm build` ✅ · mutaciones (quitar el honeypot y poner el email del visitante en `from` hacen fallar pruebas) · Chrome real con `next start`: envío vacío → tres errores traducidos, foco en el nombre; envío válido sin configuración de correo → mensaje genérico y datos conservados; una sola `<h1>`; título «Contacto · DevZeroEc».
+- **Pendiente / riesgos:** **no se envió ningún correo real** (no hay clave de Resend ni correos definitivos): falta una prueba real con `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (dominio verificado) y `CONTACT_TO_EMAIL`; el 404 de prefetch de `/contact` desaparece, comprobar en Lighthouse; el correo al equipo va siempre en español.
+- **Commit:** `<hash>` (pendiente de permiso)
+
 ## 2026-12-01 · Sección de tecnologías por categorías
 
 - **Qué se hizo:** la lista plana de 6 tecnologías pasa a **siete categorías** (Frontend, Backend, Bases de datos, Móvil, Cloud y DevOps, IA y datos, Herramientas): tarjetas con icono, título, descripción y etiquetas, cuadrícula de 3 columnas (la última tarjeta ocupa todo el ancho), revelado escalonado. Título «Nuestro stack tecnológico» / «Our technology stack» con la frase propuesta.

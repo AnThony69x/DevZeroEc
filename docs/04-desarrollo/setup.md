@@ -71,7 +71,7 @@ RESEND_API_KEY=
 CONTACT_TO_EMAIL=          # quién recibe los mensajes
 CONTACT_FROM_EMAIL=        # remitente verificado en Resend
 
-# Opcional: límite de envíos (solo si se usa Upstash)
+# Opcional: límite de envíos (no implementado; solo si aparece spam y se decide usar Upstash)
 UPSTASH_REDIS_REST_URL=
 UPSTASH_REDIS_REST_TOKEN=
 

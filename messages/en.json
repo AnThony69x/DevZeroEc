@@ -159,5 +159,52 @@
     "title": "Page not found",
     "text": "The page you are looking for does not exist or has been moved.",
     "back": "Back to home"
+  },
+  "Contact": {
+    "metaTitle": "Contact",
+    "metaDescription": "Tell us about your project and we will get back to you with a proposal.",
+    "title": "Tell us about your project",
+    "text": "Fill in the form and we will get back to you with a proposal as soon as possible.",
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "company": "Company",
+      "service": "Service of interest",
+      "message": "Message"
+    },
+    "optional": "optional",
+    "servicePlaceholder": "Select a service",
+    "submit": "Send request",
+    "sending": "Sending…",
+    "success": {
+      "title": "Thank you! We received your request",
+      "text": "We will reply to the email you provided once we review the details."
+    },
+    "errors": {
+      "name": {
+        "required": "Enter your name.",
+        "tooShort": "The name must be at least 2 characters long.",
+        "tooLong": "The name is too long (100 characters maximum)."
+      },
+      "email": {
+        "required": "Enter your email.",
+        "invalid": "Enter a valid email, for example name@company.com."
+      },
+      "company": {
+        "tooLong": "The company name is too long (100 characters maximum)."
+      },
+      "service": {
+        "invalid": "Select a service from the list."
+      },
+      "message": {
+        "required": "Tell us about your project.",
+        "tooShort": "The message must be at least 10 characters long.",
+        "tooLong": "The message is too long (2000 characters maximum)."
+      },
+      "form": {
+        "invalid": "Check the data and try again.",
+        "sendFailed": "We could not send your request. Please try again in a few minutes."
+      }
+    }
   }
 }
