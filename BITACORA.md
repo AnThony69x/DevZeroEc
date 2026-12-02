@@ -14,7 +14,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** … (omitir si no hubo)
 - **Verificado:** `pnpm lint` ✅ · `pnpm build` ✅ · prueba manual … (di solo lo que realmente se ejecutó)
 - **Pendiente / riesgos:** …
-- **Commit:** `<hash>` (se completa después del commit)
+- **Commit:** `faeb0c3`
 ```
 
 ## Entradas
@@ -26,7 +26,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** [ADR-0012](docs/06-decisiones/0012-modulos-con-api-publica.md). Se importa la carpeta del componente, no un barril por categoría (un barril arrastraría `cn()` a los componentes de cliente). `CARD_CLASS` pasó a `shared/lib/card-class.ts` para que lo usen `Card` (servidor) y `SpotlightCard` (cliente) sin importarse entre sí. Las constantes de la terminal viven junto a su componente (`hero-terminal.constants.ts`) porque no se importa hacia arriba con `../`. No se crearon módulos ni carpetas vacías (`about`, `services`, `contact`…).
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (109) · `pnpm build` ✅ · Chrome real 37/37 · JS inicial ≈ 197,9 kB gzip · mutaciones: un import profundo desde `app/` falla el lint y un componente de cliente que importa `Card` falla `client-bundle.test`.
 - **Pendiente / riesgos:** el 404 de prefetch de `/es/contact` sigue hasta la fase 6; las ADR 0008/0009 y las entradas antiguas de la bitácora conservan las rutas anteriores (son históricas); la navegación depende de `HAS_PROJECTS` exportado por `@/modules/home`.
-- **Commit:** `<hash>` (se completa después del commit)
+- **Commit:** `0e72961`
 
 ## 2026-12-01 · Fase 4: efectos interactivos (paquete B)
 
