@@ -27,6 +27,7 @@ Principio: **se instala una librería cuando existe una necesidad concreta**, no
 | Motion | Animaciones de componentes | 4 |
 | Zod 4 | Validar en el servidor la forma y el tamaño de lo que recibe la Server Action de contacto (`application/dto`) | 6 (instalado) |
 | Resend 6 | Enviar el correo del formulario (`infrastructure`, solo servidor) | 6 (instalado) |
+| Anime.js 4.5 (`animejs`) | Motor de animación para cuando CSS no baste; **aún sin uso** ([ADR-0015](../06-decisiones/0015-anime-js.md)) | Instalado |
 | ~~React Hook Form, `@hookform/resolvers`~~ | **No se instalan**: el formulario usa `useActionState` de React 19 y validación en el servidor ([ADR-0005](../06-decisiones/0005-server-action-para-contacto.md)); evita ~10 kB de JavaScript de cliente | — |
 | Upstash Ratelimit (+ Redis) | Límite de envíos por IP, **si** el volumen lo justifica | 6 |
 | Vitest + Testing Library | Pruebas unitarias | 1 (config) |

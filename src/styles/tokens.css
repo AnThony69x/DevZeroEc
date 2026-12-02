@@ -19,14 +19,14 @@
 
 /* Tema oscuro (de marca): obsidian, surface, elevated, neon green */
 .dark {
-  --background: #050505;
-  --surface: #0d0d0d;
-  --elevated: #171717;
-  --foreground: #ffffff;
-  --muted: #a1a1aa;
-  --border: #ffffff1f;
-  --accent: #39ff88;
-  --accent-foreground: #050505;
+  --background: #0a0a0a;
+  --surface: #111411;
+  --elevated: #191d19;
+  --foreground: #f5f5f5;
+  --muted: #929292;
+  --border: #ffffff1a;
+  --accent: #35f58a;
+  --accent-foreground: #06130b;
   --danger: #ff6b6b;
 }
 
@@ -44,6 +44,6 @@
   --color-danger: var(--danger);
 
   --font-sans: var(--font-inter);
-  --font-display: var(--font-space-grotesk);
+  --font-display: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
 }

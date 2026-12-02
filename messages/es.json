@@ -29,7 +29,6 @@
     "projects": "Proyectos",
     "contact": "Contacto",
     "quote": "Hablemos de tu proyecto",
-    "home": "Inicio",
     "quoteShort": "Hablemos"
   },
   "Hero": {
@@ -47,7 +46,7 @@
   },
   "About": {
     "title": "Más que desarrollar software, creamos soluciones con propósito.",
-    "text": "En DevZeroEc somos una Software Factory enfocada en diseñar y desarrollar soluciones tecnológicas que responden a necesidades reales. Combinamos ingeniería de software, creatividad e innovación para convertir ideas en productos digitales funcionales, escalables y centrados en las personas.",
+    "text": "Somos una software factory ecuatoriana. Unimos ingeniería, creatividad e innovación para convertir ideas en productos digitales funcionales, escalables y centrados en las personas.",
     "principles": {
       "mission": {
         "title": "Nuestra misión",
@@ -147,11 +146,19 @@
       "client": "Para un cliente"
     },
     "items": {
+      "tableos": {
+        "category": "Software para restaurantes",
+        "title": "TableOS",
+        "summary": "Sistema para restaurantes y cafeterías en Ecuador: menú digital con QR, cocina en tiempo real, caja e inventario.",
+        "problem": "Pedidos a mano que se pierden, una cocina que no se entera a tiempo y cuentas que no cuadran.",
+        "imageAlt": "Portada de TableOS con el panel de control para restaurantes"
+      },
       "devzeroec": {
         "category": "Sitio web corporativo",
         "title": "Web de DevZeroEc",
         "summary": "Este mismo sitio: en dos idiomas, con tema claro y oscuro y formulario de contacto.",
-        "problem": "Presentar nuestros servicios con claridad y recibir solicitudes de proyectos."
+        "problem": "Presentar nuestros servicios con claridad y recibir solicitudes de proyectos.",
+        "imageAlt": "Portada del sitio web de DevZeroEc en tema oscuro"
       }
     }
   },
@@ -312,7 +319,9 @@
         "question": "¿Pueden trabajar con empresas de otras ciudades o países?",
         "answer": "Sí, podemos trabajar de forma remota y coordinar por videollamada y mensajes."
       }
-    }
+    },
+    "text": "¿No encuentras lo que buscas? Cuéntanos tu caso.",
+    "more": "Hacer una pregunta"
   },
   "ServicesPage": {
     "metaTitle": "Servicios",

@@ -12,13 +12,17 @@ export function CtaSection() {
 
   return (
     <Section id="contact">
-      <Reveal className="border-border bg-surface rounded-2xl border px-6 py-14 text-center sm:px-12">
+      <Reveal className="border-accent/30 bg-surface relative isolate overflow-hidden rounded-3xl border px-6 py-20 text-center sm:px-12">
+        <div
+          aria-hidden
+          className="hero-glow pointer-events-none absolute inset-0 -z-10"
+        />
         <p className="text-accent font-mono text-xs tracking-widest uppercase">
           {t("eyebrow")}
         </p>
         <h2
           id="contact-title"
-          className="font-display text-foreground mx-auto mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl"
+          className="font-display text-foreground mx-auto mt-4 max-w-2xl text-3xl font-semibold tracking-tighter text-balance sm:text-5xl"
         >
           {t("title")}
         </h2>

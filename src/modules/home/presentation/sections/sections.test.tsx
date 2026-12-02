@@ -23,10 +23,10 @@ function renderLanding(locale: "es" | "en") {
       messages={locale === "es" ? es : en}
     >
       <HeroSection />
-      <AboutSection />
-      <ServicesSection />
       <TechnologiesSection />
+      <ServicesSection />
       <ProjectsSection />
+      <AboutSection />
       <ProcessSection />
       <WhyUsSection />
       <FaqSection />
@@ -56,10 +56,10 @@ describe("landing", () => {
       .getAllByRole("heading", { level: 2 })
       .map((h) => h.textContent);
     expect(titulos).toEqual([
-      "Más que desarrollar software, creamos soluciones con propósito.",
-      "Tecnología diseñada para resolver desafíos reales.",
       "Construimos con tecnologías modernas.",
+      "Tecnología diseñada para resolver desafíos reales.",
       "Ideas que se convierten en productos digitales.",
+      "Más que desarrollar software, creamos soluciones con propósito.",
       "De la idea al producto, paso a paso.",
       "No solo escribimos código. Construimos soluciones.",
       "Preguntas frecuentes",
@@ -72,10 +72,10 @@ describe("landing", () => {
     expect(
       screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent),
     ).toEqual([
-      "More than building software, we create solutions with purpose.",
-      "Technology designed to solve real challenges.",
       "We build with modern technologies.",
+      "Technology designed to solve real challenges.",
       "Ideas that become digital products.",
+      "More than building software, we create solutions with purpose.",
       "From idea to product, step by step.",
       "We don't just write code. We build solutions.",
       "Frequently asked questions",
@@ -149,19 +149,37 @@ describe("landing", () => {
     }
   });
 
+  it("TableOS va destacado en primer lugar y enlaza a su sitio", () => {
+    renderLanding("es");
+    const region = screen.getByRole("region", {
+      name: "Ideas que se convierten en productos digitales.",
+    });
+    expect(
+      within(region).getAllByRole("heading", { level: 3 })[0],
+    ).toHaveTextContent("TableOS");
+    expect(
+      within(region).getByRole("link", { name: "Ver proyecto" }),
+    ).toHaveAttribute("href", "https://tableos.lat/");
+  });
+
   it("el proyecto mostrado se presenta como propio, no como de un cliente", () => {
     renderLanding("es");
     const region = screen.getByRole("region", {
       name: "Ideas que se convierten en productos digitales.",
     });
-    expect(within(region).getByText("Proyecto propio")).toBeVisible();
+    expect(within(region).getAllByText("Proyecto propio")).toHaveLength(
+      PROJECTS.length,
+    );
     expect(PROJECTS.every((project) => project.kind === "own")).toBe(true);
   });
 
-  it("la terminal del Hero es decorativa y no entra en el árbol de accesibilidad", () => {
+  it("la maqueta del Hero es decorativa y no entra en el árbol de accesibilidad", () => {
     const { container } = renderLanding("es");
-    expect(
-      container.querySelector("pre")?.closest("[aria-hidden]"),
-    ).not.toBeNull();
+    const hero = container.querySelector(
+      "section[aria-labelledby=hero-title]",
+    )!;
+    for (const icon of hero.querySelectorAll(".rise svg")) {
+      expect(icon.closest("[aria-hidden=true]")).not.toBeNull();
+    }
   });
 });

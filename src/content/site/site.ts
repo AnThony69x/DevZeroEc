@@ -9,11 +9,10 @@ export const SITE = {
  * "contact" se pinta como botón destacado en la barra.
  */
 export const NAV_ITEMS = [
-  { id: "home", href: "/" },
-  { id: "about", href: "/about" },
   { id: "services", href: "/services" },
   { id: "technologies", href: "/#technologies" },
   { id: "projects", href: "/#projects" },
+  { id: "about", href: "/about" },
   { id: "contact", href: "/contact" },
 ] as const;
 

@@ -71,7 +71,8 @@ Va antes de optimizar: no tiene sentido medir páginas que aún cambian. El siti
 - [x] Sección de proyectos con el sitio propio, identificado como tal (la **página** `/projects` espera más proyectos reales)
 - [x] Contenido comercial de la landing (confirmados servicios y stack)
 - [x] Sitemap, metadatos y navegación de las páginas nuevas
-- [ ] Refinamiento visual con referencias de diseño, logo y contenido real
+- [x] Rediseño visual «estudio de software» ([ADR-0014](../06-decisiones/0014-rediseno-estudio-de-software.md))
+- [ ] Logo, favicon y más proyectos reales
 
 ## Fase 8 — Optimización y despliegue
 - [ ] Playwright e2e + axe (es/en, claro/oscuro)

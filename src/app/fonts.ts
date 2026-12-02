@@ -1,15 +1,15 @@
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 
-// Fuentes únicas del sitio (se usan en el layout y en la 404 global). Variables CSS: docs/03-diseno/design-system.md
-export const inter = Inter({
+// Fuentes únicas del sitio (layout y 404 global), servidas desde el repositorio: así no dependen de que
+// el servidor pueda descargarlas de Google Fonts (si falla, Next usa en silencio una fuente de reserva).
+// Subconjunto latino (cubre es/en). Licencia SIL OFL: src/app/_fonts/*-OFL.txt.
+export const inter = localFont({
+  src: "./_fonts/inter-latin.woff2",
   variable: "--font-inter",
-  subsets: ["latin", "latin-ext"],
+  weight: "100 900",
 });
-export const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin", "latin-ext"],
-});
-export const jetbrainsMono = JetBrains_Mono({
+export const jetbrainsMono = localFont({
+  src: "./_fonts/jetbrains-mono-latin.woff2",
   variable: "--font-jetbrains-mono",
-  subsets: ["latin", "latin-ext"],
+  weight: "100 800",
 });

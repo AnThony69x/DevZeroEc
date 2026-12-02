@@ -3,13 +3,15 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { buttonStyles } from "@/shared/components/ui/button";
 
-/** Llamadas a la acción del Hero. */
+const HIGHLIGHTS = ["web", "mobile", "business"] as const;
+
+/** Llamadas a la acción del Hero y las tres cosas que construimos. */
 export function HeroActions() {
   const t = useTranslations("Hero");
 
   return (
     <>
-      <div className="mt-10 flex flex-wrap gap-4">
+      <div className="mt-10 flex flex-wrap justify-center gap-3">
         <Link
           href="/contact"
           className={buttonStyles({ size: "lg", shimmer: true })}
@@ -24,9 +26,14 @@ export function HeroActions() {
           {t("secondary")}
         </Link>
       </div>
-      <p className="text-muted mt-8 font-mono text-xs tracking-widest uppercase">
-        {t("disciplines")}
-      </p>
+      <ul className="text-muted mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+        {HIGHLIGHTS.map((id) => (
+          <li key={id} className="flex items-center gap-2">
+            <span aria-hidden className="bg-accent size-1 rounded-full" />
+            {t(`highlights.${id}`)}
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

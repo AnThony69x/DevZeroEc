@@ -9,7 +9,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { TechnologyIcon } from "@/modules/home/data";
-import { Card } from "@/shared/components/ui/card";
 import { TechnologyList } from "../technology-list";
 
 const ICONS = {
@@ -39,17 +38,19 @@ export function TechnologyGroup({
   const Icon = ICONS[icon];
 
   return (
-    <Card className="h-full">
-      <div className="flex items-center gap-3">
+    <div className="grid items-center gap-4 p-5 sm:p-6 md:grid-cols-[20rem_1fr]">
+      <div className="flex items-start gap-4">
         <span className="bg-elevated text-accent flex size-10 shrink-0 items-center justify-center rounded-lg">
           <Icon aria-hidden className="size-5" />
         </span>
-        <h3 className="font-display text-foreground text-lg font-semibold">
-          {title}
-        </h3>
+        <div>
+          <h3 className="font-display text-foreground font-semibold">
+            {title}
+          </h3>
+          <p className="text-muted mt-1 text-sm">{text}</p>
+        </div>
       </div>
-      <p className="text-muted mt-3 text-sm">{text}</p>
-      <TechnologyList items={items} label={title} className="mt-5" />
-    </Card>
+      <TechnologyList items={items} label={title} className="md:justify-end" />
+    </div>
   );
 }

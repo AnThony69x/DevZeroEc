@@ -33,3 +33,5 @@ Cada decisión importante se escribe aquí en pocas líneas, **para que nadie (p
 | [0011](0011-efectos-del-paquete-b-sin-motor.md) | Efectos del paquete B con código propio y sin motor de animación | Aceptada |
 | [0012](0012-modulos-con-api-publica.md) | Módulos con API pública (`index.ts`) y un componente por carpeta | Aceptada |
 | [0013](0013-sitio-multipagina.md) | El sitio pasa a tener varias páginas | Aceptada |
+| [0014](0014-rediseno-estudio-de-software.md) | Rediseño visual: estudio de software, oscuro y minimalista | Aceptada |
+| [0015](0015-anime-js.md) | Anime.js como motor de animación, con CSS primero | Aceptada |

@@ -17,23 +17,23 @@ Efectos visuales y animación. **Esta regla prevalece sobre las skills de tercer
 **Adaptar al instalar**
 - Colores fijos (`white`, `black`, `neutral-950`, hex) → tokens semánticos. Aceternity y React Bits son *dark-first*: prueba también el tema claro.
 - Textos por i18n o props; `'use client'` solo si hace falta.
-- Imports de `motion/react`, nunca `framer-motion`. Usa `m` con `LazyMotion` (funciones cargadas de forma diferida), no `motion.div`. El `<h1>` del Hero no espera a ningún efecto (es el LCP).
+- Una animación copiada que use Motion o GSAP se reescribe en CSS o, si no basta, con Anime.js. El `<h1>` del Hero no espera a ningún efecto (es el LCP).
 - Elige los efectos del [catálogo](../../docs/03-diseno/catalogo-de-efectos.md) (peso medido de cada uno); no añadas uno fuera de él sin medirlo.
 
-**Estado (ADR-0011):** los efectos de la landing son CSS y código propio; **Motion no está instalado**. Antes de añadir una librería de animación, comprueba si basta con CSS (`animations.css`), `IntersectionObserver` o un componente propio.
+**Estado (ADR-0011 y ADR-0015):** los efectos de la landing son CSS y código propio. **Anime.js 4.5.0 está instalado y aún sin uso**; Motion y GSAP no están instalados. Antes de animar con JavaScript, comprueba si basta con CSS (`animations.css`) o `IntersectionObserver`.
 - **Componentes de cliente: `cx()` (`@/shared/lib/cx`), nunca `cn()`**: `cn()` envía `tailwind-merge` (~10 kB) al navegador.
 - Todo CSS animado necesita su regla en el bloque `prefers-reduced-motion` de `src/styles/animations.css` (lo comprueba una prueba).
 
 **Motores de animación**
-- Motion es el motor por defecto. GSAP solo para secuencias y scroll complejos, con `useGSAP` (`@gsap/react`). Nunca los dos sobre el mismo elemento.
+- Motor: **Anime.js** (skill `animejs`): `createScope({ root })` dentro de `useEffect`, con `revert()` al desmontar, y movimiento reducido vía `mediaQueries`. GSAP o Motion solo con un ADR nuevo. Nunca dos animaciones sobre el mismo elemento.
 - Lenis no se instala por defecto (ADR-0008). Si se justifica: una sola instancia y sincronizada con ScrollTrigger según la documentación oficial vigente (consúltala con Context7).
-- Las skills no sustituyen a la documentación: antes de usar una API de Motion, GSAP, Lenis o Lucide, consulta Context7.
+- Las skills no sustituyen a la documentación: antes de usar una API de Motion, GSAP, Lenis o Lucide, consulta la documentación oficial de la versión instalada o Context7.
 
 **Rendimiento y accesibilidad**
-- `prefers-reduced-motion` siempre (`MotionConfig reducedMotion="user"`, `gsap.matchMedia()`). Efectos de cursor y partículas solo con `(hover: hover) and (pointer: fine)`.
+- `prefers-reduced-motion` siempre (CSS `@media`, o `createScope` con `mediaQueries` en Anime.js). Efectos de cursor y partículas solo con `(hover: hover) and (pointer: fine)`.
 - Canvas/WebGL con `next/dynamic` y `ssr: false`, tras el contenido principal. Un solo fondo pesado por pantalla; por sección, un componente principal y uno de apoyo.
 - No instales `three`, `@react-three/*`, `ogl`, `matter-js`, `postprocessing` ni similares por un componente decorativo sin medir el impacto y anotarlo en `docs/02-arquitectura/stack.md`.
-- Limpia listeners, observadores y animaciones (`useGSAP`, `ctx.revert()`, cleanup de efectos).
+- Limpia listeners, observadores y animaciones (`scope.revert()`, cleanup de efectos).
 
 **Iconos**: solo `lucide-react`; nada de SVG dibujados a mano ni otras familias; mismo `strokeWidth` en todo el sitio.
 

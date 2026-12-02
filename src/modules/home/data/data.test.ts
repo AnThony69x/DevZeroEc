@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { SERVICES } from "@/content/services";
 import { navItems } from "@/content/site";
@@ -12,7 +13,6 @@ import {
   PROCESS_STEPS,
   PROJECTS,
   TECHNOLOGY_GROUPS,
-  TERMINAL_LINES,
 } from ".";
 
 const LOCALES = { es, en } as const;
@@ -58,7 +58,7 @@ describe("content ↔ messages", () => {
     ]),
     ...PROJECTS.map(({ slug }): [string, string[]] => [
       `Projects.items.${slug}`,
-      ["category", "title", "summary", "problem"],
+      ["category", "title", "summary", "problem", "imageAlt"],
     ]),
   ];
 
@@ -92,7 +92,12 @@ describe("content", () => {
     expect(SERVICES.length).toBeGreaterThan(0);
     expect(PROCESS_STEPS.length).toBeGreaterThan(0);
     expect(TECHNOLOGY_GROUPS.length).toBeGreaterThan(0);
-    expect(TERMINAL_LINES.length).toBeGreaterThan(0);
+  });
+
+  it("la captura de cada proyecto existe en public/", () => {
+    for (const { image } of PROJECTS) {
+      expect(existsSync(`public${image}`), image).toBe(true);
+    }
   });
 
   it("cada categoría de tecnologías tiene elementos y sin repetir dentro de ella", () => {

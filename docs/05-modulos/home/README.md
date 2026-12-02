@@ -33,4 +33,4 @@ Los anclas son **iguales en ambos idiomas** (`#services`, `#technologies`…, de
 - Se lee y funciona sin JavaScript, con reduced motion, en claro y oscuro, en `es` y `en`.
 - Presupuesto de [rendimiento-y-accesibilidad.md](../../03-diseno/rendimiento-y-accesibilidad.md) cumplido.
 
-**Orden actual del inicio:** Hero, Nosotros, Servicios, Tecnologías, Proyectos, Proceso, Por qué nosotros, Preguntas, CTA. La sección de proyectos usa `ProjectCard` y declara la naturaleza de cada uno (propio, académico, experimental o de cliente).
+**Orden actual del inicio** ([ADR-0014](../../06-decisiones/0014-rediseno-estudio-de-software.md)): Hero, Tecnologías, Servicios, Proyectos, Nosotros, Proceso, Por qué nosotros, Preguntas, CTA. El Hero compone `hero-content`, `hero-actions` y `hero-visual` (maqueta decorativa); la terminal y las partículas se retiraron. Las tecnologías son un panel de filas, las tarjetas de servicio enlazan a `/services#slug` y cada proyecto lleva una captura real. La tabla de arriba describe el plan original.

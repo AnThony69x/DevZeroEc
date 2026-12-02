@@ -33,11 +33,15 @@ export function Navbar({
 }: NavbarProps) {
   return (
     <header className="navbar-scroll border-border bg-background/80 sticky top-0 z-50 border-b backdrop-blur">
-      <Container className="flex h-16 items-center justify-between gap-4">
+      <Container className="flex h-16 items-center justify-between gap-2 sm:gap-4">
         <Link
           href="/"
-          className="font-display text-foreground text-lg font-semibold tracking-tight"
+          className="font-display text-foreground flex items-center gap-2 text-lg font-semibold tracking-tight"
         >
+          <span
+            aria-hidden
+            className="bg-accent size-2.5 rounded-[3px] max-sm:hidden"
+          />
           {brand}
         </Link>
 
@@ -52,7 +56,7 @@ export function Navbar({
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           {actions}
           <Link
             href={cta.href}

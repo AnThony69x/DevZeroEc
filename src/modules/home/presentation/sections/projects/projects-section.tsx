@@ -21,12 +21,16 @@ export function ProjectsSection() {
           description={t("text")}
         />
       </Reveal>
-      <ul className="mt-12 grid gap-6 lg:grid-cols-2">
+      <ul className="mt-12 grid gap-6">
         {PROJECTS.map((project) => {
           const { url }: ProjectItem = project;
           return (
             <Reveal as="li" key={project.slug}>
               <ProjectCard
+                image={{
+                  src: project.image,
+                  alt: t(`items.${project.slug}.imageAlt`),
+                }}
                 category={t(`items.${project.slug}.category`)}
                 kind={t(`kinds.${project.kind}`)}
                 title={t(`items.${project.slug}.title`)}

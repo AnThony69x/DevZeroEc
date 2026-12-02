@@ -19,6 +19,42 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-02 · Anime.js instalado y skill añadida
+
+- **Qué se hizo:** auditoría de animaciones (no había ninguna librería instalada ni importada); `pnpm add animejs` (4.5.0); skill `animejs` auditada, copiada a `.claude/skills/animejs/` y adaptada; ADR-0015, regla de animaciones, CLAUDE.md (regla 12 y stack), stack, skills externas y `animejs` añadido a lo que `domain/` no puede importar.
+- **Archivos / módulos:** `package.json`, `pnpm-lock.yaml`, `.claude/**`, `CLAUDE.md`, `docs/**`, `eslint.config.mjs`. Sin cambios en `src/`.
+- **Decisiones:** [ADR-0015](docs/06-decisiones/0015-anime-js.md). Nada se desinstaló ni se migró: no había qué. No se crean carpetas de animación vacías. No se fuerza la 5.0.0 (publicada ayer, retenida por pnpm, con cambios incompatibles).
+- **Verificado:** `pnpm audit --prod` sin vulnerabilidades; importaciones de la skill contra `animejs@4.5.0`: ninguna inexistente; `lint`, `typecheck`, `test` y `build` (ver respuesta).
+- **Pendiente / riesgos:** `animejs` queda sin uso hasta que haya una animación que lo necesite.
+- **Commit:** `<hash>` (pendiente de permiso)
+
+## 2026-12-02 · Fuentes propias y sección de preguntas reequilibrada
+
+- **Qué se hizo:** (1) la web se veía con una fuente de reserva (tipo Arial) en el servidor de desarrollo: según su registro, Next no pudo descargar Inter y JetBrains Mono de Google Fonts y usó la reserva sin avisar en pantalla. Ahora las fuentes están en el repositorio (`next/font/local`). (2) Preguntas frecuentes ocupaba solo la mitad izquierda: ahora son dos columnas (título, texto y enlace «Hacer una pregunta» fijos a la izquierda; acordeón a la derecha), con borde de acento al abrir o pasar el cursor.
+- **Archivos / módulos:** `src/app/fonts.ts`, `src/app/_fonts/` (2 woff2 latinos + licencias OFL), `faq-section.tsx`, `messages/*` (`Faq.text`, `Faq.more`), `design-system.md`.
+- **Decisiones:** fuentes autoalojadas, sin dependencias nuevas; solo subconjunto latino (cubre es/en).
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (223) · `pnpm build` ✅ · Chrome contra el `next dev` en marcha: Inter y JetBrains Mono cargadas, FAQ a 1920 y 390 px sin desbordamiento ni errores de consola.
+- **Pendiente / riesgos:** un idioma con caracteres fuera del latino necesitaría otro subconjunto.
+- **Commit:** `<hash>` (pendiente de permiso)
+
+## 2026-12-02 · TableOS como proyecto destacado
+
+- **Qué se hizo:** TableOS (https://tableos.lat/) entra como primer proyecto, con captura real de su portada, descripción y problema resumidos de lo que dice su web, y enlace. La tarjeta omite la lista de tecnologías cuando no hay ninguna.
+- **Archivos / módulos:** `modules/home/data/projects`, `project-card`, `sections.test.tsx`, `messages/*`, `public/images/projects/tableos.webp`, `contenido-provisional.md`.
+- **Decisiones:** marcado como «Proyecto propio» porque el usuario pide mostrarlo como proyecto; pendiente de confirmar. No se publican precios ni tecnologías (la web no las dice) y no se usa su número de WhatsApp como contacto de DevZeroEc.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (223) · `pnpm build` ✅ · Chrome real: la sección de proyectos en escritorio oscuro y móvil claro, imagen cargada y sin desbordamiento (vi la de escritorio).
+- **Pendiente / riesgos:** confirmar autoría, stack y permiso sobre la captura (muestra nombre de un restaurante, de un usuario y cifras de ventas).
+- **Commit:** `<hash>` (pendiente de permiso)
+
+## 2026-12-02 · Rediseño visual: estudio de software
+
+- **Qué se hizo:** Hero centrado con maqueta de panel web y app móvil (sustituye a la terminal y a las partículas); paleta oscura nueva e Inter en los títulos; tecnologías como panel de filas; tarjetas de servicio enlazadas con micro-interacción; proyecto propio con captura real del sitio; Nosotros más breve con misión, visión y enfoque en tres tarjetas; CTA destacado; navbar de cuatro enlaces con marca y botón; cabecera ajustada para 360 px. Orden: Hero, Tecnologías, Servicios, Proyectos, Nosotros, Proceso, Por qué nosotros, Preguntas, CTA.
+- **Archivos / módulos:** `modules/home/**`, `shared/components/layout/{navbar,theme-toggle,language-switcher}`, `styles/{tokens,animations}.css`, `app/{fonts,layout,opengraph-image}`, `content/site`, `messages/*`, `public/images/projects/`; eliminados `hero-terminal`, `hero-effects`, `code-particles`, `data/terminal` y sus pruebas.
+- **Decisiones:** [ADR-0014](docs/06-decisiones/0014-rediseno-estudio-de-software.md). Sin Motion ni dependencias nuevas. La maqueta no muestra texto, cifras ni clientes.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (220: se retiraron las pruebas de lo eliminado) · `pnpm build` ✅ · Chrome real: 6 rutas × 360/390/768/1024/1280 px sin desbordamiento, una `<h1>` y sin errores de consola; capturas en claro y oscuro; tarjeta de servicio navega a su ancla; imagen del proyecto carga · JS inicial 203,5 kB gzip (antes 198,2; +5,3 por `next/image`).
+- **Pendiente / riesgos:** sin logo; un solo proyecto (propio); la captura hay que rehacerla si cambia el diseño; no se midió Lighthouse.
+- **Commit:** `<hash>` (pendiente de permiso)
+
 ## 2026-12-02 · Corrección: aviso de React por el `<script>` del tema
 
 - **Qué se hizo:** en la consola aparecía «Encountered a script tag while rendering React component» desde `ThemeProvider`. Causa: al volver a pintarse el layout en el navegador (p. ej. al cambiar de idioma), `next-themes` crea su `<script>` anti-parpadeo en el cliente y React 19 avisa. En el cliente se marca ahora como `type="application/json"` (`scriptProps`); en el HTML del servidor sigue siendo ejecutable.

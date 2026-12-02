@@ -1,10 +1,5 @@
 import { Container } from "@/shared/components/layout/container";
-import {
-  HeroActions,
-  HeroContent,
-  HeroTerminal,
-  HeroVisual,
-} from "./components";
+import { HeroActions, HeroContent, HeroVisual } from "./components";
 
 // El Hero no usa <Reveal>: su <h1> es el LCP y no puede esperar a JavaScript.
 export function HeroSection() {
@@ -13,13 +8,14 @@ export function HeroSection() {
       aria-labelledby="hero-title"
       className="relative isolate overflow-hidden"
     >
-      <HeroVisual />
-      <Container className="grid items-center gap-12 py-20 lg:grid-cols-2 lg:py-28">
-        <div>
-          <HeroContent />
-          <HeroActions />
-        </div>
-        <HeroTerminal />
+      <div
+        aria-hidden
+        className="hero-glow pointer-events-none absolute inset-0 -z-10"
+      />
+      <Container className="pt-20 pb-16 text-center sm:pt-28">
+        <HeroContent />
+        <HeroActions />
+        <HeroVisual />
       </Container>
     </section>
   );

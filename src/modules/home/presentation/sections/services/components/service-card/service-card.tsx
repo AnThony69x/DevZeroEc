@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import { ArrowUpRight, type LucideIcon } from "lucide-react";
 import { SpotlightCard } from "@/shared/components/ui/spotlight-card";
 
 interface ServiceCardProps {
@@ -6,6 +6,8 @@ interface ServiceCardProps {
   /** Posición en la lista (empieza en 1). */
   position: number;
   title: string;
+  /** Id del título: nombra el enlace que envuelve la tarjeta. */
+  titleId: string;
   summary: string;
   /** Etiquetas cortas del servicio, ya unidas. */
   tags: string;
@@ -15,6 +17,7 @@ export function ServiceCard({
   icon: Icon,
   position,
   title,
+  titleId,
   summary,
   tags,
 }: ServiceCardProps) {
@@ -28,8 +31,15 @@ export function ServiceCard({
           {String(position).padStart(2, "0")}
         </span>
       </div>
-      <h3 className="font-display text-foreground mt-4 text-lg font-semibold">
+      <h3
+        id={titleId}
+        className="font-display text-foreground mt-6 flex items-center justify-between gap-3 text-lg font-semibold"
+      >
         {title}
+        <ArrowUpRight
+          aria-hidden
+          className="text-muted group-hover:text-accent size-5 shrink-0 transition-[color,translate] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+        />
       </h3>
       <p className="text-muted mt-2">{summary}</p>
       <p className="text-accent mt-4 font-mono text-xs">{tags}</p>

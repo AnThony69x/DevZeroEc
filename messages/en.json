@@ -29,7 +29,6 @@
     "projects": "Projects",
     "contact": "Contact",
     "quote": "Let's talk about your project",
-    "home": "Home",
     "quoteShort": "Let's talk"
   },
   "Hero": {
@@ -47,7 +46,7 @@
   },
   "About": {
     "title": "More than building software, we create solutions with purpose.",
-    "text": "At DevZeroEc we are a software factory focused on designing and building technology solutions that answer real needs. We combine software engineering, creativity and innovation to turn ideas into digital products that work, scale and put people first.",
+    "text": "We are an Ecuadorian software factory. We combine engineering, creativity and innovation to turn ideas into digital products that work, scale and put people first.",
     "principles": {
       "mission": {
         "title": "Our mission",
@@ -147,11 +146,19 @@
       "client": "Client work"
     },
     "items": {
+      "tableos": {
+        "category": "Restaurant software",
+        "title": "TableOS",
+        "summary": "A system for restaurants and cafés in Ecuador: QR digital menu, real-time kitchen, point of sale and inventory.",
+        "problem": "Handwritten orders that get lost, a kitchen that finds out too late and bills that do not add up.",
+        "imageAlt": "TableOS home page showing the restaurant dashboard"
+      },
       "devzeroec": {
         "category": "Company website",
         "title": "DevZeroEc website",
         "summary": "This very site: two languages, light and dark themes and a contact form.",
-        "problem": "Present our services clearly and receive project requests."
+        "problem": "Present our services clearly and receive project requests.",
+        "imageAlt": "Home page of the DevZeroEc website in dark theme"
       }
     }
   },
@@ -312,7 +319,9 @@
         "question": "Can you work with companies in other cities or countries?",
         "answer": "Yes, we can work remotely and coordinate by video call and messages."
       }
-    }
+    },
+    "text": "Can’t find what you are looking for? Tell us about your case.",
+    "more": "Ask a question"
   },
   "ServicesPage": {
     "metaTitle": "Services",

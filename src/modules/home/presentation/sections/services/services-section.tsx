@@ -12,7 +12,7 @@ export function ServicesSection() {
   const t = useTranslations("Services");
 
   return (
-    <Section id="services" className="bg-surface/40">
+    <Section id="services">
       <Reveal>
         <SectionHeading
           id="services-title"
@@ -23,13 +23,20 @@ export function ServicesSection() {
       <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {SERVICES.map(({ slug, icon }, index) => (
           <Reveal as="li" key={slug} delay={(index % 3) * 90}>
-            <ServiceCard
-              icon={icon}
-              position={index + 1}
-              tags={t(`items.${slug}.tags`)}
-              title={t(`items.${slug}.title`)}
-              summary={t(`items.${slug}.summary`)}
-            />
+            <Link
+              href={`/services#${slug}`}
+              aria-labelledby={`service-${slug}`}
+              className="block h-full rounded-xl transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none motion-reduce:transition-none"
+            >
+              <ServiceCard
+                titleId={`service-${slug}`}
+                icon={icon}
+                position={index + 1}
+                tags={t(`items.${slug}.tags`)}
+                title={t(`items.${slug}.title`)}
+                summary={t(`items.${slug}.summary`)}
+              />
+            </Link>
           </Reveal>
         ))}
       </ul>

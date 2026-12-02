@@ -6,7 +6,7 @@ import es from "../../messages/es.json";
 import { Container } from "@/shared/components/layout/container";
 import { buttonStyles } from "@/shared/components/ui/button";
 import { ThemeProvider } from "@/shared/providers/theme-provider";
-import { inter, spaceGrotesk } from "./fonts";
+import { inter } from "./fonts";
 import "./globals.css";
 
 // 404 para URL sin idioma o desconocidas. Se sirve fuera de [locale], así que no conoce el idioma
@@ -30,7 +30,7 @@ export default function GlobalNotFound() {
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      className={`${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col justify-center">
         <ThemeProvider>

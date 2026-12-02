@@ -9,10 +9,10 @@ export const contentType = "image/png";
 
 // Una imagen no puede leer los tokens de CSS: se repiten aquí los del tema oscuro (src/styles/tokens.css).
 const COLORS = {
-  background: "#050505",
-  foreground: "#ffffff",
-  muted: "#a1a1aa",
-  accent: "#39ff88",
+  background: "#0a0a0a",
+  foreground: "#f5f5f5",
+  muted: "#929292",
+  accent: "#35f58a",
 } as const;
 
 export default async function OpengraphImage({

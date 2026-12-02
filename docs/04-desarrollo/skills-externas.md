@@ -116,3 +116,8 @@ Las tres son **la misma plantilla de 65 líneas** con solo el título cambiado (
 - `next.config.ts` trae `cacheComponents: true` (lo generó `create-next-app`). Al integrar next-intl con rutas `[locale]` (fase 2) puede exigir `Suspense` o `generateStaticParams`; verificarlo con la documentación de Next y de next-intl, y reflejarlo en un ADR si cambia la decisión.
 - ESLint 9.39 figura como *deprecated* en npm: valorar la actualización como decisión aparte.
 - El repositorio origen es de un autor individual (52 estrellas): revisar el diff antes de cada actualización.
+
+## animejs
+- **Origen:** https://github.com/BowTiedSwan/animejs-skills, commit `cf2bed8` (2026-01-26). README: MIT (sin archivo LICENSE; nota en `licencias/`).
+- **Auditoría:** tres archivos Markdown; sin órdenes peligrosas. Su `install.sh` instala en `$HOME/.claude` y **no se ejecutó**; los archivos se copiaron a `.claude/skills/animejs/` en lugar de usar `npx skills add`, para fijar el commit revisado.
+- **Adaptaciones:** reglas del proyecto al inicio de `SKILL.md`; ejemplos de funciones por elemento puestos al día (desde 4.4 el tercer argumento es `targets`, no `total`) y `anime.random` (v3) por `utils.random`. Comprobado: todas las importaciones de la skill existen en `animejs@4.5.0`.

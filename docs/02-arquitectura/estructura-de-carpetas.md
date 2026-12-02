@@ -48,7 +48,7 @@ DevZeroEc/
 │   │   │   │   ├── <x>-section.tsx · index.ts
 │   │   │   │   └── components/<pieza>/<pieza>.tsx · <pieza>.test.tsx · index.ts
 │   │   │   ├── data/                # estructura no traducible de la landing + data.test.ts
-│   │   │   │   └── about/ faq/ process/ projects/ technologies/ terminal/ why-us/   # cada una: <x>.ts + index.ts; más index.ts
+│   │   │   │   └── about/ faq/ process/ projects/ technologies/ why-us/   # cada una: <x>.ts + index.ts; más index.ts
 │   │   │   └── index.ts             # API pública: secciones y HAS_PROJECTS
 │   │   └── contact/                 # fase 6 (hecha)
 │   │       ├── domain/

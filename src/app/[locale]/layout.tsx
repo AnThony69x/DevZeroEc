@@ -27,7 +27,7 @@ import { Navbar } from "@/shared/components/layout/navbar";
 import { SkipLink } from "@/shared/components/layout/skip-link";
 import { ThemeToggle } from "@/shared/components/layout/theme-toggle";
 import { ThemeProvider } from "@/shared/providers/theme-provider";
-import { inter, jetbrainsMono, spaceGrotesk } from "../fonts";
+import { inter, jetbrainsMono } from "../fonts";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -95,7 +95,7 @@ export default async function LocaleLayout({
       lang={locale}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>

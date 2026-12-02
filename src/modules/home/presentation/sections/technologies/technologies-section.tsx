@@ -17,23 +17,20 @@ export function TechnologiesSection() {
           description={t("text")}
         />
       </Reveal>
-      <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {TECHNOLOGY_GROUPS.map(({ id, icon, items }, index) => (
-          <Reveal
-            as="li"
-            key={id}
-            delay={(index % 3) * 90}
-            className="sm:last:col-span-2 lg:last:col-span-3"
-          >
-            <TechnologyGroup
-              icon={icon}
-              title={t(`groups.${id}.title`)}
-              text={t(`groups.${id}.text`)}
-              items={items}
-            />
-          </Reveal>
-        ))}
-      </ul>
+      <Reveal className="mt-12">
+        <ul className="border-border bg-surface divide-border divide-y overflow-hidden rounded-2xl border">
+          {TECHNOLOGY_GROUPS.map(({ id, icon, items }) => (
+            <li key={id}>
+              <TechnologyGroup
+                icon={icon}
+                title={t(`groups.${id}.title`)}
+                text={t(`groups.${id}.text`)}
+                items={items}
+              />
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </Section>
   );
 }

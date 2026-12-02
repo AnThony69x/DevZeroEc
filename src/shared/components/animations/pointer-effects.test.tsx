@@ -1,25 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { mockMedia } from "@/test/media";
 import { SpotlightCard } from "@/shared/components/ui/spotlight-card";
-import { CodeParticles } from "./code-particles";
 import { Magnetic } from "./magnetic";
-
-beforeEach(() => {
-  vi.stubGlobal(
-    "ResizeObserver",
-    class {
-      observe() {}
-      disconnect() {}
-    },
-  );
-  // jsdom no implementa canvas 2D: un contexto mínimo basta para montar el efecto.
-  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
-    setTransform() {},
-    clearRect() {},
-    fillText() {},
-  } as unknown as CanvasRenderingContext2D);
-});
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -27,42 +10,6 @@ afterEach(() => {
 });
 
 describe("efectos de cursor: solo con ratón y sin movimiento reducido", () => {
-  describe("CodeParticles", () => {
-    it("con ratón dibuja un canvas decorativo (aria-hidden)", () => {
-      mockMedia({ fine: true });
-      const { container } = render(<CodeParticles />);
-      const canvas = container.querySelector("canvas");
-      expect(canvas).not.toBeNull();
-      expect(canvas).toHaveAttribute("aria-hidden", "true");
-    });
-
-    it("en táctil no renderiza nada", () => {
-      mockMedia({ fine: false });
-      const { container } = render(<CodeParticles />);
-      expect(container.querySelector("canvas")).toBeNull();
-    });
-
-    it("con movimiento reducido no renderiza nada", () => {
-      mockMedia({ fine: true, reduced: true });
-      const { container } = render(<CodeParticles />);
-      expect(container.querySelector("canvas")).toBeNull();
-    });
-
-    it("al desmontar retira sus listeners del contenedor", () => {
-      mockMedia({ fine: true });
-      const host = document.createElement("section");
-      document.body.appendChild(host);
-      const remove = vi.spyOn(host, "removeEventListener");
-      const { unmount } = render(<CodeParticles />, { container: host });
-      unmount();
-      const removed = remove.mock.calls.map((c) => c[0]);
-      expect(removed).toEqual(
-        expect.arrayContaining(["pointermove", "pointerleave"]),
-      );
-      host.remove();
-    });
-  });
-
   describe("SpotlightCard", () => {
     it("con ratón, el foco sigue al cursor (variables --x e --y)", () => {
       mockMedia({ fine: true });

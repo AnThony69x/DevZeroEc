@@ -14,7 +14,9 @@ La fase 3 se construyó con **textos y datos provisionales** para poder ver y va
 | Proyectos | `src/modules/home/data/projects/` | Solo este sitio, como «Proyecto propio» | Añadir proyectos reales (propios, académicos o experimentales, indicando cuál) |
 | Contacto directo | `CONTACT_CHANNELS` en `src/content/site/` | **Vacío**: no se muestra | WhatsApp, correo y LinkedIn |
 | Privacidad | `Privacy.*` | **Borrador**; plazo de conservación sin definir | Revisión legal |
-| Terminal del Hero | `src/modules/home/data/terminal/` | Líneas decorativas | — |
+| Maqueta del Hero | `hero-visual` | Ilustrativa, sin datos; **no es un producto real** | — |
+| TableOS (destacado) | `data/projects`, `Projects.items.tableos` | Textos resumidos de tableos.lat; captura de su portada | **Confirmar que es proyecto propio** (su web no nombra a DevZeroEc), el stack, y que la captura (muestra un restaurante, un usuario y cifras) puede publicarse |
+| Captura del proyecto | `public/images/projects/devzeroec.webp` | Real (este sitio) | Rehacerla si cambia el diseño |
 | Logo | — | No existe | Logotipo y favicon (claro y oscuro) |
 
 No se publican (no hay datos): cifras, testimonios, clientes, equipo, sectores ni precios.

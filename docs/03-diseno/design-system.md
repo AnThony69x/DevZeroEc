@@ -1,5 +1,7 @@
 # Design System
 
+> **Vigente desde [ADR-0014](../06-decisiones/0014-rediseno-estudio-de-software.md):** oscuro `#0a0a0a` / `#111411` / acento `#35f58a` / texto `#f5f5f5` / secundario `#929292`; Inter en texto y títulos, JetBrains Mono en etiquetas. Las fuentes se sirven desde `src/app/_fonts/` (subconjunto latino, licencia OFL) con `next/font/local`. La fuente de verdad son los tokens de `src/styles/tokens.css`; los valores anteriores de este documento son históricos.
+
 Estética: **dark tech** (fondo casi negro, acento verde neón, detalles de terminal y código), con un tema claro equivalente. Los **tokens semánticos y los valores de cada tema** están en [temas-claro-oscuro.md](temas-claro-oscuro.md); este documento define la paleta de marca, la tipografía y el uso.
 
 ## Paleta de marca (tema oscuro)
