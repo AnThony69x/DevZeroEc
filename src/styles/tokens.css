@@ -18,6 +18,12 @@
   --accent: #10b981;
   --glow: rgb(16 185 129 / 0.14);
   --danger: #b42318;
+  /* Panel de la llamada a la acción: oscuro verdoso en ambos temas. */
+  --panel: #06251a;
+  --panel-foreground: #f1f6f3;
+  --panel-muted: #b3ccc0;
+  --panel-primary: #3ddc91;
+  --panel-on-primary: #06130c;
 }
 
 /* Tema oscuro */
@@ -34,6 +40,11 @@
   --accent: #2dd4bf;
   --glow: rgb(61 220 145 / 0.12);
   --danger: #ff6b6b;
+  --panel: #0c2a1f;
+  --panel-foreground: #f1f6f3;
+  --panel-muted: #b3ccc0;
+  --panel-primary: #3ddc91;
+  --panel-on-primary: #06130c;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -51,6 +62,11 @@
   /* Solo decorativo (gráficos): no tiene contraste suficiente para texto. */
   --color-accent: var(--accent);
   --color-danger: var(--danger);
+  --color-panel: var(--panel);
+  --color-panel-foreground: var(--panel-foreground);
+  --color-panel-muted: var(--panel-muted);
+  --color-panel-primary: var(--panel-primary);
+  --color-panel-on-primary: var(--panel-on-primary);
 
   --font-sans: var(--font-inter);
   --font-display: var(--font-inter);

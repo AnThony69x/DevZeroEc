@@ -41,100 +41,7 @@
       "business": "Soluciones empresariales"
     },
     "primary": "Iniciar un proyecto",
-    "secondary": "Ver servicios",
-    "disciplines": "Design · Development · Innovation",
-    "demo": {
-      "label": "Demostración interactiva de un panel y una app",
-      "caption": "Demostración interactiva con datos ficticios",
-      "sidebar": "Vistas de la demostración",
-      "chart": "Gráfico de ejemplo",
-      "bar": "Barra {index}: {value}",
-      "list": "Lista de ejemplo",
-      "phone": "Teléfono de demostración",
-      "notifications": "Notificaciones",
-      "notify": "Nueva notificación",
-      "notes": {
-        "order": {
-          "title": "Nuevo pedido",
-          "text": "Listo para revisar"
-        },
-        "deploy": {
-          "title": "Despliegue listo",
-          "text": "Versión publicada"
-        },
-        "message": {
-          "title": "Mensaje nuevo",
-          "text": "Tienes una consulta"
-        }
-      },
-      "views": {
-        "overview": {
-          "name": "Resumen",
-          "cards": {
-            "a": "Pedidos",
-            "b": "Clientes",
-            "c": "Pendientes"
-          },
-          "rows": {
-            "a": "Tienda en línea",
-            "b": "App de reservas",
-            "c": "Panel interno"
-          }
-        },
-        "analytics": {
-          "name": "Analítica",
-          "cards": {
-            "a": "Visitas",
-            "b": "Conversión",
-            "c": "Errores"
-          },
-          "rows": {
-            "a": "Página de inicio",
-            "b": "Catálogo",
-            "c": "Pago"
-          }
-        },
-        "projects": {
-          "name": "Proyectos",
-          "cards": {
-            "a": "Activos",
-            "b": "En revisión",
-            "c": "Entregados"
-          },
-          "rows": {
-            "a": "Diseño",
-            "b": "Desarrollo",
-            "c": "Pruebas"
-          }
-        },
-        "mobile": {
-          "name": "Móvil",
-          "cards": {
-            "a": "Instalaciones",
-            "b": "Sesiones",
-            "c": "Reportes"
-          },
-          "rows": {
-            "a": "Android",
-            "b": "iOS",
-            "c": "Notificaciones"
-          }
-        },
-        "settings": {
-          "name": "Ajustes",
-          "cards": {
-            "a": "Usuarios",
-            "b": "Roles",
-            "c": "Integraciones"
-          },
-          "rows": {
-            "a": "Seguridad",
-            "b": "Copias de respaldo",
-            "c": "Idiomas"
-          }
-        }
-      }
-    }
+    "secondary": "Ver servicios"
   },
   "About": {
     "title": "Más que desarrollar software, creamos soluciones con propósito.",
@@ -150,7 +57,28 @@
       },
       "approach": {
         "title": "Nuestro enfoque",
-        "text": "Entender primero el problema, trabajar en ciclos cortos y comunicar con claridad."
+        "text": "Tres hábitos que mantenemos en cada proyecto."
+      }
+    },
+    "madeIn": "Hecho en Ecuador",
+    "pillarsLabel": "Lo que combinamos",
+    "pillars": {
+      "engineering": "Ingeniería",
+      "creativity": "Creatividad",
+      "innovation": "Innovación"
+    },
+    "steps": {
+      "understand": {
+        "title": "Entender el problema",
+        "text": "Preguntamos antes de proponer una solución."
+      },
+      "iterate": {
+        "title": "Ciclos cortos",
+        "text": "Ves avances pronto y puedes cambiar de rumbo."
+      },
+      "communicate": {
+        "title": "Comunicar con claridad",
+        "text": "Sin jerga: sabes qué se hace, qué falta y por qué."
       }
     }
   },
@@ -162,12 +90,12 @@
       "web": {
         "title": "Desarrollo web",
         "summary": "Sitios web, plataformas digitales, dashboards y aplicaciones web a medida.",
-        "tags": "Websites · Web Apps · E-commerce · Dashboards"
+        "tags": "Sitios web · Apps web · Comercio electrónico · Paneles"
       },
       "mobile": {
         "title": "Desarrollo móvil",
         "summary": "Aplicaciones móviles intuitivas y funcionales para Android e iOS.",
-        "tags": "Android · iOS · Cross-platform"
+        "tags": "Android · iOS · Multiplataforma"
       },
       "custom": {
         "title": "Software a medida",
@@ -177,18 +105,26 @@
       "ai": {
         "title": "Inteligencia artificial y datos",
         "summary": "Integración de IA, análisis de datos y automatización inteligente para decidir mejor.",
-        "tags": "AI Integration · Data Analytics · Machine Learning"
+        "tags": "Integración de IA · Análisis de datos · Aprendizaje automático"
       },
       "cloud": {
         "title": "Cloud y DevOps",
         "summary": "Despliegue, infraestructura, integración continua y mantenimiento de aplicaciones.",
-        "tags": "Cloud · Docker · CI/CD · Deployment"
+        "tags": "Cloud · Docker · CI/CD · Despliegue"
       },
       "design": {
         "title": "Diseño UI/UX",
         "summary": "Interfaces modernas y experiencias digitales intuitivas, accesibles y atractivas.",
-        "tags": "Research · Prototyping · Design Systems"
+        "tags": "Investigación · Prototipado · Sistemas de diseño"
       }
+    },
+    "preview": {
+      "sales": "Ventas",
+      "inventory": "Inventario",
+      "customers": "Clientes",
+      "build": "build",
+      "test": "test",
+      "deploy": "deploy"
     }
   },
   "Technologies": {
@@ -243,16 +179,18 @@
         "title": "TableOS",
         "summary": "Sistema para restaurantes y cafeterías en Ecuador: menú digital con QR, cocina en tiempo real, caja e inventario.",
         "problem": "Pedidos a mano que se pierden, una cocina que no se entera a tiempo y cuentas que no cuadran.",
-        "imageAlt": "Portada de TableOS con el panel de control para restaurantes"
+        "imageAlt": "Portada de TableOS con el panel de control para restaurantes",
+        "features": "Menú QR · Cocina en tiempo real · Caja · Inventario"
       },
       "devzeroec": {
         "category": "Sitio web corporativo",
         "title": "Web de DevZeroEc",
         "summary": "Este mismo sitio: en dos idiomas, con tema claro y oscuro y formulario de contacto.",
         "problem": "Presentar nuestros servicios con claridad y recibir solicitudes de proyectos.",
-        "imageAlt": "Portada del sitio web de DevZeroEc en tema oscuro"
+        "imageAlt": "Portada del sitio web de DevZeroEc"
       }
-    }
+    },
+    "features": "Funciones"
   },
   "Process": {
     "title": "De la idea al producto, paso a paso.",
@@ -286,7 +224,7 @@
   },
   "Cta": {
     "eyebrow": "Construyamos algo grande",
-    "title": "¿Tienes una idea? Hagámosla realidad.",
+    "title": "¿Tienes una idea? <accent>Hagámosla realidad.</accent>",
     "text": "Cuéntanos qué necesitas. Estamos listos para ayudarte a convertir tu próximo desafío en una solución digital.",
     "button": "Iniciar una conversación",
     "note": "Respuesta personalizada · Sin compromiso inicial",
@@ -297,14 +235,15 @@
     }
   },
   "Footer": {
-    "subtitle": "Software Engineering · Digital Innovation",
+    "subtitle": "Ingeniería de software · Innovación digital",
     "rights": "© {year} DevZeroEc. Todos los derechos reservados.",
     "explore": "Explorar",
     "more": "Más",
     "privacy": "Privacidad",
     "description": "Software factory que diseña y desarrolla soluciones digitales a medida.",
     "location": "Ecuador",
-    "services": "Servicios"
+    "services": "Servicios",
+    "backToTop": "Volver arriba"
   },
   "NotFound": {
     "title": "Página no encontrada",

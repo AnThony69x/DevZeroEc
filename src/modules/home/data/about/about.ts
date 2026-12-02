@@ -10,3 +10,9 @@ export const PRINCIPLES = [
 ] as const satisfies readonly { id: string; icon: PrincipleIcon }[];
 
 export type PrincipleId = (typeof PRINCIPLES)[number]["id"];
+
+/** Pilares del visual de nodos. Texto: About.pillars.<id>. */
+export const PILLARS = ["engineering", "creativity", "innovation"] as const;
+
+/** Pasos de «Nuestro enfoque»: hábitos de trabajo, no las fases del proceso. Texto: About.steps.<id>. */
+export const APPROACH_STEPS = ["understand", "iterate", "communicate"] as const;

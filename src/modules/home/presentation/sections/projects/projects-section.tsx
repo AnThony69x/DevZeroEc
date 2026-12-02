@@ -21,13 +21,14 @@ export function ProjectsSection() {
         />
       </div>
       <ul data-motion="stagger" className="mt-12 grid gap-6">
-        {PROJECTS.map((project) => {
-          const { url }: ProjectItem = project;
+        {PROJECTS.map((project, index) => {
+          const { url, imageDark, hasFeatures }: ProjectItem = project;
           return (
             <li key={project.slug}>
               <ProjectCard
                 image={{
                   src: project.image,
+                  srcDark: imageDark,
                   alt: t(`items.${project.slug}.imageAlt`),
                 }}
                 category={t(`items.${project.slug}.category`)}
@@ -36,6 +37,18 @@ export function ProjectsSection() {
                 summary={t(`items.${project.slug}.summary`)}
                 problemLabel={t("problem")}
                 problem={t(`items.${project.slug}.problem`)}
+                features={
+                  hasFeatures
+                    ? {
+                        label: t("features"),
+                        items: t(
+                          `items.${project.slug as "tableos"}.features`,
+                        ).split(" · "),
+                      }
+                    : undefined
+                }
+                featured={index === 0}
+                reversed={index % 2 === 1}
                 technologies={project.technologies}
                 technologiesLabel={t("technologies")}
                 link={url ? { href: url, label: t("visit") } : undefined}

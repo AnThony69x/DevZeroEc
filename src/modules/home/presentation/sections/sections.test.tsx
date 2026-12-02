@@ -114,10 +114,14 @@ describe("landing", () => {
     const region = screen.getByRole("region", {
       name: "Tecnología diseñada para resolver desafíos reales.",
     });
-    const items = within(region).getAllByRole("listitem");
-    expect(items).toHaveLength(SERVICES.length);
-    for (const item of items) {
-      expect(within(item).getByRole("heading", { level: 3 })).toBeVisible();
+    const titles = within(region).getAllByRole("heading", { level: 3 });
+    expect(titles).toHaveLength(SERVICES.length);
+    for (const [index, title] of titles.entries()) {
+      // Toda la tarjeta es un solo enlace a su servicio.
+      expect(title.closest("a")).toHaveAttribute(
+        "href",
+        expect.stringContaining(`/services#${SERVICES[index].slug}`),
+      );
     }
   });
 
@@ -162,6 +166,23 @@ describe("landing", () => {
     ).toHaveAttribute("href", "https://tableos.lat/");
   });
 
+  it("TableOS va primero con funciones y botón; el sitio propio no se enlaza a sí mismo", () => {
+    renderLanding("es");
+    const region = screen.getByRole("region", {
+      name: "Ideas que se convierten en productos digitales.",
+    });
+    const [first, second] = within(region)
+      .getAllByRole("heading", { level: 3 })
+      .map((title) => title.parentElement!);
+    expect(first).toHaveTextContent("TableOS");
+    expect(
+      within(first)
+        .getByRole("list", { name: es.Projects.features })
+        .querySelectorAll("li"),
+    ).toHaveLength(4);
+    expect(within(second).queryByRole("link")).toBeNull();
+  });
+
   it("el proyecto mostrado se presenta como propio, no como de un cliente", () => {
     renderLanding("es");
     const region = screen.getByRole("region", {
@@ -171,12 +192,5 @@ describe("landing", () => {
       PROJECTS.length,
     );
     expect(PROJECTS.every((project) => project.kind === "own")).toBe(true);
-  });
-
-  it("la maqueta del Hero es un grupo con nombre y avisa de que es una demostración", () => {
-    renderLanding("es");
-    expect(
-      screen.getByRole("group", { name: es.Hero.demo.label }),
-    ).toHaveTextContent(es.Hero.demo.caption);
   });
 });

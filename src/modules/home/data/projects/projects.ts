@@ -6,8 +6,12 @@ export interface ProjectItem {
   /** "own": proyecto propio; "academic" o "experiment" cuando lo sea; "client" solo si hubo un cliente. */
   kind: "own" | "academic" | "experiment" | "client";
   technologies: readonly string[];
-  /** Captura REAL del producto, bajo /public (1440×900). */
+  /** Captura REAL del producto, bajo /public (1440×900, 16:10). */
   image: string;
+  /** Variante para el tema oscuro, si el producto la tiene. */
+  imageDark?: string;
+  /** Tiene lista de funciones en Projects.items.<slug>.features. */
+  hasFeatures?: boolean;
   /** Enlace público, si existe. */
   url?: string;
 }
@@ -17,7 +21,8 @@ export const PROJECTS = [
   {
     slug: "tableos",
     kind: "own",
-    image: "/images/projects/tableos.webp",
+    image: "/images/projects/tableos-portada.webp",
+    hasFeatures: true,
     url: "https://tableos.lat/",
     // Su web no publica el stack: no se inventa.
     technologies: [],
@@ -25,7 +30,8 @@ export const PROJECTS = [
   {
     slug: "devzeroec",
     kind: "own",
-    image: "/images/projects/devzeroec.webp",
+    image: "/images/projects/devzeroec-light.webp",
+    imageDark: "/images/projects/devzeroec-dark.webp",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "next-intl"],
   },
 ] as const satisfies readonly ProjectItem[];

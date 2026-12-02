@@ -18,3 +18,12 @@ Valores entregados por el usuario para claro y oscuro (fuente de verdad: `src/st
 ## Consecuencias
 - JavaScript inicial 207,9 kB gzip (antes 203,5; presupuesto 215).
 - Una página nueva debe incluir `<PageMotion />` al final si quiere animaciones.
+
+## Ampliación (2026-12-02): avanza sola y «de la idea al producto»
+- La demostración recorre vistas y recibe avisos sola (cada 4 s). Se detiene con cursor o foco dentro, fuera de pantalla, mientras se construye, con movimiento reducido y si el visitante la usa; tiene botón de pausar/reanudar (contenido en movimiento: WCAG 2.2.2) y no se anuncia a lectores de pantalla mientras avanza sola.
+- **«De la idea al producto»:** corre sola (~3 s) cuando se baja hasta la maqueta (la primera pantalla es solo texto), en cualquier ancho: Design (contornos medidos del DOM dibujados con `createDrawable` sobre la maqueta tenue), Development (superficies, tarjetas, barras y filas) e Innovation (teléfono y aviso con `spring`). Se resalta la fase en curso bajo la maqueta.
+- Se descartó ligarla al scroll con la maqueta fija: al cargar solo se veían trazos sueltos y parecía una página rota.
+
+## Cambio posterior (2026-12-02)
+
+La maqueta interactiva del Hero se retiró a petición del usuario: el Hero queda con texto y botones. La paleta sigue vigente.

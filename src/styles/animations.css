@@ -178,20 +178,6 @@ header details[open]::details-content,
   }
 }
 
-/* ── Maqueta del Hero: sus piezas esperan a la entrada solo si habrá JavaScript y movimiento.
- * Si el script no llegara, aparecen solas a los 4 s. ─────────────────────── */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-entrance="pending"] [data-part] {
-    opacity: 0;
-    animation: demo-fallback 0s linear 4s forwards;
-  }
-}
-@keyframes demo-fallback {
-  to {
-    opacity: 1;
-  }
-}
-
 /* ── Movimiento reducido: todo estático y visible ───────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .navbar-scroll {
@@ -199,9 +185,6 @@ header details[open]::details-content,
   }
 
   .nav-in > li {
-    animation: none;
-  }
-  [data-entrance="pending"] [data-part] {
     animation: none;
   }
   .field-control[aria-invalid="true"],

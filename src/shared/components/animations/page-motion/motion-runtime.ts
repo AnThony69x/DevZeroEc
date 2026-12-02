@@ -85,7 +85,7 @@ function drawnIcons(root: ParentNode, cleanups: (() => void)[]) {
   });
 }
 
-/** Profundidad al desplazarse y línea del proceso. */
+/** Profundidad al desplazarse. */
 function ambient(root: ParentNode) {
   for (const layer of select(root, "parallax")) {
     animate(layer, {
@@ -99,29 +99,51 @@ function ambient(root: ParentNode) {
       }),
     });
   }
-  // Línea de progreso del proceso: avanza con el desplazamiento.
-  // Cada etapa se enciende cuando la línea la alcanza.
-  for (const line of select(root, "line")) {
+}
+
+/**
+ * Línea de tiempo vertical: la línea se rellena con el desplazamiento (sin fijarlo) hasta la mitad de la
+ * pantalla y cada paso queda `pending`, `current` o `done`. Sin estado (sin JS o con movimiento
+ * reducido) se ve el final: línea llena y todo completado.
+ */
+function timelines(root: ParentNode, cleanups: (() => void)[]) {
+  for (const line of select(root, "timeline")) {
     const steps = Array.from(
-      line.closest("section")?.querySelectorAll("[data-step]") ?? [],
+      line.parentElement?.querySelectorAll<HTMLElement>("[data-step]") ?? [],
     );
-    animate(line, {
-      scaleX: [0, 1],
-      onUpdate: (animation) =>
-        steps.forEach((step, index) =>
-          step.toggleAttribute(
-            "data-reached",
-            animation.progress > index / steps.length + 0.02,
-          ),
-        ),
+    const fill = createDrawable(
+      Array.from(line.querySelectorAll<SVGGeometryElement>("[data-fill]")),
+    );
+    const mark = () => {
+      const tip = window.innerHeight / 2;
+      const reached = steps.filter((step) => {
+        const node = step.querySelector("[data-node]") ?? step;
+        return node.getBoundingClientRect().top <= tip;
+      }).length;
+      const finished = line.getBoundingClientRect().bottom <= tip + 1;
+      steps.forEach((step, index) => {
+        step.dataset.state =
+          finished || index < reached - 1
+            ? "done"
+            : index === reached - 1
+              ? "current"
+              : "pending";
+      });
+    };
+    animate(fill, {
+      draw: ["0 0", "0 1"],
       ease: "linear",
+      onUpdate: mark,
       autoplay: onScroll({
-        // El recorrido lo marcan las etapas, no la línea (de 1 px): así avanza mientras se leen.
-        target: line.closest("section")?.querySelector("ol") ?? line,
-        enter: "bottom-=15% top",
-        leave: "center center",
-        sync: 0.8,
+        target: line,
+        enter: "center top",
+        leave: "center bottom",
+        sync: true,
       }),
+    });
+    mark();
+    cleanups.push(() => {
+      for (const step of steps) delete step.dataset.state;
     });
   }
 }
@@ -269,6 +291,7 @@ export function startMotion(
     slidingIndicator(root, cleanups);
     drawnIcons(root, cleanups);
     ambient(root);
+    timelines(root, cleanups);
     tilt(root, cleanups);
     activeSection(root, cleanups);
   });

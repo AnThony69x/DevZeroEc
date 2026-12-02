@@ -139,15 +139,13 @@ export default async function LocaleLayout({
                   links: [
                     { href: "/contact", label: nav("contact") },
                     { href: "/privacy", label: footer("privacy") },
-                    ...contactChannels(CONTACT_CHANNELS).map(
-                      ({ id, href }) => ({
-                        href,
-                        label: channels(id),
-                      }),
-                    ),
                   ],
                 },
               ]}
+              channels={contactChannels(CONTACT_CHANNELS).map(
+                ({ id, href }) => ({ id, href, label: channels(id) }),
+              )}
+              backToTop={footer("backToTop")}
               subtitle={footer("subtitle")}
               description={footer("description")}
               location={footer("location")}

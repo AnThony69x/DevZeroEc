@@ -12,6 +12,7 @@ import {
   REASONS,
   PROCESS_STEPS,
   PROJECTS,
+  type ProjectItem,
   TECHNOLOGY_GROUPS,
 } from ".";
 
@@ -95,8 +96,11 @@ describe("content", () => {
   });
 
   it("la captura de cada proyecto existe en public/", () => {
-    for (const { image } of PROJECTS) {
-      expect(existsSync(`public${image}`), image).toBe(true);
+    for (const project of PROJECTS) {
+      const { image, imageDark }: ProjectItem = project;
+      for (const file of [image, imageDark ?? image]) {
+        expect(existsSync(`public${file}`), file).toBe(true);
+      }
     }
   });
 

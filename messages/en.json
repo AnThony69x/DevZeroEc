@@ -41,100 +41,7 @@
       "business": "Business solutions"
     },
     "primary": "Start a project",
-    "secondary": "See services",
-    "disciplines": "Design · Development · Innovation",
-    "demo": {
-      "label": "Interactive demo of a dashboard and an app",
-      "caption": "Interactive demo with made-up data",
-      "sidebar": "Demo views",
-      "chart": "Sample chart",
-      "bar": "Bar {index}: {value}",
-      "list": "Sample list",
-      "phone": "Demo phone",
-      "notifications": "Notifications",
-      "notify": "New notification",
-      "notes": {
-        "order": {
-          "title": "New order",
-          "text": "Ready to review"
-        },
-        "deploy": {
-          "title": "Deploy finished",
-          "text": "Version published"
-        },
-        "message": {
-          "title": "New message",
-          "text": "You have a question"
-        }
-      },
-      "views": {
-        "overview": {
-          "name": "Overview",
-          "cards": {
-            "a": "Orders",
-            "b": "Customers",
-            "c": "Pending"
-          },
-          "rows": {
-            "a": "Online store",
-            "b": "Booking app",
-            "c": "Internal panel"
-          }
-        },
-        "analytics": {
-          "name": "Analytics",
-          "cards": {
-            "a": "Visits",
-            "b": "Conversion",
-            "c": "Errors"
-          },
-          "rows": {
-            "a": "Home page",
-            "b": "Catalogue",
-            "c": "Checkout"
-          }
-        },
-        "projects": {
-          "name": "Projects",
-          "cards": {
-            "a": "Active",
-            "b": "In review",
-            "c": "Delivered"
-          },
-          "rows": {
-            "a": "Design",
-            "b": "Development",
-            "c": "Testing"
-          }
-        },
-        "mobile": {
-          "name": "Mobile",
-          "cards": {
-            "a": "Installs",
-            "b": "Sessions",
-            "c": "Reports"
-          },
-          "rows": {
-            "a": "Android",
-            "b": "iOS",
-            "c": "Notifications"
-          }
-        },
-        "settings": {
-          "name": "Settings",
-          "cards": {
-            "a": "Users",
-            "b": "Roles",
-            "c": "Integrations"
-          },
-          "rows": {
-            "a": "Security",
-            "b": "Backups",
-            "c": "Languages"
-          }
-        }
-      }
-    }
+    "secondary": "See services"
   },
   "About": {
     "title": "More than building software, we create solutions with purpose.",
@@ -150,7 +57,28 @@
       },
       "approach": {
         "title": "Our approach",
-        "text": "Understand the problem first, work in short cycles and communicate clearly."
+        "text": "Three habits we keep on every project."
+      }
+    },
+    "madeIn": "Made in Ecuador",
+    "pillarsLabel": "What we combine",
+    "pillars": {
+      "engineering": "Engineering",
+      "creativity": "Creativity",
+      "innovation": "Innovation"
+    },
+    "steps": {
+      "understand": {
+        "title": "Understand the problem",
+        "text": "We ask before proposing a solution."
+      },
+      "iterate": {
+        "title": "Short cycles",
+        "text": "You see progress early and can change course."
+      },
+      "communicate": {
+        "title": "Communicate clearly",
+        "text": "No jargon: you know what is being done, what is left and why."
       }
     }
   },
@@ -189,6 +117,14 @@
         "summary": "Modern interfaces and intuitive, accessible, appealing digital experiences.",
         "tags": "Research · Prototyping · Design Systems"
       }
+    },
+    "preview": {
+      "sales": "Sales",
+      "inventory": "Inventory",
+      "customers": "Customers",
+      "build": "build",
+      "test": "test",
+      "deploy": "deploy"
     }
   },
   "Technologies": {
@@ -243,16 +179,18 @@
         "title": "TableOS",
         "summary": "A system for restaurants and cafés in Ecuador: QR digital menu, real-time kitchen, point of sale and inventory.",
         "problem": "Handwritten orders that get lost, a kitchen that finds out too late and bills that do not add up.",
-        "imageAlt": "TableOS home page showing the restaurant dashboard"
+        "imageAlt": "TableOS home page showing the restaurant dashboard",
+        "features": "QR menu · Real-time kitchen · Cash register · Inventory"
       },
       "devzeroec": {
         "category": "Company website",
         "title": "DevZeroEc website",
         "summary": "This very site: two languages, light and dark themes and a contact form.",
         "problem": "Present our services clearly and receive project requests.",
-        "imageAlt": "Home page of the DevZeroEc website in dark theme"
+        "imageAlt": "DevZeroEc website home page"
       }
-    }
+    },
+    "features": "Features"
   },
   "Process": {
     "title": "From idea to product, step by step.",
@@ -286,7 +224,7 @@
   },
   "Cta": {
     "eyebrow": "Let's build something great",
-    "title": "Have an idea? Let's make it real.",
+    "title": "Have an idea? <accent>Let's make it real.</accent>",
     "text": "Tell us what you need. We are ready to help you turn your next challenge into a digital solution.",
     "button": "Start a conversation",
     "note": "Personal reply · No initial commitment",
@@ -304,7 +242,8 @@
     "privacy": "Privacy",
     "description": "A software factory that designs and builds custom digital solutions.",
     "location": "Ecuador",
-    "services": "Services"
+    "services": "Services",
+    "backToTop": "Back to top"
   },
   "NotFound": {
     "title": "Page not found",

@@ -20,7 +20,7 @@ Efectos visuales y animación. **Esta regla prevalece sobre las skills de tercer
 - Una animación copiada que use Motion o GSAP se reescribe en CSS o, si no basta, con Anime.js. El `<h1>` del Hero no espera a ningún efecto (es el LCP).
 - Elige los efectos del [catálogo](../../docs/03-diseno/catalogo-de-efectos.md) (peso medido de cada uno); no añadas uno fuera de él sin medirlo.
 
-**Estado (ADR-0016):** el movimiento de la página lo hace `PageMotion` (Anime.js 4.5.0, diferido): para animar una sección, declara `data-motion="stagger|draw|tilt|parallax|line|indicator"` (la maqueta del Hero se anima sola, ADR-0017; `<PageMotion />` va al final de cada página, nunca en el layout) en vez de crear otro mecanismo. Motion y GSAP no están instalados. Lo que CSS resuelve se queda en `animations.css`.
+**Estado (ADR-0016):** el movimiento de la página lo hace `PageMotion` (Anime.js 4.5.0, diferido): para animar una sección, declara `data-motion="stagger|draw|tilt|parallax|timeline|indicator"` (`<PageMotion />` va al final de cada página, nunca en el layout) en vez de crear otro mecanismo. Motion y GSAP no están instalados. Lo que CSS resuelve se queda en `animations.css`.
 - **Componentes de cliente: `cx()` (`@/shared/lib/cx`), nunca `cn()`**: `cn()` envía `tailwind-merge` (~10 kB) al navegador.
 - Todo CSS animado necesita su regla en el bloque `prefers-reduced-motion` de `src/styles/animations.css` (lo comprueba una prueba).
 
@@ -35,7 +35,7 @@ Efectos visuales y animación. **Esta regla prevalece sobre las skills de tercer
 - No instales `three`, `@react-three/*`, `ogl`, `matter-js`, `postprocessing` ni similares por un componente decorativo sin medir el impacto y anotarlo en `docs/02-arquitectura/stack.md`.
 - Limpia listeners, observadores y animaciones (`scope.revert()`, cleanup de efectos).
 
-**Iconos**: solo `lucide-react`; nada de SVG dibujados a mano ni otras familias; mismo `strokeWidth` en todo el sitio.
+**Iconos**: solo `lucide-react`; nada de SVG dibujados a mano ni otras familias; mismo `strokeWidth` en todo el sitio. Excepción: logos de tecnologías (Devicon, `public/tech/`, ADR-0018).
 
 **Código propio**: el efecto de fragmentos de código alrededor del cursor es un componente nuestro (`animations/`), no de ninguna librería.
 

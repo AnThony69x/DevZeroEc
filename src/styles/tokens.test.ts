@@ -42,6 +42,10 @@ const PAIRS: [fg: string, bg: string][] = [
   ["on-primary", "primary-hover"],
   ["danger", "background"],
   ["danger", "surface"],
+  ["panel-foreground", "panel"],
+  ["panel-muted", "panel"],
+  ["panel-primary", "panel"],
+  ["panel-on-primary", "panel-primary"],
 ];
 
 const THEMES = { claro: readTheme(":root"), oscuro: readTheme("\\.dark") };

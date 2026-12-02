@@ -13,6 +13,7 @@ Antes de añadir una fila: leer el código instalado, adaptarlo (tokens, i18n, `
 | 2026-12-01 | `Magnetic` | Propio, **inspirado** en `Magnet` (React Bits) | — | `animations/magnetic/magnetic.tsx` | Sin solucionador de muelles; transición CSS | ninguna |
 | 2026-12-01 | `.btn-shimmer` | Propio, **inspirado** en `shimmer-button` (Magic UI) | — | `src/styles/animations.css` | Barrido lineal en CSS, sin gradientes cónicos | ninguna |
 | 2026-12-01 | `.hero-glow` | Propio, **inspirado** en `Spotlight` (Aceternity) | — | `src/styles/animations.css` | Gradiente radial en vez del filtro SVG de 3787×2842 px | ninguna |
+| 2026-12-02 | 23 logos de tecnologías | Copiados de Devicon 2.18.0 (`npm pack devicon@2.18.0`) | MIT (las marcas siguen siendo de sus dueños) | `public/tech/` | Solo renombrados; sin AWS ni OpenAI (ADR-0018) | ninguna |
 
 ## Licencias a tener presentes
 

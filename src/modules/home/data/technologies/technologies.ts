@@ -15,6 +15,7 @@ export const TECHNOLOGY_GROUPS = [
   {
     id: "frontend",
     icon: "monitor",
+    featured: true,
     items: ["React", "Next.js", "Vue", "TypeScript", "Tailwind CSS"],
   },
   {
@@ -40,6 +41,7 @@ export const TECHNOLOGY_GROUPS = [
   {
     id: "ai",
     icon: "brain-circuit",
+    featured: true,
     items: ["OpenAI API", "Python", "TensorFlow", "Pandas"],
   },
   {
@@ -51,6 +53,37 @@ export const TECHNOLOGY_GROUPS = [
   id: string;
   icon: TechnologyIcon;
   items: readonly string[];
+  featured?: boolean;
 }[];
 
 export type TechnologyGroupId = (typeof TECHNOLOGY_GROUPS)[number]["id"];
+
+/**
+ * Logo local (public/tech/<archivo>.svg, Devicon, MIT) de cada tecnología. Sin entrada = icono genérico:
+ * AWS y OpenAI exigen permiso escrito para usar su logo (ADR-0018).
+ */
+export const TECHNOLOGY_LOGOS: Readonly<Record<string, string>> = {
+  React: "react",
+  "Next.js": "nextjs",
+  Vue: "vuejs",
+  TypeScript: "typescript",
+  "Tailwind CSS": "tailwindcss",
+  "Node.js": "nodejs",
+  NestJS: "nestjs",
+  Python: "python",
+  Laravel: "laravel",
+  PostgreSQL: "postgresql",
+  MySQL: "mysql",
+  MongoDB: "mongodb",
+  Redis: "redis",
+  "React Native": "reactnative",
+  Flutter: "flutter",
+  Docker: "docker",
+  Vercel: "vercel",
+  "GitHub Actions": "githubactions",
+  TensorFlow: "tensorflow",
+  Pandas: "pandas",
+  Git: "git",
+  GitHub: "github",
+  Figma: "figma",
+};

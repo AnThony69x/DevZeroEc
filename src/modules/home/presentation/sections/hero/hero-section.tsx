@@ -1,5 +1,5 @@
 import { Container } from "@/shared/components/layout/container";
-import { HeroActions, HeroContent, HeroVisual } from "./components";
+import { HeroActions, HeroContent } from "./components";
 
 // El <h1> es el LCP: no se anima ni espera a JavaScript.
 export function HeroSection() {
@@ -12,10 +12,11 @@ export function HeroSection() {
         aria-hidden
         className="hero-glow pointer-events-none absolute inset-0 -z-10"
       />
-      <Container className="pt-20 pb-16 text-center sm:pt-28">
-        <HeroContent />
-        <HeroActions />
-        <HeroVisual />
+      <Container className="flex min-h-[calc(100svh-4rem)] flex-col justify-center py-12 text-center">
+        <div>
+          <HeroContent />
+          <HeroActions />
+        </div>
       </Container>
     </section>
   );

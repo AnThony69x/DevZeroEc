@@ -36,13 +36,13 @@ export function SpotlightCard({
     >
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 in-focus-visible:opacity-100"
         style={{
           background:
             "radial-gradient(300px circle at var(--x, 50%) var(--y, 50%), color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%)",
         }}
       />
-      <div className="relative">{children}</div>
+      <div className="relative h-full">{children}</div>
     </div>
   );
 }

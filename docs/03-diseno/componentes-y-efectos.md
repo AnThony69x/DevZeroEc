@@ -2,7 +2,7 @@
 
 > **Desde [ADR-0016](../06-decisiones/0016-capa-de-movimiento-con-anime.md):** `animations/page-motion` (Anime.js) hace las entradas, iconos, profundidad y desplazamiento; `Reveal` ya no existe.
 
-> **Desde [ADR-0014](../06-decisiones/0014-rediseno-estudio-de-software.md)** ya no existen la terminal, `code-particles` ni `.typed`; el Hero usa `HeroVisual` y `.rise`.
+> **Desde [ADR-0014](../06-decisiones/0014-rediseno-estudio-de-software.md)** ya no existen la terminal, `code-particles` ni `.typed`; el Hero usa `.rise` (la maqueta interactiva se retiró después).
 
 > **Implementado en la fase 4** ([ADR-0011](../06-decisiones/0011-efectos-del-paquete-b-sin-motor.md)): `ui/spotlight-card`, `animations/{reveal,magnetic,grid-background,code-particles}`, `.typed`, `.hero-glow` y `.btn-shimmer` (CSS). Los nombres del árbol siguiente son el plan original; la tabla de [componentes de terceros](componentes-de-terceros.md) tiene la lista real.
 
