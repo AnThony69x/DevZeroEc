@@ -39,8 +39,8 @@ Las reglas 1–6 se verifican con ESLint y **rompen el lint** si se violan. Deta
 ## Datos y contenido
 
 - **Textos traducibles** (títulos, descripciones, etiquetas): `messages/{es,en}.json`.
-- **Datos estructurales no traducibles** (slugs, iconos, rutas de imagen, lista de tecnologías, URLs): `src/content/*.ts`, tipados. Referencian los textos por clave de traducción.
-- `home` lee de `content/` y de i18n. **No importa de otros módulos.** Ver [contenido.md](contenido.md).
+- **Datos estructurales no traducibles** (slugs, iconos, rutas de imagen, lista de tecnologías, URLs): `src/modules/<módulo>/data/*.ts` (y `src/content/site.ts` para lo transversal), tipados. Referencian los textos por clave de traducción.
+- `home` lee de su `data/`, de `content/` y de i18n. **No importa de otros módulos.** Ver [contenido.md](contenido.md).
 
 ## Qué capas tiene cada módulo
 

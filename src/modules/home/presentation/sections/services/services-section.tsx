@@ -1,0 +1,33 @@
+import { useTranslations } from "next-intl";
+import { SERVICES } from "@/modules/home/data";
+import { Reveal } from "@/shared/components/animations/reveal";
+import { Section } from "@/shared/components/layout/section";
+import { SectionHeading } from "@/shared/components/ui/section-heading";
+import { ServiceCard } from "./components";
+
+export function ServicesSection() {
+  const t = useTranslations("Services");
+
+  return (
+    <Section id="services" className="bg-surface/40">
+      <Reveal>
+        <SectionHeading
+          id="services-title"
+          title={t("title")}
+          description={t("text")}
+        />
+      </Reveal>
+      <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {SERVICES.map(({ slug, icon }, index) => (
+          <Reveal as="li" key={slug} delay={(index % 3) * 90}>
+            <ServiceCard
+              icon={icon}
+              title={t(`items.${slug}.title`)}
+              summary={t(`items.${slug}.summary`)}
+            />
+          </Reveal>
+        ))}
+      </ul>
+    </Section>
+  );
+}

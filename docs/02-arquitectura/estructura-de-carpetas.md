@@ -1,6 +1,6 @@
 # Estructura de carpetas
 
-Alias de importación: `@/*` → `src/*`.
+Alias de importación: `@/*` → `src/*`. Reglas de modularidad (un componente por carpeta, `index.ts` público): [modularidad.md](modularidad.md).
 
 ```
 DevZeroEc/
@@ -34,21 +34,19 @@ DevZeroEc/
 │   │   ├── robots.ts                # fase 5
 │   │   └── sitemap.ts               # fase 5
 │   │
-│   ├── content/                     # datos estructurales NO traducibles, tipados
-│   │   ├── services.ts              # slug + icono (texto: messages → Services.items.<slug>)
-│   │   ├── about.ts                 # principios
-│   │   ├── technologies.ts
-│   │   ├── projects.ts              # vacío a propósito (no se inventan proyectos)
-│   │   ├── process.ts
-│   │   ├── terminal.ts              # líneas decorativas del Hero
-│   │   ├── *.test.ts                # content.test.ts: cada elemento tiene sus textos en es y en
-│   │   └── site.ts                  # nombre y navegación (claves)
+│   ├── content/                     # solo lo transversal
+│   │   ├── site.ts                  # nombre y navegación (claves); navItems(hasProjects)
+│   │   └── site.test.ts
 │   │
-│   ├── modules/
-│   │   ├── home/presentation/
-│   │   │   ├── sections/            # hero, about, services, technologies, projects, process, cta (+ sections.test.tsx)
-│   │   │   └── components/          # hero-terminal, service-card, technology-list
-│   │   └── contact/
+│   ├── modules/                     # cada módulo expone un index.ts (modularidad.md, ADR-0012)
+│   │   ├── home/
+│   │   │   ├── presentation/sections/<sección>/    # hero, about, services, technologies, projects, process, cta
+│   │   │   │   ├── <x>-section.tsx · index.ts
+│   │   │   │   └── components/<pieza>/<pieza>.tsx · <pieza>.test.tsx · index.ts
+│   │   │   ├── data/                # estructura no traducible de la landing + data.test.ts
+│   │   │   │   └── about · process · projects · services · technologies · terminal (.ts) · index.ts
+│   │   │   └── index.ts             # API pública: secciones y HAS_PROJECTS
+│   │   └── contact/                 # fase 6
 │   │       ├── domain/
 │   │       │   ├── entities/contact-message.ts
 │   │       │   └── contracts/contact-message-sender.ts
@@ -57,16 +55,16 @@ DevZeroEc/
 │   │       │   └── use-cases/send-contact-message.use-case.ts
 │   │       ├── infrastructure/
 │   │       │   └── services/resend-contact-message-sender.ts
-│   │       └── presentation/
-│   │           ├── components/contact-form.tsx
-│   │           └── hooks/use-contact-form.ts
+│   │       ├── presentation/
+│   │       │   ├── components/contact-form/
+│   │       │   └── hooks/use-contact-form.ts
+│   │       └── index.ts
 │   │
 │   ├── shared/
-│   │   ├── presentation/
-│   │   │   ├── components/{ui,layout,animations}/
-│   │   │   └── providers/theme-provider.tsx   # (motion-provider: no hace falta, ADR-0011)
+│   │   ├── components/{ui,layout,animations}/<componente>/   # <x>.tsx + prueba + index.ts
+│   │   ├── providers/theme-provider/                         # (motion-provider: no hace falta, ADR-0011)
 │   │   ├── hooks/                   # use-interactive-effects (ratón fino y sin movimiento reducido)
-│   │   ├── lib/                     # utils.ts (cn, solo servidor), cx.ts (clsx, para cliente), current-year.ts ("use cache")
+│   │   ├── lib/                     # utils.ts (cn, solo servidor), cx.ts (clsx, para cliente), card-class.ts, current-year.ts ("use cache")
 │   │   └── types/
 │   │
 │   ├── test/setup.ts                # jest-dom, limpieza del DOM, stub de matchMedia
@@ -95,12 +93,13 @@ DevZeroEc/
 | Tengo… | Va en… |
 | --- | --- |
 | Una ruta nueva | `src/app/[locale]/(marketing)/<ruta>/page.tsx` |
-| Una sección de la landing | `src/modules/home/presentation/sections/` |
-| Un componente usado por 2+ módulos | `src/shared/presentation/components/ui/` |
-| Navbar, footer, container, `Section` (ancla de sección) | `src/shared/presentation/components/layout/` |
-| Un fondo o efecto decorativo | `src/shared/presentation/components/animations/` |
+| Una sección de la landing | `src/modules/home/presentation/sections/<sección>/` (skill `nueva-seccion`) |
+| Un módulo nuevo | `src/modules/<módulo>/` con `index.ts` (skill `nuevo-modulo`) |
+| Un componente usado por 2+ módulos | `src/shared/components/ui/<x>/` |
+| Navbar, footer, container, `Section` (ancla de sección) | `src/shared/components/layout/` |
+| Un fondo o efecto decorativo | `src/shared/components/animations/` |
 | Un texto visible | `messages/es.json` **y** `messages/en.json` |
-| Una lista de servicios/tecnologías/proyectos | `src/content/*.ts` (estructura) + `messages` (textos) |
+| Una lista de servicios/tecnologías/proyectos | `src/modules/<módulo>/data/*.ts` (estructura) + `messages` (textos) |
 | Un color o fuente nueva | `src/styles/tokens.css` (en claro **y** oscuro) |
 | Una variable de entorno | `.env.example` + [setup.md](../04-desarrollo/setup.md) |
 | Una decisión importante | `docs/06-decisiones/` |
@@ -108,7 +107,7 @@ DevZeroEc/
 ## Cambios respecto a la versión 1
 
 - Rutas bajo `[locale]` (idiomas).
-- Nuevo `src/content/` (adiós excepción de `home` importando otros módulos).
+- `src/content/` pasó a `modules/<m>/data/` salvo `site.ts` ([ADR-0012](../06-decisiones/0012-modulos-con-api-publica.md)); antes: nuevo `src/content/` (adiós excepción de `home` importando otros módulos).
 - Server Action en lugar de `api/contact/route.ts`.
 - Se eliminan los módulos `about`, `services` y `projects` (ahora son secciones de la landing).
 - `global-not-found.tsx` en lugar de un `not-found.tsx` por idioma ([ADR-0010](../06-decisiones/0010-404-global-bilingue.md)); no existe `public/` hasta que haya recursos.

@@ -2,27 +2,27 @@
 
 **Propósito:** página principal. Presenta la empresa y lleva al visitante al contacto.
 **Ruta:** `/[locale]` → `src/app/[locale]/(marketing)/page.tsx`
-**Capas:** solo `presentation`.
+**Capas:** solo `presentation` (+ `data/`). API pública: `modules/home/index.ts` ([modularidad](../../02-arquitectura/modularidad.md)).
 
 ## Secciones (en orden, cada una con ancla)
 
 | # | Sección | Ancla | Contenido | Efecto (implementado, fase 4) |
 | --- | --- | --- | --- | --- |
 | 1 | `hero-section` | — (es el `<h1>`) | Lema, descripción, CTA a `/contact` y a `#services`, terminal decorativa | Terminal que escribe (CSS), cuadrícula, foco de luz, fragmentos de código con el cursor, destello en el botón |
-| 2 | `about-section` | `#about` | Quiénes somos + 3 principios (`content/about.ts`) | Revelado al hacer scroll |
-| 3 | `services-section` | `#services` | Tarjetas de `content/services.ts` | `SpotlightCard` (foco con el cursor) + revelado escalonado |
-| 4 | `technologies-section` | `#technologies` | `content/technologies.ts` | — |
-| 5 | `projects-section` | `#projects` | `content/projects.ts`. **No se muestra mientras esté vacío** (y su enlace tampoco) | — |
-| 6 | `process-section` | `#process` | `content/process.ts`, lista ordenada | Revelado escalonado |
+| 2 | `about-section` | `#about` | Quiénes somos + 3 principios (`data/about.ts`) | Revelado al hacer scroll |
+| 3 | `services-section` | `#services` | Tarjetas de `data/services.ts` | `SpotlightCard` (foco con el cursor) + revelado escalonado |
+| 4 | `technologies-section` | `#technologies` | `data/technologies.ts` | — |
+| 5 | `projects-section` | `#projects` | `data/projects.ts`. **No se muestra mientras esté vacío** (y su enlace tampoco) | — |
+| 6 | `process-section` | `#process` | `data/process.ts`, lista ordenada | Revelado escalonado |
 | 7 | `cta-section` | `#contact` | Llamada final a `/contact` | Botón magnético y destello |
 
-Piezas: `hero-terminal`, `service-card`, `technology-list` en `modules/home/presentation/components/`; `Section` (ancla + `aria-labelledby`) y `SectionHeading` son compartidas. Cada sección es un Server Component síncrono con `useTranslations`, sin texto escrito a mano.
+Piezas: `hero-terminal`, `service-card`, `technology-list` en `modules/home/presentation/sections/<sección>/components/<pieza>/`; `Section` (ancla + `aria-labelledby`) y `SectionHeading` son compartidas. Cada sección es un Server Component síncrono con `useTranslations`, sin texto escrito a mano.
 
 Los anclas son **iguales en ambos idiomas** (`#services`, `#technologies`…, definidos en `src/content/site.ts`); lo que se traduce es el texto del enlace. La navbar los enlaza. `/contact` no existe hasta la fase 6: los botones de contacto llevan a una 404 hasta entonces.
 
 ## Datos y textos
 
-- Estructura: `src/content/*.ts`. Textos: namespaces `Hero`, `About`, `Services`, `Technologies`, `Projects`, `Process`, `Cta` en `messages/{es,en}.json`.
+- Estructura: `src/modules/home/data/*.ts`. Textos: namespaces `Hero`, `About`, `Services`, `Technologies`, `Projects`, `Process`, `Cta` en `messages/{es,en}.json`.
 - **No importa de ningún otro módulo.**
 
 ## Criterios de aceptación

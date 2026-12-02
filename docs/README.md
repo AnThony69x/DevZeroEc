@@ -10,6 +10,7 @@ docs/
 │   └── roadmap.md
 ├── 02-arquitectura/    cómo está organizado el código
 │   ├── capas.md
+│   ├── modularidad.md
 │   ├── estructura-de-carpetas.md
 │   ├── stack.md
 │   ├── i18n.md
@@ -38,7 +39,7 @@ docs/
 │   └── contact/README.md
 └── 06-decisiones/      ADR: por qué se decidió cada cosa
     ├── README.md
-    └── 0001 … 0011
+    └── 0001 … 0012
 ```
 
 Regla: un documento por tema. Si un tema nuevo no encaja en ninguna carpeta, se crea una carpeta nueva numerada y se añade aquí y en `CLAUDE.md`.

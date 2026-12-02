@@ -21,7 +21,7 @@ description: Estándares y procedimiento de formato con Prettier 3 y prettier-pl
 
 ```bash
 pnpm exec prettier --check src/app/page.tsx src/modules/contact
-pnpm exec prettier --write src/shared/presentation/components/ui/button.tsx
+pnpm exec prettier --write src/shared/components/ui/button.tsx
 ```
 
 ## Restricciones

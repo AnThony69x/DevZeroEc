@@ -1,6 +1,6 @@
 ---
 paths:
-  - "src/shared/presentation/**"
+  - "src/shared/**"
   - "src/modules/*/presentation/**"
   - "src/styles/**"
 ---

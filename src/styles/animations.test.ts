@@ -19,7 +19,10 @@ function splitMediaBlock(source: string, marker: string) {
       break;
     }
   }
-  return { block: source.slice(start, end), rest: source.slice(0, start) + source.slice(end) };
+  return {
+    block: source.slice(start, end),
+    rest: source.slice(0, start) + source.slice(end),
+  };
 }
 
 const { block: reduced, rest: animated } = splitMediaBlock(clean, MARKER);

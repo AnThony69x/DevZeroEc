@@ -38,7 +38,7 @@ Principio: **se instala una librería cuando existe una necesidad concreta**, no
 
 - **Motion hoy no está instalado.** Los efectos de la fase 4 son CSS y JavaScript propio ([ADR-0011](../06-decisiones/0011-efectos-del-paquete-b-sin-motor.md)); se instalará, con `LazyMotion`, cuando haya un uso real (transiciones entre páginas, *layout*).
 - **Motion vs GSAP:** Motion por defecto. GSAP solo si un efecto concreto no se resuelve con Motion. Nunca ambos sobre el mismo elemento. Ver [ADR-0006](../06-decisiones/0006-motion-por-defecto.md).
-- **shadcn/ui, React Bits, Magic UI, Aceternity:** son código copiado en `src/shared/presentation/components/`, no dependencias. Al copiarlos se adaptan a los tokens, a i18n y a ambos temas, y se registran en [componentes-de-terceros.md](../03-diseno/componentes-de-terceros.md). Sus dependencias (three, ogl, matter-js…) se evalúan una a una: no se instalan por un efecto decorativo.
+- **shadcn/ui, React Bits, Magic UI, Aceternity:** son código copiado en `src/shared/components/`, no dependencias. Al copiarlos se adaptan a los tokens, a i18n y a ambos temas, y se registran en [componentes-de-terceros.md](../03-diseno/componentes-de-terceros.md). Sus dependencias (three, ogl, matter-js…) se evalúan una a una: no se instalan por un efecto decorativo.
 - **Rate limit:** empezar con honeypot + límite de tamaño; Upstash solo si aparece spam real.
 
 ## Registro de dependencias añadidas

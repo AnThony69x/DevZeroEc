@@ -85,7 +85,7 @@ Las tres son **la misma plantilla de 65 líneas** con solo el título cambiado (
 
 ### Verificaciones contra fuentes oficiales
 - **React Bits:** los 130 nombres del catálogo de la skill existen en `DavidHDev/react-bits` (que hoy tiene 222; la skill está desactualizada, no equivocada). Licencia confirmada en su `LICENSE.md`: **MIT + Commons Clause**, con permiso expreso de uso "como parte de una aplicación, sitio web o producto". Registro `@react-bits` confirmado en su README.
-- **shadcn:** los `registries` (namespaces) y los `aliases` de `components.json` existen según su documentación; permiten redirigir la instalación a `src/shared/presentation/components/`.
+- **shadcn:** los `registries` (namespaces) y los `aliases` de `components.json` existen según su documentación; permiten redirigir la instalación a `src/shared/components/`.
 - **GSAP:** las skills son oficiales; coinciden en `npm install gsap` y `@gsap/react` (`useGSAP`), y todos los plugins son gratuitos.
 
 ### Problemas encontrados

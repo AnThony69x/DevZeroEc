@@ -3,15 +3,16 @@ import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it } from "vitest";
 import en from "../../../../../messages/en.json";
 import es from "../../../../../messages/es.json";
-import { NAV_ITEMS } from "@/content/site";
-import { SERVICES } from "@/content/services";
-import { AboutSection } from "./about-section";
-import { CtaSection } from "./cta-section";
-import { HeroSection } from "./hero-section";
-import { ProcessSection } from "./process-section";
-import { ProjectsSection } from "./projects-section";
-import { ServicesSection } from "./services-section";
-import { TechnologiesSection } from "./technologies-section";
+import { NAV_ITEMS, navItems } from "@/content/site";
+import { PROJECTS } from "@/modules/home/data";
+import { SERVICES } from "@/modules/home/data";
+import { AboutSection } from "./about";
+import { CtaSection } from "./cta";
+import { HeroSection } from "./hero";
+import { ProcessSection } from "./process";
+import { ProjectsSection } from "./projects";
+import { ServicesSection } from "./services";
+import { TechnologiesSection } from "./technologies";
 
 function renderLanding(locale: "es" | "en") {
   return render(
@@ -67,7 +68,9 @@ describe("landing", () => {
 
   it("cada ancla de la navegación existe en la página", () => {
     const { container } = renderLanding("es");
-    for (const { href } of NAV_ITEMS.filter((i) => i.href.startsWith("/#"))) {
+    for (const { href } of navItems(PROJECTS.length > 0).filter((i) =>
+      i.href.startsWith("/#"),
+    )) {
       expect(container.querySelector(`#${href.slice(2)}`), href).not.toBeNull();
     }
   });

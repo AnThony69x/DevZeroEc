@@ -3,15 +3,16 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { NAV_ITEMS, SITE } from "@/content/site";
+import { navItems, SITE } from "@/content/site";
+import { HAS_PROJECTS } from "@/modules/home";
 import { routing } from "@/i18n/routing";
 import { getCurrentYear } from "@/shared/lib/current-year";
-import { Footer } from "@/shared/presentation/components/layout/footer";
-import { LanguageSwitcher } from "@/shared/presentation/components/layout/language-switcher";
-import { Navbar } from "@/shared/presentation/components/layout/navbar";
-import { SkipLink } from "@/shared/presentation/components/layout/skip-link";
-import { ThemeToggle } from "@/shared/presentation/components/layout/theme-toggle";
-import { ThemeProvider } from "@/shared/presentation/providers/theme-provider";
+import { Footer } from "@/shared/components/layout/footer";
+import { LanguageSwitcher } from "@/shared/components/layout/language-switcher";
+import { Navbar } from "@/shared/components/layout/navbar";
+import { SkipLink } from "@/shared/components/layout/skip-link";
+import { ThemeToggle } from "@/shared/components/layout/theme-toggle";
+import { ThemeProvider } from "@/shared/providers/theme-provider";
 import "../globals.css";
 
 const inter = Inter({
@@ -69,7 +70,7 @@ export default async function LocaleLayout({
             <SkipLink href="#contenido" label={common("skipToContent")} />
             <Navbar
               brand={SITE.name}
-              items={NAV_ITEMS.map(({ id, href }) => ({
+              items={navItems(HAS_PROJECTS).map(({ id, href }) => ({
                 href,
                 label: nav(id),
               }))}

@@ -107,10 +107,44 @@ const domainPure = {
   },
 };
 
+// API pública (docs/02-arquitectura/modularidad.md, ADR-0012): no se importa el interior de un módulo ni de un componente.
+const deepComponent = {
+  group: ["@/shared/components/*/*/*"],
+  message:
+    "Importa la carpeta del componente (@/shared/components/ui/button), no sus archivos internos.",
+};
+const publicApi = [
+  {
+    files: ["src/app/**", "src/shared/**", "src/i18n/**", "src/content/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@/modules/*/*"],
+              message:
+                "Importa solo la API pública del módulo (@/modules/home), no su interior.",
+            },
+            deepComponent,
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["src/modules/*/{presentation,application,infrastructure}/**"],
+    rules: {
+      "no-restricted-imports": ["error", { patterns: [deepComponent] }],
+    },
+  },
+];
+
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
   architecture,
+  ...publicApi,
   domainPure,
   { rules: { "no-console": ["error", { allow: ["error"] }] } },
   globalIgnores([

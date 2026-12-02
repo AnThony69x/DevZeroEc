@@ -15,6 +15,7 @@ Stack: Next.js (App Router) + TypeScript estricto + Tailwind CSS + next-intl (es
 | | [contenido-provisional.md](docs/01-producto/contenido-provisional.md) | **Qué textos y datos de la landing son provisionales** y qué los desbloquea |
 | | [roadmap.md](docs/01-producto/roadmap.md) | Fases y estado del trabajo |
 | `02-arquitectura/` | [capas.md](docs/02-arquitectura/capas.md) | Capas y reglas de dependencia |
+| | [modularidad.md](docs/02-arquitectura/modularidad.md) | **Módulos con API pública (`index.ts`), un componente por carpeta**: leer antes de crear o mover archivos |
 | | [estructura-de-carpetas.md](docs/02-arquitectura/estructura-de-carpetas.md) | Dónde va cada archivo |
 | | [stack.md](docs/02-arquitectura/stack.md) | Tecnologías y cuándo añadir cada una |
 | | [i18n.md](docs/02-arquitectura/i18n.md) | Idiomas es/en |
@@ -54,10 +55,11 @@ Stack: Next.js (App Router) + TypeScript estricto + Tailwind CSS + next-intl (es
 13. **Efectos de terceros** (React Bits, Magic UI, Aceternity): se copian componentes sueltos con `pnpm dlx shadcn@latest add`, adaptados a tokens, i18n y ambos temas, y se registran en `docs/03-diseno/componentes-de-terceros.md`. Detalle en `.claude/rules/animaciones-y-efectos.md`.
 14. **Iconos:** solo `lucide-react`, sin SVG dibujados a mano.
 15. Commits y push: sigue la sección siguiente.
+16. **Módulos con API pública:** un componente = una carpeta con su prueba e `index.ts`; desde fuera de un módulo solo se importa `@/modules/<m>`; sin carpetas vacías. Detalle en [modularidad.md](docs/02-arquitectura/modularidad.md); el lint lo hace cumplir.
 
 ## Cómo trabajar
 
-Tarea difícil → `planner`/`software-architect`. Investigar → `code-explorer`. Implementar con las skills del proyecto (`nueva-seccion`, `nuevo-componente-ui`, `nuevo-adr`). Luego `/verificar`, `revisor-proyecto` y `/bitacora`. Las reglas por ruta de `.claude/rules/` se cargan solas; la guardia de commit (hook) bloquea commits sin bitácora o con atribución a IA.
+Tarea difícil → `planner`/`software-architect`. Investigar → `code-explorer`. Implementar con las skills del proyecto (`nuevo-modulo`, `nueva-seccion`, `nuevo-componente-ui`, `nuevo-adr`). Luego `/verificar`, `revisor-proyecto` y `/bitacora`. Las reglas por ruta de `.claude/rules/` se cargan solas; la guardia de commit (hook) bloquea commits sin bitácora o con atribución a IA.
 
 ## Subir cambios (commit y push)
 

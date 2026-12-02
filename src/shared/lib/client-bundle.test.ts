@@ -32,21 +32,42 @@ describe("JavaScript del navegador", () => {
     expect(offenders.map((f) => f.replace(root, "src/"))).toEqual([]);
   });
 
-  it("ningún componente de cliente importa componentes de servidor que usen cn() (Card, Button, Container…)", () => {
+  it("ningún componente de cliente importa (ni por un index.ts) archivos que usen cn() (Card, Button, Container…)", () => {
     const usesCn = new Set(
-      files
-        .filter((f) => /from\s+["']@\/shared\/lib\/utils["']/.test(readFileSync(f, "utf8")))
-        .map((f) => f.replace(/\.tsx?$/, "")),
+      files.filter((f) =>
+        /from\s+["']@\/shared\/lib\/utils["']/.test(readFileSync(f, "utf8")),
+      ),
     );
+    // "ruta" puede ser un archivo o una carpeta con index.ts; los index.ts se siguen hasta los archivos reales.
+    const resolve = (
+      spec: string,
+      from: string,
+      seen = new Set<string>(),
+    ): string[] => {
+      const base = spec.startsWith("@/")
+        ? join(root, spec.slice(2))
+        : spec.startsWith(".")
+          ? join(from, "..", spec)
+          : null;
+      if (base === null) return [];
+      const file = [".ts", ".tsx", "/index.ts", "/index.tsx"]
+        .map((ext) => base + ext)
+        .find((candidate) => files.includes(candidate));
+      if (!file || seen.has(file)) return [];
+      seen.add(file);
+      if (!/\/index\.tsx?$/.test(file)) return [file];
+      const reexports = [
+        ...readFileSync(file, "utf8").matchAll(/from\s+["']([^"']+)["']/g),
+      ];
+      return [
+        file,
+        ...reexports.flatMap(([, next]) => resolve(next, file, seen)),
+      ];
+    };
     const offenders = clientFiles.filter((f) =>
-      [...readFileSync(f, "utf8").matchAll(/from\s+["']([^"']+)["']/g)].some(([, spec]) => {
-        const resolved = spec.startsWith("@/")
-          ? join(root, spec.slice(2))
-          : spec.startsWith(".")
-            ? join(f, "..", spec)
-            : null;
-        return resolved !== null && usesCn.has(resolved);
-      }),
+      [...readFileSync(f, "utf8").matchAll(/from\s+["']([^"']+)["']/g)].some(
+        ([, spec]) => resolve(spec, f).some((target) => usesCn.has(target)),
+      ),
     );
     expect(offenders.map((f) => f.replace(root, "src/"))).toEqual([]);
   });

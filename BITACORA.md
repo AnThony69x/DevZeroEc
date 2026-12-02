@@ -19,6 +19,15 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-01 · Reorganización modular (módulos con API pública)
+
+- **Qué se hizo:** documentación (`docs/02-arquitectura/modularidad.md`, ADR-0012), regla `.claude/rules/modularidad.md` y skill `nuevo-modulo` (más `nueva-seccion` y `nuevo-componente-ui` actualizadas); después, el código: un componente por carpeta con su prueba e `index.ts`, secciones de `home` en carpetas con `components/`, `modules/home/index.ts` como API pública (la página importa solo de `@/modules/home`), `shared/presentation/*` → `shared/components` y `shared/providers`, datos de la landing → `modules/home/data/`.
+- **Archivos / módulos:** `src/shared/components/**`, `src/shared/providers/**`, `src/modules/home/**`, `src/content/site.ts` (nuevo `navItems(hasProjects)`; ya no importa `PROJECTS`), `src/app/[locale]/{layout,(marketing)/page}.tsx`, `eslint.config.mjs`, `client-bundle.test.ts`; documentación y reglas de `.claude/`.
+- **Decisiones:** [ADR-0012](docs/06-decisiones/0012-modulos-con-api-publica.md). Se importa la carpeta del componente, no un barril por categoría (un barril arrastraría `cn()` a los componentes de cliente). `CARD_CLASS` pasó a `shared/lib/card-class.ts` para que lo usen `Card` (servidor) y `SpotlightCard` (cliente) sin importarse entre sí. Las constantes de la terminal viven junto a su componente (`hero-terminal.constants.ts`) porque no se importa hacia arriba con `../`. No se crearon módulos ni carpetas vacías (`about`, `services`, `contact`…).
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (109) · `pnpm build` ✅ · Chrome real 37/37 · JS inicial ≈ 197,9 kB gzip · mutaciones: un import profundo desde `app/` falla el lint y un componente de cliente que importa `Card` falla `client-bundle.test`.
+- **Pendiente / riesgos:** el 404 de prefetch de `/es/contact` sigue hasta la fase 6; las ADR 0008/0009 y las entradas antiguas de la bitácora conservan las rutas anteriores (son históricas); la navegación depende de `HAS_PROJECTS` exportado por `@/modules/home`.
+- **Commit:** `<hash>` (se completa después del commit)
+
 ## 2026-12-01 · Fase 4: efectos interactivos (paquete B)
 
 - **Qué se hizo:** terminal del Hero que escribe sola (solo CSS), cuadrícula y foco de luz, fragmentos de código que siguen al cursor (canvas, motor puro probado), tarjetas con foco, botón con destello y magnético, revelado al hacer scroll en todas las secciones. Todo con movimiento reducido y solo-ratón para los efectos de cursor.

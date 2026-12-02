@@ -33,6 +33,7 @@ Cada una se carga solo cuando se lee o edita un archivo que encaja con su `paths
 | `seguridad.md` | rutas, aplicación, infraestructura | Secretos, Server Action, correos, cabeceras |
 | `testing.md` | pruebas | Qué probar, dobles, bugs |
 | `idiomas-y-contenido.md` | `messages/`, `content/`, `i18n/` | Claves es/en, códigos de error |
+| `modularidad.md` | `src/**` | Un componente por carpeta, `index.ts` como API pública, sin carpetas vacías, qué skill usar al construir |
 | `animaciones-y-efectos.md` | presentación, estilos, `components.json` | Motores, destino de componentes copiados, rendimiento, iconos, licencias. **Prevalece sobre las skills de terceros** |
 
 ## Skills (`.claude/skills/`)
@@ -41,6 +42,7 @@ Cada una se carga solo cuando se lee o edita un archivo que encaja con su `paths
 | --- | --- |
 | `/verificar` | `lint` + `typecheck` + `test` + `build`, y resumen. Solo manual |
 | `/bitacora <título>` | Añade la entrada a `BITACORA.md`. Solo manual |
+| `nuevo-modulo` | Crear un módulo (capas necesarias, carpeta por componente, `index.ts` público) |
 | `nueva-seccion` | Crear una sección de la landing (componente, textos es/en, datos, ancla) |
 | `nuevo-componente-ui` | Crear un componente compartido accesible, con tokens y ambos temas |
 | `nuevo-adr` | Registrar una decisión en `docs/06-decisiones/` |

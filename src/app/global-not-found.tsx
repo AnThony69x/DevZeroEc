@@ -4,9 +4,9 @@ import Link from "next/link";
 import { createTranslator } from "next-intl";
 import en from "../../messages/en.json";
 import es from "../../messages/es.json";
-import { Container } from "@/shared/presentation/components/layout/container";
-import { buttonStyles } from "@/shared/presentation/components/ui/button";
-import { ThemeProvider } from "@/shared/presentation/providers/theme-provider";
+import { Container } from "@/shared/components/layout/container";
+import { buttonStyles } from "@/shared/components/ui/button";
+import { ThemeProvider } from "@/shared/providers/theme-provider";
 import "./globals.css";
 
 // 404 para URL sin idioma o desconocidas. Se sirve fuera de [locale], así que no conoce el idioma
