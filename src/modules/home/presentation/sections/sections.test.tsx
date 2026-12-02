@@ -173,13 +173,10 @@ describe("landing", () => {
     expect(PROJECTS.every((project) => project.kind === "own")).toBe(true);
   });
 
-  it("la maqueta del Hero es decorativa y no entra en el árbol de accesibilidad", () => {
-    const { container } = renderLanding("es");
-    const hero = container.querySelector(
-      "section[aria-labelledby=hero-title]",
-    )!;
-    for (const icon of hero.querySelectorAll(".rise svg")) {
-      expect(icon.closest("[aria-hidden=true]")).not.toBeNull();
-    }
+  it("la maqueta del Hero es un grupo con nombre y avisa de que es una demostración", () => {
+    renderLanding("es");
+    expect(
+      screen.getByRole("group", { name: es.Hero.demo.label }),
+    ).toHaveTextContent(es.Hero.demo.caption);
   });
 });

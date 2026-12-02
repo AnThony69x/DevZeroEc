@@ -35,7 +35,7 @@
   bottom: 0.2rem;
   left: 0.75rem;
   height: 1px;
-  background: var(--accent);
+  background: var(--primary);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s ease;
@@ -72,16 +72,12 @@ header details[open]::details-content,
 
 /* ── Foco de luz del Hero ──────────────────────────────────────────────────── */
 .hero-glow {
-  --glow: 10%;
   background: radial-gradient(
-    ellipse 70% 55% at 50% 0%,
-    color-mix(in oklab, var(--accent) var(--glow), transparent),
+    ellipse 70% 60% at 50% 0%,
+    var(--glow),
     transparent 70%
   );
   animation: glow-in 1.6s ease-out 0.2s both;
-}
-.dark .hero-glow {
-  --glow: 16%;
 }
 @keyframes glow-in {
   from {
@@ -182,6 +178,20 @@ header details[open]::details-content,
   }
 }
 
+/* ── Maqueta del Hero: sus piezas esperan a la entrada solo si habrá JavaScript y movimiento.
+ * Si el script no llegara, aparecen solas a los 4 s. ─────────────────────── */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-entrance="pending"] [data-part] {
+    opacity: 0;
+    animation: demo-fallback 0s linear 4s forwards;
+  }
+}
+@keyframes demo-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
 /* ── Movimiento reducido: todo estático y visible ───────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .navbar-scroll {
@@ -189,6 +199,9 @@ header details[open]::details-content,
   }
 
   .nav-in > li {
+    animation: none;
+  }
+  [data-entrance="pending"] [data-part] {
     animation: none;
   }
   .field-control[aria-invalid="true"],

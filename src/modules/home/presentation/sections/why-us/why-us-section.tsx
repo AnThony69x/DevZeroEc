@@ -39,7 +39,7 @@ export function WhyUsSection() {
           return (
             <li key={id}>
               <Card className="h-full">
-                <span data-motion="draw" className="text-accent block w-fit">
+                <span data-motion="draw" className="text-primary block w-fit">
                   <Icon aria-hidden className="size-6" />
                 </span>
                 <h3 className="font-display text-foreground mt-4 text-lg font-semibold">

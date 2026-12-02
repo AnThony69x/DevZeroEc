@@ -3,7 +3,6 @@ import {
   createAnimatable,
   createDrawable,
   createScope,
-  createTimeline,
   onScroll,
   spring,
   stagger,
@@ -86,30 +85,8 @@ function drawnIcons(root: ParentNode, cleanups: (() => void)[]) {
   });
 }
 
-/** Maqueta del Hero: barras con vida, teléfono flotando y profundidad al desplazarse. */
+/** Profundidad al desplazarse y línea del proceso. */
 function ambient(root: ParentNode) {
-  for (const chart of select(root, "bars")) {
-    animate(Array.from(chart.children) as HTMLElement[], {
-      scaleY: () => utils.random(62, 100) / 100,
-      duration: 1800,
-      delay: stagger(90),
-      loop: true,
-      alternate: true,
-      ease: "inOutSine",
-      // Solo corre mientras la gráfica está en pantalla.
-      autoplay: onScroll({ target: chart, sync: "play pause resume pause" }),
-    });
-  }
-  for (const phone of select(root, "float")) {
-    animate(phone, {
-      translateY: [-6, 8],
-      duration: 3200,
-      loop: true,
-      alternate: true,
-      ease: "inOutSine",
-      autoplay: onScroll({ target: phone, sync: "play pause resume pause" }),
-    });
-  }
   for (const layer of select(root, "parallax")) {
     animate(layer, {
       translateY: [6, -6],
@@ -146,30 +123,6 @@ function ambient(root: ParentNode) {
         sync: 0.8,
       }),
     });
-  }
-}
-
-/** Historia de la maqueta del Hero: entra un pedido, se marca y llega el aviso al teléfono. Sin datos. */
-function story(root: ParentNode) {
-  for (const stage of select(root, "story")) {
-    const part = (name: string) =>
-      Array.from(stage.querySelectorAll<HTMLElement>(`[data-story="${name}"]`));
-    createTimeline({
-      loop: true,
-      loopDelay: 1400,
-      defaults: { duration: 500, ease: "outExpo" },
-      autoplay: onScroll({ target: stage, sync: "play pause resume pause" }),
-    })
-      .add(part("order"), { opacity: [0, 1], translateX: ["-100%", "0%"] }, 600)
-      .add(part("status"), { scale: [1, 1.35, 1], duration: 600 })
-      .add(part("toast"), { opacity: [0, 1], translateY: [-16, 0] }, "+=150")
-      .add(
-        part("bell"),
-        { rotate: [0, -20, 16, -8, 0], duration: 700 },
-        "<<+=200",
-      )
-      .add(part("toast"), { opacity: 0, translateY: -10 }, "+=1800")
-      .add(part("order"), { opacity: 0 }, "<<");
   }
 }
 
@@ -313,7 +266,6 @@ export function startMotion(
   const scope = createScope({ root }).add(() => {
     if (navigated) pageEnter(root);
     entrances(root, cleanups);
-    story(root);
     slidingIndicator(root, cleanups);
     drawnIcons(root, cleanups);
     ambient(root);

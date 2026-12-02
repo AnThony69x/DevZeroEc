@@ -1,5 +1,7 @@
 # Temas: claro y oscuro
 
+> **Nombres vigentes (ADR-0017):** donde este documento diga `accent` como color principal, hoy es `primary`; `accent` es solo decorativo.
+
 Decisión: [ADR-0004](../06-decisiones/0004-temas-con-tokens-semanticos.md).
 
 ## Comportamiento

@@ -38,7 +38,7 @@ export function ThemeToggle() {
           aria-label={t(value)}
           title={t(value)}
           onClick={() => setTheme(value)}
-          className="text-muted hover:text-foreground aria-pressed:bg-elevated aria-pressed:text-accent flex size-9 items-center justify-center rounded-[5px] transition-colors max-sm:size-8"
+          className="text-muted hover:text-foreground aria-pressed:bg-elevated aria-pressed:text-primary flex size-9 items-center justify-center rounded-[5px] transition-colors max-sm:size-8"
         >
           <Icon aria-hidden className="size-4" />
         </button>

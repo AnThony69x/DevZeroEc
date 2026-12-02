@@ -22,11 +22,11 @@ export function ServiceCard({
   tags,
 }: ServiceCardProps) {
   return (
-    <SpotlightCard className="hover:border-accent/50 h-full transition-colors">
+    <SpotlightCard className="hover:border-primary/50 h-full transition-colors">
       <div className="flex items-center justify-between">
         <span
           data-motion="draw"
-          className="bg-elevated text-accent flex size-11 items-center justify-center rounded-lg"
+          className="bg-elevated text-primary flex size-11 items-center justify-center rounded-lg"
         >
           <Icon aria-hidden className="size-5" />
         </span>
@@ -41,11 +41,11 @@ export function ServiceCard({
         {title}
         <ArrowUpRight
           aria-hidden
-          className="text-muted group-hover:text-accent size-5 shrink-0 transition-[color,translate] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+          className="text-muted group-hover:text-primary size-5 shrink-0 transition-[color,translate] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
         />
       </h3>
       <p className="text-muted mt-2">{summary}</p>
-      <p className="text-accent mt-4 font-mono text-xs">{tags}</p>
+      <p className="text-primary mt-4 font-mono text-xs">{tags}</p>
     </SpotlightCard>
   );
 }

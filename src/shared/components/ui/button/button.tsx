@@ -2,8 +2,9 @@ import type { ComponentProps } from "react";
 import { cx } from "@/shared/lib/cx";
 
 const VARIANTS = {
-  primary: "bg-accent text-accent-foreground hover:bg-accent/90",
-  outline: "border border-border text-foreground hover:bg-elevated",
+  primary: "bg-primary text-on-primary hover:bg-primary-hover",
+  outline:
+    "border border-border text-foreground hover:border-primary hover:bg-elevated",
   ghost: "text-foreground hover:bg-elevated",
 } as const;
 

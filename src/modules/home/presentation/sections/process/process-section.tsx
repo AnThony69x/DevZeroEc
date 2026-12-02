@@ -18,7 +18,7 @@ export function ProcessSection() {
       <div aria-hidden className="bg-border mt-12 h-px w-full overflow-hidden">
         <span
           data-motion="line"
-          className="bg-accent block h-full w-full origin-left"
+          className="bg-primary block h-full w-full origin-left"
         />
       </div>
       <ol
@@ -29,11 +29,11 @@ export function ProcessSection() {
           <li
             key={id}
             data-step
-            className="group border-border data-reached:border-accent border-t pt-6 transition-colors motion-reduce:transition-none"
+            className="group border-border data-reached:border-primary border-t pt-6 transition-colors motion-reduce:transition-none"
           >
             <span
               aria-hidden
-              className="text-accent group-data-reached:bg-accent group-data-reached:text-accent-foreground inline-block rounded px-2 py-0.5 font-mono text-sm tracking-widest transition-colors motion-reduce:transition-none"
+              className="text-primary group-data-reached:bg-primary group-data-reached:text-on-primary inline-block rounded px-2 py-0.5 font-mono text-sm tracking-widest transition-colors motion-reduce:transition-none"
             >
               {String(index + 1).padStart(2, "0")}
             </span>

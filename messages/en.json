@@ -42,7 +42,99 @@
     },
     "primary": "Start a project",
     "secondary": "See services",
-    "disciplines": "Design · Development · Innovation"
+    "disciplines": "Design · Development · Innovation",
+    "demo": {
+      "label": "Interactive demo of a dashboard and an app",
+      "caption": "Interactive demo with made-up data",
+      "sidebar": "Demo views",
+      "chart": "Sample chart",
+      "bar": "Bar {index}: {value}",
+      "list": "Sample list",
+      "phone": "Demo phone",
+      "notifications": "Notifications",
+      "notify": "New notification",
+      "notes": {
+        "order": {
+          "title": "New order",
+          "text": "Ready to review"
+        },
+        "deploy": {
+          "title": "Deploy finished",
+          "text": "Version published"
+        },
+        "message": {
+          "title": "New message",
+          "text": "You have a question"
+        }
+      },
+      "views": {
+        "overview": {
+          "name": "Overview",
+          "cards": {
+            "a": "Orders",
+            "b": "Customers",
+            "c": "Pending"
+          },
+          "rows": {
+            "a": "Online store",
+            "b": "Booking app",
+            "c": "Internal panel"
+          }
+        },
+        "analytics": {
+          "name": "Analytics",
+          "cards": {
+            "a": "Visits",
+            "b": "Conversion",
+            "c": "Errors"
+          },
+          "rows": {
+            "a": "Home page",
+            "b": "Catalogue",
+            "c": "Checkout"
+          }
+        },
+        "projects": {
+          "name": "Projects",
+          "cards": {
+            "a": "Active",
+            "b": "In review",
+            "c": "Delivered"
+          },
+          "rows": {
+            "a": "Design",
+            "b": "Development",
+            "c": "Testing"
+          }
+        },
+        "mobile": {
+          "name": "Mobile",
+          "cards": {
+            "a": "Installs",
+            "b": "Sessions",
+            "c": "Reports"
+          },
+          "rows": {
+            "a": "Android",
+            "b": "iOS",
+            "c": "Notifications"
+          }
+        },
+        "settings": {
+          "name": "Settings",
+          "cards": {
+            "a": "Users",
+            "b": "Roles",
+            "c": "Integrations"
+          },
+          "rows": {
+            "a": "Security",
+            "b": "Backups",
+            "c": "Languages"
+          }
+        }
+      }
+    }
   },
   "About": {
     "title": "More than building software, we create solutions with purpose.",

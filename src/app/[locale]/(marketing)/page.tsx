@@ -1,3 +1,4 @@
+import { PageMotion } from "@/shared/components/animations/page-motion";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -31,6 +32,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <WhyUsSection />
       <FaqSection />
       <CtaSection />
+      <PageMotion />
     </>
   );
 }

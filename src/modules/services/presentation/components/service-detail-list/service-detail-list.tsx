@@ -25,7 +25,7 @@ export function ServiceDetailList() {
           >
             <Card className="grid gap-8 lg:grid-cols-2">
               <div>
-                <Icon aria-hidden className="text-accent size-7" />
+                <Icon aria-hidden className="text-primary size-7" />
                 <h2
                   id={`${slug}-title`}
                   className="font-display text-foreground mt-4 text-2xl font-semibold"
@@ -40,7 +40,7 @@ export function ServiceDetailList() {
                     <li key={point} className="text-foreground flex gap-3">
                       <Check
                         aria-hidden
-                        className="text-accent mt-1 size-4 shrink-0"
+                        className="text-primary mt-1 size-4 shrink-0"
                       />
                       {t(`items.${slug}.points.${point}`)}
                     </li>

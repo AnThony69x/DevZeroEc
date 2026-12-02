@@ -1,18 +1,21 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { usePathname } from "@/i18n/navigation";
+
+// Última página animada: distingue la primera carga de una navegación (cada página monta su propio PageMotion).
+let lastPath: string | undefined;
 
 /**
  * Motor de movimiento de la página (Anime.js, ADR-0016). Las secciones siguen siendo Server Components:
  * solo declaran `data-motion="…"` y este componente hoja anima.
  *
- * Anime.js se descarga después de montar (no pesa en la ruta crítica) y no se descarga si se pidió
- * movimiento reducido. Sin JavaScript, todo el contenido es visible.
+ * Va al FINAL de cada página, no en el layout: así su efecto corre cuando React ya hidrató el contenido.
+ * Desde el layout escribía estilos antes de la hidratación y React avisaba de que el HTML no coincidía.
+ * Anime.js se descarga después de montar y no se descarga con movimiento reducido.
  */
 export function PageMotion() {
   const pathname = usePathname();
-  const previous = useRef(pathname);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -21,8 +24,8 @@ export function PageMotion() {
     let stop: (() => void) | undefined;
     import("./motion-runtime").then(({ startMotion }) => {
       if (cancelled) return;
-      const navigated = previous.current !== pathname;
-      previous.current = pathname;
+      const navigated = lastPath !== undefined && lastPath !== pathname;
+      lastPath = pathname;
       stop = startMotion(document.body, { navigated });
     });
     return () => {

@@ -32,7 +32,7 @@ export function AboutSection() {
               <Card className="h-full">
                 <span
                   data-motion="draw"
-                  className="bg-elevated text-accent flex size-11 items-center justify-center rounded-lg"
+                  className="bg-elevated text-primary flex size-11 items-center justify-center rounded-lg"
                 >
                   <Icon aria-hidden className="size-5" />
                 </span>

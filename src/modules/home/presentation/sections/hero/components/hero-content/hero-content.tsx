@@ -7,7 +7,7 @@ export function HeroContent() {
   return (
     <>
       <p className="rise border-border bg-surface text-muted inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium tracking-widest uppercase">
-        <span aria-hidden className="bg-accent size-1.5 rounded-full" />
+        <span aria-hidden className="bg-primary size-1.5 rounded-full" />
         {t("eyebrow")}
       </p>
       <h1
@@ -15,7 +15,7 @@ export function HeroContent() {
         className="font-display text-foreground mx-auto mt-6 max-w-4xl text-4xl font-semibold tracking-tighter text-balance sm:text-6xl lg:text-7xl"
       >
         {t.rich("title", {
-          accent: (chunks) => <span className="text-accent">{chunks}</span>,
+          accent: (chunks) => <span className="text-primary">{chunks}</span>,
         })}
       </h1>
       <p className="text-muted mx-auto mt-6 max-w-2xl text-lg text-pretty">

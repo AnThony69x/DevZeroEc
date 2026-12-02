@@ -21,7 +21,7 @@ export function TechnologyList({
       {items.map((name) => (
         <li
           key={name}
-          className="border-border bg-surface text-foreground hover:border-accent hover:text-accent rounded-md border px-3 py-1.5 font-mono text-sm transition-[color,border-color,translate] hover:-translate-y-0.5 motion-reduce:transform-none"
+          className="border-border bg-surface text-foreground hover:border-primary hover:text-primary rounded-md border px-3 py-1.5 font-mono text-sm transition-[color,border-color,translate] hover:-translate-y-0.5 motion-reduce:transform-none"
         >
           {name}
         </li>

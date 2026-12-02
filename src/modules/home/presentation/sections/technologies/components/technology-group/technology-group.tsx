@@ -42,7 +42,7 @@ export function TechnologyGroup({
       <div className="flex items-start gap-4">
         <span
           data-motion="draw"
-          className="bg-elevated text-accent flex size-10 shrink-0 items-center justify-center rounded-lg"
+          className="bg-elevated text-primary flex size-10 shrink-0 items-center justify-center rounded-lg"
         >
           <Icon aria-hidden className="size-5" />
         </span>

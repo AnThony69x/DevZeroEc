@@ -36,3 +36,4 @@ Cada decisión importante se escribe aquí en pocas líneas, **para que nadie (p
 | [0014](0014-rediseno-estudio-de-software.md) | Rediseño visual: estudio de software, oscuro y minimalista | Aceptada |
 | [0015](0015-anime-js.md) | Anime.js como motor de animación, con CSS primero | Aceptada |
 | [0016](0016-capa-de-movimiento-con-anime.md) | Capa de movimiento de la landing con Anime.js | Aceptada |
+| [0017](0017-paleta-primary-y-demo-interactiva.md) | Paleta con `primary`/`accent` y maqueta interactiva en el Hero | Aceptada |

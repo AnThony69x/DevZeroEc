@@ -25,7 +25,7 @@ export function PrivacyContent() {
           >
             <TriangleAlert
               aria-hidden
-              className="text-accent size-5 shrink-0"
+              className="text-primary size-5 shrink-0"
             />
             {t("draft")}
           </p>
@@ -46,7 +46,7 @@ export function PrivacyContent() {
           ))}
           <Link
             href="/contact"
-            className="text-accent mt-10 inline-block underline underline-offset-4"
+            className="text-primary mt-10 inline-block underline underline-offset-4"
           >
             {t("contact")}
           </Link>

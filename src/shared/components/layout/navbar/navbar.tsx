@@ -40,7 +40,7 @@ export function Navbar({
         >
           <span
             aria-hidden
-            className="bg-accent size-2.5 rounded-[3px] max-sm:hidden"
+            className="bg-primary size-2.5 rounded-[3px] max-sm:hidden"
           />
           {brand}
         </Link>
@@ -57,7 +57,7 @@ export function Navbar({
           <span
             aria-hidden
             data-motion="indicator"
-            className="bg-accent pointer-events-none absolute bottom-0.5 left-0 h-px w-px origin-left opacity-0"
+            className="bg-primary pointer-events-none absolute bottom-0.5 left-0 h-px w-px origin-left opacity-0"
           />
         </nav>
 
@@ -65,7 +65,11 @@ export function Navbar({
           {actions}
           <Link
             href={cta.href}
-            className={buttonStyles({ size: "sm", className: "max-sm:hidden" })}
+            className={buttonStyles({
+              variant: "outline",
+              size: "sm",
+              className: "max-sm:hidden",
+            })}
           >
             <span className="xl:hidden">{cta.shortLabel}</span>
             <span className="hidden xl:inline">{cta.label}</span>
@@ -85,7 +89,7 @@ export function Navbar({
             >
               <ul className="flex flex-col">
                 <li className="sm:hidden">
-                  <NavLink href={cta.href} className="text-accent block">
+                  <NavLink href={cta.href} className="text-primary block">
                     {cta.label}
                   </NavLink>
                 </li>

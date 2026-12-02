@@ -54,7 +54,7 @@ export function ContactForm({ action, locale, services }: ContactFormProps) {
       >
         <CircleCheck
           aria-hidden
-          className="draw-check text-accent mb-4 size-12"
+          className="draw-check text-primary mb-4 size-12"
         />
         <h2 className="font-display text-foreground text-2xl font-semibold">
           {t("success.title")}

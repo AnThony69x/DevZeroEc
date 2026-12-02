@@ -13,13 +13,13 @@ export function CtaSection() {
     <Section id="contact">
       <div
         data-motion="stagger"
-        className="border-accent/30 bg-surface relative isolate overflow-hidden rounded-3xl border px-6 py-20 text-center sm:px-12"
+        className="border-primary/30 bg-surface relative isolate overflow-hidden rounded-3xl border px-6 py-20 text-center sm:px-12"
       >
         <div
           aria-hidden
           className="hero-glow pointer-events-none absolute inset-0 -z-10"
         />
-        <p className="text-accent font-mono text-xs tracking-widest uppercase">
+        <p className="text-primary font-mono text-xs tracking-widest uppercase">
           {t("eyebrow")}
         </p>
         <h2
@@ -32,7 +32,7 @@ export function CtaSection() {
         <Magnetic className="mt-8">
           <Link
             href="/contact"
-            className={buttonStyles({ size: "lg", shimmer: true })}
+            className={buttonStyles({ size: "lg", variant: "outline" })}
           >
             {t("button")}
             <ArrowRight aria-hidden className="size-4" />
@@ -45,7 +45,7 @@ export function CtaSection() {
               <li key={id}>
                 <a
                   href={href}
-                  className="text-accent underline underline-offset-4"
+                  className="text-primary underline underline-offset-4"
                 >
                   {t(`channels.${id}`)}
                 </a>

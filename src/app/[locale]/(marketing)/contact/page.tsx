@@ -1,3 +1,4 @@
+import { PageMotion } from "@/shared/components/animations/page-motion";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -48,6 +49,7 @@ export default async function ContactPage({
           />
         </div>
       </Container>
+      <PageMotion />
     </>
   );
 }

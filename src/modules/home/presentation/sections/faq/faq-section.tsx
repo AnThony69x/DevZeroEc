@@ -19,7 +19,7 @@ export function FaqSection() {
           />
           <Link
             href="/contact"
-            className="text-accent mt-6 inline-flex items-center gap-2 font-medium underline-offset-4 hover:underline"
+            className="text-primary mt-6 inline-flex items-center gap-2 font-medium underline-offset-4 hover:underline"
           >
             {t("more")}
             <ArrowRight aria-hidden className="size-4" />
@@ -30,13 +30,13 @@ export function FaqSection() {
           {FAQ_IDS.map((id) => (
             <details
               key={id}
-              className="faq-item group border-border bg-surface open:border-accent/40 hover:border-accent/40 rounded-xl border transition-colors"
+              className="faq-item group border-border bg-surface open:border-primary/40 hover:border-primary/40 rounded-xl border transition-colors"
             >
               <summary className="text-foreground flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-medium [&::-webkit-details-marker]:hidden">
                 {t(`items.${id}.question`)}
                 <ChevronDown
                   aria-hidden
-                  className="text-accent size-5 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                  className="text-primary size-5 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
                 />
               </summary>
               <p className="text-muted px-5 pb-5">{t(`items.${id}.answer`)}</p>

@@ -21,7 +21,7 @@ export function ProjectCard(props: ProjectCardProps) {
   return (
     <Card
       data-motion="tilt"
-      className="group hover:border-accent/40 grid gap-8 overflow-hidden transition-colors lg:grid-cols-5 lg:items-center"
+      className="group hover:border-primary/40 grid gap-8 overflow-hidden transition-colors lg:grid-cols-5 lg:items-center"
     >
       <div className="border-border bg-elevated overflow-hidden rounded-lg border lg:col-span-3">
         <div data-motion="parallax" className="scale-[1.04]">
@@ -40,7 +40,7 @@ export function ProjectCard(props: ProjectCardProps) {
           <p className="text-muted font-mono text-xs tracking-widest uppercase">
             {props.category}
           </p>
-          <p className="border-accent text-accent rounded-full border px-3 py-1 text-xs">
+          <p className="border-primary text-primary rounded-full border px-3 py-1 text-xs">
             {props.kind}
           </p>
         </div>
@@ -62,7 +62,7 @@ export function ProjectCard(props: ProjectCardProps) {
         {props.link && (
           <a
             href={props.link.href}
-            className="text-accent mt-6 inline-flex items-center gap-1 text-sm underline underline-offset-4"
+            className="text-primary mt-6 inline-flex items-center gap-1 text-sm underline underline-offset-4"
           >
             {props.link.label}
             <ArrowUpRight aria-hidden className="size-4" />

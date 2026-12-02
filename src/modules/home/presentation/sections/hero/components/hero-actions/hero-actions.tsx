@@ -29,7 +29,7 @@ export function HeroActions() {
       <ul className="rise text-muted mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm [--delay:240ms]">
         {HIGHLIGHTS.map((id) => (
           <li key={id} className="flex items-center gap-2">
-            <span aria-hidden className="bg-accent size-1 rounded-full" />
+            <span aria-hidden className="bg-primary size-1 rounded-full" />
             {t(`highlights.${id}`)}
           </li>
         ))}

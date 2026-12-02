@@ -19,6 +19,15 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-02 · Colores nuevos, maqueta interactiva y corrección del «1 Issue»
+
+- **Qué se hizo:** (1) error de hidratación: `PageMotion` escribía estilos desde el layout antes de que React hidratara la página; ahora va al final de cada página. (2) paleta nueva en claro y oscuro; `accent` principal → `primary`; botones de barra y cierre con borde; degradado del Hero con `glow`. (3) maqueta del Hero interactiva: entrada al desplazarse, vistas desde la barra lateral, gráfico con resalte y valor, lista con indicador, teléfono con avisos, inclinación con puntero fino; datos de demostración aparte y textos es/en. Además se borró la rama `feature/contacto`.
+- **Archivos / módulos:** `styles/{tokens,animations}.css` y pruebas, 24 archivos por el cambio de nombre, `hero/components/{hero-visual,demo-sidebar,demo-chart,demo-list,demo-phone}`, `page-motion/`, páginas, `opengraph-image`, `messages/*`, ADR-0017 y documentación.
+- **Decisiones:** [ADR-0017](docs/06-decisiones/0017-paleta-primary-y-demo-interactiva.md). El envío del formulario sigue relleno. La «historia», las barras en bucle y el teléfono flotante anteriores se sustituyen.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · contraste AA por prueba en ambos temas · `next dev`: 6 rutas sin errores de consola ni aviso en el overlay · Chrome con `next start`: interacciones con ratón, teclado y toque, claro/oscuro, es/en, 360 px y movimiento reducido, sin errores · el teléfono tapaba valores de la lista y se recolocó (comprobado a 360/768/1024/1280/1440).
+- **Pendiente / riesgos:** sin Firefox, Safari ni teléfono real; no se repitió Lighthouse tras estos cambios; JS inicial 207,9 kB (margen de 7 kB).
+- **Commit:** `<hash>` (pendiente de permiso)
+
 ## 2026-12-02 · Mejoras de animación y primera medición con Lighthouse
 
 - **Qué se hizo:** historia en la maqueta del Hero (entra un pedido, se marca y llega un aviso al teléfono); las etapas del proceso se encienden cuando la línea las alcanza; fundido corto al cambiar de página; subrayado de la barra que se desliza; en contacto, sacudida del campo con error y confirmación que se dibuja.

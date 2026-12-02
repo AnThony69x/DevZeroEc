@@ -42,7 +42,99 @@
     },
     "primary": "Iniciar un proyecto",
     "secondary": "Ver servicios",
-    "disciplines": "Design · Development · Innovation"
+    "disciplines": "Design · Development · Innovation",
+    "demo": {
+      "label": "Demostración interactiva de un panel y una app",
+      "caption": "Demostración interactiva con datos ficticios",
+      "sidebar": "Vistas de la demostración",
+      "chart": "Gráfico de ejemplo",
+      "bar": "Barra {index}: {value}",
+      "list": "Lista de ejemplo",
+      "phone": "Teléfono de demostración",
+      "notifications": "Notificaciones",
+      "notify": "Nueva notificación",
+      "notes": {
+        "order": {
+          "title": "Nuevo pedido",
+          "text": "Listo para revisar"
+        },
+        "deploy": {
+          "title": "Despliegue listo",
+          "text": "Versión publicada"
+        },
+        "message": {
+          "title": "Mensaje nuevo",
+          "text": "Tienes una consulta"
+        }
+      },
+      "views": {
+        "overview": {
+          "name": "Resumen",
+          "cards": {
+            "a": "Pedidos",
+            "b": "Clientes",
+            "c": "Pendientes"
+          },
+          "rows": {
+            "a": "Tienda en línea",
+            "b": "App de reservas",
+            "c": "Panel interno"
+          }
+        },
+        "analytics": {
+          "name": "Analítica",
+          "cards": {
+            "a": "Visitas",
+            "b": "Conversión",
+            "c": "Errores"
+          },
+          "rows": {
+            "a": "Página de inicio",
+            "b": "Catálogo",
+            "c": "Pago"
+          }
+        },
+        "projects": {
+          "name": "Proyectos",
+          "cards": {
+            "a": "Activos",
+            "b": "En revisión",
+            "c": "Entregados"
+          },
+          "rows": {
+            "a": "Diseño",
+            "b": "Desarrollo",
+            "c": "Pruebas"
+          }
+        },
+        "mobile": {
+          "name": "Móvil",
+          "cards": {
+            "a": "Instalaciones",
+            "b": "Sesiones",
+            "c": "Reportes"
+          },
+          "rows": {
+            "a": "Android",
+            "b": "iOS",
+            "c": "Notificaciones"
+          }
+        },
+        "settings": {
+          "name": "Ajustes",
+          "cards": {
+            "a": "Usuarios",
+            "b": "Roles",
+            "c": "Integraciones"
+          },
+          "rows": {
+            "a": "Seguridad",
+            "b": "Copias de respaldo",
+            "c": "Idiomas"
+          }
+        }
+      }
+    }
   },
   "About": {
     "title": "Más que desarrollar software, creamos soluciones con propósito.",
