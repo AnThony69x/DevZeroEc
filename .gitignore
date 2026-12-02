@@ -42,3 +42,6 @@ next-env.d.ts
 
 # example env file must be versioned
 !.env.example
+
+# Claude Code: configuración local de cada persona
+.claude/settings.local.json

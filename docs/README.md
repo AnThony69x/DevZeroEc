@@ -24,6 +24,7 @@ docs/
 │   ├── calidad.md
 │   ├── testing.md
 │   ├── ci-y-despliegue.md
+│   ├── claude-code.md
 │   └── setup.md
 ├── 05-modulos/         un documento por módulo de src/modules/
 │   ├── README.md

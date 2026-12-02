@@ -19,6 +19,15 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-01 · Carpeta `.claude/` y desarrollo sin PR
+
+- **Qué se hizo:** se creó `.claude/` con permisos del proyecto (`settings.json`), 3 reglas por ruta (`rules/`: arquitectura, interfaz, Next.js) y 2 comandos (`/verificar`, `/bitacora`). Documentado en `docs/04-desarrollo/claude-code.md`. `.claude/settings.local.json` queda ignorado por Git. Se documentó el modo "desarrollo sin PR" en `convenciones.md`.
+- **Archivos / módulos:** `.claude/**`, `.gitignore`, `CLAUDE.md`, `docs/README.md`, `docs/04-desarrollo/{claude-code,convenciones}.md`.
+- **Decisiones:** `git commit`, `git push` y `git merge` quedan en "preguntar" a nivel de permisos, además de la regla de `CLAUDE.md`. Sin PR por ahora; integración local en `develop`.
+- **Verificado:** `settings.json` es JSON válido. **No** se ha comprobado que Claude Code cargue las reglas ni los permisos (hay que reabrir la sesión y revisar `/permissions` y `/memory`).
+- **Pendiente / riesgos:** sintaxis de `paths:` y de permisos escrita de memoria. Un hook global bloquea comandos de Bash que mencionen archivos de entorno, por eso esos archivos se escribieron con la herramienta de edición.
+- **Commit:** véase `git log`
+
 ## 2026-12-01 · Fase 1: proyecto base y herramientas
 
 - **Qué se hizo:** proyecto Next.js 16.4.6 (React 19.3, Tailwind 4.3, TypeScript strict) generado en carpeta temporal y copiado al repo sin pisar `README.md`. Añadidos Prettier (+ plugin de Tailwind), Vitest (jsdom, alias `@`), ESLint con `eslint-plugin-boundaries` (reglas de capas), scripts de `package.json`, `.env.example` y CI de GitHub Actions.

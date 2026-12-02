@@ -28,6 +28,7 @@ Stack: Next.js (App Router) + TypeScript estricto + Tailwind CSS + next-intl (es
 | | [testing.md](docs/04-desarrollo/testing.md) | Estrategia de pruebas |
 | | [ci-y-despliegue.md](docs/04-desarrollo/ci-y-despliegue.md) | CI, entornos, Vercel |
 | | [setup.md](docs/04-desarrollo/setup.md) | Instalación y variables de entorno |
+| | [claude-code.md](docs/04-desarrollo/claude-code.md) | Qué contiene `.claude/` (permisos, reglas, comandos) |
 | `05-modulos/` | [README.md](docs/05-modulos/README.md) | home y contact |
 | `06-decisiones/` | [README.md](docs/06-decisiones/README.md) | ADR: por qué se decidió cada cosa |
 
