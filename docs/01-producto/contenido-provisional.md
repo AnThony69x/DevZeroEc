@@ -1,20 +1,23 @@
 # Contenido provisional
 
-La fase 3 se construyó con **textos y datos provisionales** para poder ver y validar la estructura. Nada de esto está decidido por DevZeroEc. **No se publica en producción sin revisarlo** (fase 7).
+La fase 3 se construyó con **textos y datos provisionales** para poder ver y validar la estructura. Nada de esto está decidido por DevZeroEc. **No se publica en producción sin revisarlo** (fase 8).
 
 ## Qué es provisional y dónde está
 
-| Pieza | Dónde vive | Qué es provisional | Qué lo desbloquea |
+| Pieza | Dónde vive | Estado | Qué falta confirmar |
 | --- | --- | --- | --- |
-| Lema del Hero | `messages/*.json` → `Hero.title` | Traducido: "We build what's next." (en) y "Construimos lo que viene." (es), igual que `Hero.eyebrow`. Texto provisional | Lema de marca definitivo |
-| Descripción del Hero | `Hero.text` | Es la descripción de `README.md`/metadatos | Revisión |
-| Botones del Hero y CTA | `Hero.primary/secondary`, `Cta.*` | Los textos; ambos llevan a `/contact`, que **no existe hasta la fase 6** | Fase 6 |
-| Quiénes somos | `About.*`, `src/modules/home/data/about/` | Párrafo y tres principios genéricos | Historia, misión y valores reales |
-| **Servicios** | `Services.items.*`, `src/modules/home/data/services/` | **Los 6 servicios son un supuesto razonable de software factory** (web, apps, a medida, integraciones, UI/UX, consultoría) | **Lista real de servicios** |
-| Tecnologías | `Technologies.*`, `src/modules/home/data/technologies/` | **Siete categorías (Frontend, Backend, Bases de datos, Móvil, Cloud y DevOps, IA y datos, Herramientas) con una selección inicial propuesta**: no está confirmado qué dominan o usan de verdad. No mostrar nada que no trabajen; si se quiere, distinguir «dominamos» de «usamos» | Lista real por categoría (y qué se muestra) |
-| Proceso | `Process.steps.*`, `src/modules/home/data/process/` | Cuatro pasos genéricos (descubrimiento, diseño, desarrollo, lanzamiento) | Proceso real de trabajo |
-| Terminal del Hero | `src/modules/home/data/terminal/` | Líneas decorativas | Se animará en la fase 4 |
-| Proyectos | `src/modules/home/data/projects/` | **Vacío a propósito**: la sección no se muestra y su enlace no aparece en la navegación | Proyectos reales |
+| Servicios y stack | `src/content/services/`, `src/modules/home/data/technologies/` | Confirmados por el equipo (los 6 servicios y todas las tecnologías) | Retirar lo que no se pueda entregar |
+| Detalle de servicios | `ServicesPage.items.*` | Puntos redactados a partir de la propuesta | Revisar |
+| Preguntas frecuentes | `Faq.*` | Respuestas redactadas | **Son compromisos**: soporte tras el lanzamiento y trabajo remoto con otras ciudades o países |
+| Proyectos | `src/modules/home/data/projects/` | Solo este sitio, como «Proyecto propio» | Añadir proyectos reales (propios, académicos o experimentales, indicando cuál) |
+| Contacto directo | `CONTACT_CHANNELS` en `src/content/site/` | **Vacío**: no se muestra | WhatsApp, correo y LinkedIn |
+| Privacidad | `Privacy.*` | **Borrador**; plazo de conservación sin definir | Revisión legal |
+| TableOS (destacado) | `data/projects`, `Projects.items.tableos` | Textos resumidos de tableos.lat; captura de su portada | **Confirmar que es proyecto propio** (su web no nombra a DevZeroEc), el stack, y que la captura (muestra un restaurante, un usuario y cifras) puede publicarse |
+| Capturas de proyectos | `public/images/projects/` | Reales: TableOS (portada de tableos.lat) y este sitio en claro y oscuro, en español | Rehacerlas si cambia el diseño. Falta captura móvil real del menú QR de TableOS |
+| Nosotros: razones y bloque de equipo | `About.reasons`, `data/about` | Redacción aprobada por el usuario el 2026-12-02; **equipo omitido** | Para el equipo: foto, nombre, rol y enlaces reales de cada persona |
+| Logo | — | No existe | Logotipo y favicon (claro y oscuro) |
+
+No se publican (no hay datos): cifras, testimonios, clientes, equipo, sectores ni precios.
 
 ## Cómo se sustituye
 

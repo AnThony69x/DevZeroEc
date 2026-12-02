@@ -28,7 +28,7 @@ DevZeroEc/
 │   │   │   ├── layout.tsx           # fuentes, tema, providers, navbar, footer (layout raíz)
 │   │   │   └── (marketing)/
 │   │   │       ├── page.tsx         # landing: compone secciones de modules/home
-│   │   │       └── contact/         # fase 6: page.tsx + actions.ts (Server Action)
+│   │   │       └── contact/         # page.tsx + actions.ts (Server Action)
 │   │   ├── fonts.ts                 # Inter, Space Grotesk y JetBrains Mono (layout y 404 global)
 │   │   ├── [locale]/opengraph-image.tsx   # imagen 1200×630 por idioma
 │   │   ├── global-not-found.tsx     # 404 real y bilingüe (ADR-0010, experimental)
@@ -37,28 +37,30 @@ DevZeroEc/
 │   │   └── sitemap.ts               # fase 5
 │   │
 │   ├── content/                     # solo lo transversal
+│   │   ├── services/                # lista de servicios (home, services y contact)
 │   │   └── site/                    # site.ts (nombre y navegación; navItems(hasProjects)) + site.test.ts + index.ts
 │   │
 │   ├── modules/                     # cada módulo expone un index.ts (modularidad.md, ADR-0012)
+│   │   ├── services/                # detalle de servicios (/services)
+│   │   ├── legal/                   # privacidad (/privacy)
 │   │   ├── home/
 │   │   │   ├── presentation/sections/<sección>/    # hero, about, services, technologies, projects, process, cta
 │   │   │   │   ├── <x>-section.tsx · index.ts
 │   │   │   │   └── components/<pieza>/<pieza>.tsx · <pieza>.test.tsx · index.ts
 │   │   │   ├── data/                # estructura no traducible de la landing + data.test.ts
-│   │   │   │   └── about/ process/ projects/ services/ technologies/ terminal/   # cada una: <x>.ts + index.ts; más index.ts
+│   │   │   │   └── about/ faq/ process/ projects/ technologies/ why-us/   # cada una: <x>.ts + index.ts; más index.ts
 │   │   │   └── index.ts             # API pública: secciones y HAS_PROJECTS
-│   │   └── contact/                 # fase 6
+│   │   └── contact/                 # fase 6 (hecha)
 │   │       ├── domain/
-│   │       │   ├── entities/contact-message.ts
-│   │       │   └── contracts/contact-message-sender.ts
+│   │       │   ├── entities/contact-message/      (carpeta por pieza, con index.ts)
+│   │       │   └── contracts/contact-message-sender/
 │   │       ├── application/
-│   │       │   ├── dto/send-contact-message.dto.ts
-│   │       │   └── use-cases/send-contact-message.use-case.ts
+│   │       │   ├── dto/send-contact-message/
+│   │       │   └── use-cases/send-contact-message/
 │   │       ├── infrastructure/
-│   │       │   └── services/resend-contact-message-sender.ts
+│   │       │   └── services/resend-contact-message-sender/
 │   │       ├── presentation/
-│   │       │   ├── components/contact-form/
-│   │       │   └── hooks/use-contact-form.ts
+│   │       │   └── components/contact-form/
 │   │       └── index.ts
 │   │
 │   ├── shared/

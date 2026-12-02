@@ -1,10 +1,13 @@
+import { PageMotion } from "@/shared/components/animations/page-motion";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import {
   AboutSection,
+  CtaBand,
   CtaSection,
+  FaqSection,
   HeroSection,
   ProcessSection,
   ProjectsSection,
@@ -21,12 +24,15 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   return (
     <>
       <HeroSection />
-      <AboutSection />
       <ServicesSection />
-      <TechnologiesSection />
       <ProjectsSection />
+      <CtaBand />
       <ProcessSection />
+      <AboutSection />
+      <TechnologiesSection />
+      <FaqSection />
       <CtaSection />
+      <PageMotion />
     </>
   );
 }

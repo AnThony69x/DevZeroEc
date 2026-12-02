@@ -2,8 +2,8 @@
   "Meta": {
     "title": "DevZeroEc",
     "titleTemplate": "%s · DevZeroEc",
-    "description": "We design and build technology solutions that turn ideas into digital products.",
-    "tagline": "We build what's next.",
+    "description": "Software factory in Ecuador: custom software, web and mobile apps, AI, cloud and UI/UX design.",
+    "tagline": "We turn ideas into digital solutions.",
     "ogAlt": "DevZeroEc: software factory"
   },
   "Common": {
@@ -12,7 +12,6 @@
     "menu": "Menu",
     "theme": {
       "label": "Theme",
-      "system": "System",
       "light": "Light",
       "dark": "Dark"
     },
@@ -20,144 +19,353 @@
       "label": "Language",
       "es": "Español",
       "en": "English"
-    }
+    },
+    "backHome": "Back to home"
   },
   "Nav": {
     "about": "About",
     "services": "Services",
     "technologies": "Technologies",
-    "projects": "Projects",
-    "process": "Process",
-    "contact": "Contact"
+    "projects": "Products",
+    "contact": "Contact",
+    "quote": "Let's talk about your project",
+    "quoteShort": "Let's talk"
   },
   "Hero": {
-    "eyebrow": "Software Engineering · Digital Innovation",
-    "title": "We build <accent>what's next.</accent>",
-    "text": "We design and build technology solutions that turn ideas into digital products.",
-    "primary": "Get a quote",
-    "secondary": "See services"
+    "eyebrow": "Software factory · Ecuador",
+    "title": "We turn ideas into <accent>digital solutions.</accent>",
+    "text": "Custom software to grow your business and simplify your processes.",
+    "primary": "Start a project",
+    "secondary": "See products"
   },
   "About": {
-    "title": "About us",
-    "text": "We are a team of software engineers who turn ideas into digital products. We work closely, iteratively and transparently, from the first conversation to going live.",
-    "principles": {
-      "quality": {
-        "title": "Clean code",
-        "text": "Clear architecture and tests, so the product is easy to maintain."
+    "title": "We create solutions with purpose.",
+    "text": "We are a people-centred software factory from Ecuador.",
+    "madeIn": "Made in Ecuador",
+    "pillarsLabel": "What we combine",
+    "pillars": {
+      "engineering": "Engineering",
+      "creativity": "Creativity",
+      "innovation": "Innovation"
+    },
+    "reasons": {
+      "tailored": {
+        "title": "Tailored",
+        "text": "We start from your business's real needs."
       },
-      "delivery": {
-        "title": "Iterative delivery",
-        "text": "Visible progress in short cycles, with your feedback at every step."
+      "quality": {
+        "title": "Quality engineering",
+        "text": "Maintainable code and clear architecture."
       },
       "communication": {
-        "title": "Direct communication",
-        "text": "We speak plainly and often, without unnecessary jargon."
+        "title": "Clear communication",
+        "text": "No jargon: you know what is done and what is left."
       }
-    }
+    },
+    "more": "Learn more"
   },
   "Services": {
-    "title": "Services",
-    "text": "Everything you need to take your idea from screen to production.",
+    "title": "Solutions for your business.",
+    "text": "From a website to a complete system.",
+    "more": "See all services",
     "items": {
       "web": {
         "title": "Web development",
-        "summary": "Fast, accessible and scalable websites and web applications."
+        "summary": "Custom websites, platforms and dashboards.",
+        "tags": "Websites · Web Apps · E-commerce · Dashboards"
       },
       "mobile": {
-        "title": "Mobile apps",
-        "summary": "iOS and Android applications designed around your users."
+        "title": "Mobile development",
+        "summary": "Intuitive apps for Android and iOS.",
+        "tags": "Android · iOS · Cross-platform"
       },
       "custom": {
         "title": "Custom software",
-        "summary": "Internal systems and platforms tailored to your operation."
+        "summary": "Systems that automate your processes.",
+        "tags": "ERP · CRM · Management · Automation"
       },
-      "integrations": {
-        "title": "Integrations and APIs",
-        "summary": "We connect your systems and services so they work together."
+      "ai": {
+        "title": "AI and data",
+        "summary": "AI and data analytics for better decisions.",
+        "tags": "AI Integration · Data Analytics · Machine Learning"
+      },
+      "cloud": {
+        "title": "Cloud and DevOps",
+        "summary": "Deployment, infrastructure and maintenance.",
+        "tags": "Cloud · Docker · CI/CD · Deployment"
       },
       "design": {
         "title": "UI/UX design",
-        "summary": "Clear, attractive interfaces validated with real users."
-      },
-      "consulting": {
-        "title": "Technical consulting",
-        "summary": "Architecture, code review and support for your team."
+        "summary": "Clear, accessible and attractive interfaces.",
+        "tags": "Research · Prototyping · Design Systems"
       }
+    },
+    "preview": {
+      "sales": "Sales",
+      "inventory": "Inventory",
+      "customers": "Customers",
+      "build": "build",
+      "test": "test",
+      "deploy": "deploy"
     }
   },
   "Technologies": {
-    "title": "Our technology stack",
-    "text": "We leverage modern technologies to build scalable, secure, and high-performance digital solutions.",
-    "groups": {
-      "frontend": {
-        "title": "Frontend",
-        "text": "Modern, fast and responsive interfaces."
-      },
-      "backend": {
-        "title": "Backend",
-        "text": "APIs, business logic and scalable services."
-      },
-      "database": {
-        "title": "Databases",
-        "text": "Data storage and management, built for performance."
-      },
-      "mobile": {
-        "title": "Mobile",
-        "text": "Cross-platform apps for iOS and Android."
-      },
-      "cloud": {
-        "title": "Cloud & DevOps",
-        "text": "Deployment, infrastructure and automation."
-      },
-      "ai": {
-        "title": "AI & Data",
-        "text": "Artificial intelligence and data analysis applied to business."
-      },
-      "tools": {
-        "title": "Tools",
-        "text": "Version control, collaboration and design."
-      }
-    }
+    "title": "What we build with"
   },
   "Projects": {
-    "title": "Projects",
-    "text": "A selection of what we have built.",
-    "items": {}
+    "title": "Products and projects.",
+    "text": "What we have built.",
+    "problem": "Problem it solves",
+    "technologies": "Technologies used",
+    "visit": "View project",
+    "kinds": {
+      "own": "Own project",
+      "academic": "Academic project",
+      "experiment": "Experimental",
+      "client": "Client work"
+    },
+    "items": {
+      "tableos": {
+        "category": "Restaurant software",
+        "title": "TableOS",
+        "summary": "QR menu, real-time kitchen, cash register and inventory for restaurants.",
+        "problem": "Handwritten orders that get lost, a kitchen that finds out too late and bills that do not add up.",
+        "imageAlt": "TableOS home page showing the restaurant dashboard",
+        "features": "QR menu · Real-time kitchen · Cash register · Inventory"
+      },
+      "devzeroec": {
+        "category": "Company website",
+        "title": "DevZeroEc website",
+        "summary": "Bilingual website with light and dark themes.",
+        "problem": "Present our services clearly and receive project requests.",
+        "imageAlt": "DevZeroEc website home page"
+      }
+    },
+    "features": "Features"
   },
   "Process": {
-    "title": "How we work",
-    "text": "A clear process, from idea to production.",
+    "title": "From idea to product, step by step.",
+    "text": "This is what happens when you work with us.",
     "steps": {
       "discover": {
         "title": "Discovery",
-        "text": "We understand your business, your users and the goals of the project."
+        "text": "We understand your business and what you need."
       },
       "design": {
         "title": "Design",
-        "text": "We define the solution, the architecture and the user experience."
+        "text": "We define requirements, architecture and experience."
       },
       "build": {
-        "title": "Development",
-        "text": "We build in short cycles, with continuous reviews and testing."
+        "title": "Build and test",
+        "text": "We build and check that everything works."
       },
       "launch": {
         "title": "Launch and support",
-        "text": "We go live, measure and keep improving with you."
+        "text": "We ship and can support you with improvements."
       }
     }
   },
   "Cta": {
-    "title": "Have an idea? Let's make it real.",
-    "text": "Tell us about your project and we will get back to you with a proposal.",
-    "button": "Request a quote"
+    "eyebrow": "Let's build something great",
+    "title": "Have an idea? <accent>Let's make it real.</accent>",
+    "text": "Tell us what you need. We are ready to help you turn your next challenge into a digital solution.",
+    "button": "Start a conversation",
+    "note": "Personal reply · No initial commitment",
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "linkedin": "LinkedIn"
+    },
+    "band": {
+      "text": "Need something like this for your business?",
+      "button": "Let's talk"
+    }
   },
   "Footer": {
     "subtitle": "Software Engineering · Digital Innovation",
-    "rights": "© {year} DevZeroEc. All rights reserved."
+    "rights": "© {year} DevZeroEc. All rights reserved.",
+    "explore": "Explore",
+    "more": "More",
+    "privacy": "Privacy",
+    "description": "A software factory that designs and builds custom digital solutions.",
+    "location": "Ecuador",
+    "services": "Services",
+    "backToTop": "Back to top"
   },
   "NotFound": {
     "title": "Page not found",
     "text": "The page you are looking for does not exist or has been moved.",
     "back": "Back to home"
+  },
+  "Contact": {
+    "metaTitle": "Contact",
+    "metaDescription": "Tell us about your project and we will get back to you with a proposal.",
+    "title": "Tell us about your project",
+    "text": "Fill in the form and we will get back to you with a proposal as soon as possible.",
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "company": "Company",
+      "service": "Project type",
+      "message": "Message"
+    },
+    "optional": "optional",
+    "servicePlaceholder": "Select a project type",
+    "submit": "Send request",
+    "sending": "Sending…",
+    "success": {
+      "title": "Thank you! We received your request",
+      "text": "We will reply to the email you provided once we review the details."
+    },
+    "errors": {
+      "name": {
+        "required": "Enter your name.",
+        "tooShort": "The name must be at least 2 characters long.",
+        "tooLong": "The name is too long (100 characters maximum)."
+      },
+      "email": {
+        "required": "Enter your email.",
+        "invalid": "Enter a valid email, for example name@company.com."
+      },
+      "company": {
+        "tooLong": "The company name is too long (100 characters maximum)."
+      },
+      "service": {
+        "invalid": "Select an option from the list."
+      },
+      "message": {
+        "required": "Tell us about your project.",
+        "tooShort": "The message must be at least 10 characters long.",
+        "tooLong": "The message is too long (2000 characters maximum)."
+      },
+      "form": {
+        "invalid": "Check the data and try again.",
+        "sendFailed": "We could not send your request. Please try again in a few minutes."
+      }
+    }
+  },
+  "Faq": {
+    "title": "Frequently asked questions",
+    "items": {
+      "types": {
+        "question": "What do you build?",
+        "answer": "Web, mobile, custom software, AI and data, cloud and UI/UX design."
+      },
+      "scratch": {
+        "question": "Do you start from scratch?",
+        "answer": "Yes. We help you define the idea before building."
+      },
+      "price": {
+        "question": "How much and how long?",
+        "answer": "It depends on scope and complexity. The proposal states price, stages and estimated timelines."
+      },
+      "support": {
+        "question": "Do you offer support?",
+        "answer": "Yes, we can agree on maintenance and improvements."
+      },
+      "remote": {
+        "question": "Do you work remotely?",
+        "answer": "Yes, we coordinate by video call and messages."
+      }
+    },
+    "text": "Can’t find what you are looking for? Tell us about your case.",
+    "more": "Ask a question"
+  },
+  "ServicesPage": {
+    "metaTitle": "Services",
+    "metaDescription": "Web and mobile development, custom software, AI and data, cloud, DevOps and UI/UX design.",
+    "title": "Services",
+    "text": "What we can build with you.",
+    "quote": "Get a quote",
+    "items": {
+      "web": {
+        "detail": "Websites, digital platforms, dashboards and custom web applications.",
+        "points": {
+          "p1": "Websites and online stores",
+          "p2": "Platforms and dashboards",
+          "p3": "Performance, SEO and responsive design"
+        }
+      },
+      "mobile": {
+        "detail": "Intuitive, functional mobile apps for Android and iOS.",
+        "points": {
+          "p1": "Cross-platform apps",
+          "p2": "Clear, consistent interface",
+          "p3": "Store release preparation"
+        }
+      },
+      "custom": {
+        "detail": "Business systems that automate processes and improve management.",
+        "points": {
+          "p1": "Management systems",
+          "p2": "Process automation",
+          "p3": "Integration with your tools"
+        }
+      },
+      "ai": {
+        "detail": "AI integration, data analysis and smart automation for better decisions.",
+        "points": {
+          "p1": "AI model integration",
+          "p2": "Data analysis and visualisation",
+          "p3": "Smart automation"
+        }
+      },
+      "cloud": {
+        "detail": "Deployment, infrastructure, continuous integration and application maintenance.",
+        "points": {
+          "p1": "Cloud infrastructure",
+          "p2": "Containers and continuous integration",
+          "p3": "Maintenance and monitoring"
+        }
+      },
+      "design": {
+        "detail": "Modern interfaces and intuitive, accessible, appealing digital experiences.",
+        "points": {
+          "p1": "User research",
+          "p2": "Prototypes before coding",
+          "p3": "Design systems"
+        }
+      }
+    }
+  },
+  "AboutPage": {
+    "metaTitle": "About us",
+    "metaDescription": "Who we are at DevZeroEc, a software factory from Ecuador, and how we work.",
+    "title": "About us",
+    "text": "We are an Ecuadorian software factory that turns ideas into digital products."
+  },
+  "Privacy": {
+    "metaTitle": "Privacy",
+    "metaDescription": "What data the DevZeroEc contact form collects and what it is used for.",
+    "title": "Privacy",
+    "text": "What data we collect and why.",
+    "draft": "Provisional text pending legal review. It is not a final policy yet.",
+    "contact": "Contact us about your data",
+    "sections": {
+      "collected": {
+        "title": "Data we collect",
+        "text": "What you type in the contact form: name, email, company and service (optional), message and language."
+      },
+      "use": {
+        "title": "How we use it",
+        "text": "Only to answer your request and prepare a proposal."
+      },
+      "providers": {
+        "title": "Providers",
+        "text": "The form is delivered by email through Resend, an external provider."
+      },
+      "cookies": {
+        "title": "Preferences in your browser",
+        "text": "We store your theme preference in the browser and a cookie may be used to remember your language. We use no advertising or analytics."
+      },
+      "retention": {
+        "title": "Retention",
+        "text": "How long messages are kept is yet to be defined."
+      },
+      "rights": {
+        "title": "Your rights",
+        "text": "You can ask to see, correct or delete your data by writing to us."
+      }
+    }
   }
 }

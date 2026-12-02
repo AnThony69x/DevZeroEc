@@ -1,9 +1,10 @@
 import type { ComponentProps } from "react";
-import { cn } from "@/shared/lib/cn";
+import { cx } from "@/shared/lib/cx";
 
 const VARIANTS = {
-  primary: "bg-accent text-accent-foreground hover:bg-accent/90",
-  outline: "border border-border text-foreground hover:bg-elevated",
+  primary: "bg-primary text-on-primary hover:bg-primary-hover",
+  outline:
+    "border border-border text-foreground hover:border-primary hover:bg-elevated",
   ghost: "text-foreground hover:bg-elevated",
 } as const;
 
@@ -21,14 +22,18 @@ interface ButtonStyleOptions {
   className?: string;
 }
 
-/** Clases del botón. Úsalas también en enlaces: `<Link className={buttonStyles({ variant: "outline" })}>`. */
+/**
+ * Clases del botón. Úsalas también en enlaces: `<Link className={buttonStyles({ variant: "outline" })}>`.
+ * Usa `cx` (sin tailwind-merge) para poder usarse en componentes de cliente: `className` no debe
+ * contradecir las clases de variante o tamaño (solo añadir, p. ej. un margen).
+ */
 export function buttonStyles({
   variant = "primary",
   size = "md",
   shimmer = false,
   className,
 }: ButtonStyleOptions = {}) {
-  return cn(
+  return cx(
     "inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50",
     VARIANTS[variant],
     SIZES[size],

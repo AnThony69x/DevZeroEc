@@ -1,5 +1,7 @@
 # Design System
 
+> **Vigente desde [ADR-0017](../06-decisiones/0017-paleta-primary-y-demo-interactiva.md):** los colores viven en `src/styles/tokens.css` (`primary`, `primary-hover`, `on-primary`, `accent` solo decorativo, `glow`, además de fondo, superficie, borde y texto). Inter en texto y títulos y JetBrains Mono en etiquetas, desde `src/app/_fonts/`. Los valores de este documento son históricos.
+
 Estética: **dark tech** (fondo casi negro, acento verde neón, detalles de terminal y código), con un tema claro equivalente. Los **tokens semánticos y los valores de cada tema** están en [temas-claro-oscuro.md](temas-claro-oscuro.md); este documento define la paleta de marca, la tipografía y el uso.
 
 ## Paleta de marca (tema oscuro)

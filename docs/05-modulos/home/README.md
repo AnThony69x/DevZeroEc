@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- |
 | 1 | `hero-section` | — (es el `<h1>`) | Lema, descripción, CTA a `/contact` y a `#services`, terminal decorativa | Terminal que escribe (CSS), cuadrícula, foco de luz, fragmentos de código con el cursor, destello en el botón |
 | 2 | `about-section` | `#about` | Quiénes somos + 3 principios (`data/about/`) | Revelado al hacer scroll |
-| 3 | `services-section` | `#services` | Tarjetas de `data/services/` | `SpotlightCard` (foco con el cursor) + revelado escalonado |
+| 3 | `services-section` | `#services` | Tarjetas de `content/services/` | `SpotlightCard` (foco con el cursor) + revelado escalonado |
 | 4 | `technologies-section` | `#technologies` | Categorías de `data/technologies/` (`TechnologyGroup`: icono, título, descripción y etiquetas) | Revelado escalonado; etiquetas con borde de acento al pasar el cursor |
 | 5 | `projects-section` | `#projects` | `data/projects/`. **No se muestra mientras esté vacío** (y su enlace tampoco) | — |
 | 6 | `process-section` | `#process` | `data/process/`, lista ordenada | Revelado escalonado |
@@ -32,3 +32,5 @@ Los anclas son **iguales en ambos idiomas** (`#services`, `#technologies`…, de
 - Secciones como Server Components; solo los efectos son cliente.
 - Se lee y funciona sin JavaScript, con reduced motion, en claro y oscuro, en `es` y `en`.
 - Presupuesto de [rendimiento-y-accesibilidad.md](../../03-diseno/rendimiento-y-accesibilidad.md) cumplido.
+
+**Orden actual del inicio** ([ADR-0019](../../06-decisiones/0019-landing-orientada-a-venta.md)): Hero, Servicios, Productos, llamada breve, Proceso (4 pasos), Nosotros, Tecnologías (franja), Preguntas (5), llamada final. El Hero compone `hero-content` y `hero-actions`. La tabla de arriba describe el plan original.

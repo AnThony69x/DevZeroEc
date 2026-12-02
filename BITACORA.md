@@ -19,6 +19,253 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-02 · Captura actualizada y PR de develop a main
+
+- **Qué se hizo:** captura del sitio en Productos rehecha (sin el botón «Sistema»); se guarda en un commit todo lo pendiente y se abre un PR de `develop` a `main`.
+- **Archivos / módulos:** `public/images/projects/inicio-*.webp` y lo descrito en las entradas anteriores sin commit.
+- **Decisiones:** a petición del usuario. El PR no se fusiona sin su aprobación.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ · `pnpm check:i18n` ✅ · `pnpm build` ✅
+- **Pendiente / riesgos:** ver la lista de pendientes del PR.
+- **Commit:** `bcf8aa7`
+
+## 2026-12-02 · Capturas de productos del mismo tamaño
+
+- **Qué se hizo:** TableOS usa el mismo tamaño de captura, texto y relleno que el otro proyecto; se mantiene primero y la imagen sigue alternando de lado.
+- **Archivos / módulos:** `sections/projects/` (`project-card` sin la variante destacada).
+- **Decisiones:** a petición del usuario, un tamaño estándar; sustituye el «TableOS más grande».
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ · `pnpm check:i18n` ✅ · `pnpm build` ✅ · `next dev`: capturas iguales a 1920, 1366 y 390 px, sin desbordamiento ni errores.
+- **Commit:** `bcf8aa7`
+
+## 2026-12-02 · El sitio empieza en modo claro
+
+- **Qué se hizo:** se quita la opción de tema «Sistema»; el selector queda en Claro y Oscuro y el sitio empieza en claro aunque el equipo esté en oscuro.
+- **Archivos / módulos:** `theme-toggle`, `theme-provider`, `messages/*`, `temas-claro-oscuro.md`.
+- **Decisiones:** a petición del usuario. Quien eligió oscuro lo conserva; quien tenía «Sistema» guardado ve claro. Revisado también un aviso «Cache disabled» del indicador de Next en desarrollo: sin errores de consola en el servidor local.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (220) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · en `next dev` con el equipo en oscuro: visita nueva en claro, «system» guardado en claro, oscuro recordado, sin errores.
+- **Commit:** `bcf8aa7`
+
+## 2026-12-02 · Navegación coherente
+
+- **Qué se hizo:** los cuatro enlaces de la barra, el menú móvil y el footer llevan a secciones del inicio; botón «Conocer más» en Nosotros; «Volver al inicio» en Servicios, Nosotros, Contacto y Privacidad; la barra marca la sección visible o la de la página interna.
+- **Archivos / módulos:** `content/site`, `layout/{nav-link,back-home,page-header}`, `sections/about`, páginas internas, `messages/*`, `page-motion/` (sale el marcado de sección), ADR-0019.
+- **Decisiones:** `BackHome` es un enlace fijo, sin `router.back()`; Contacto vuelve a la llamada final y Privacidad arriba. Se mantiene `scroll-padding-top` en vez de sumar `scroll-margin-top`, que duplicaría el hueco.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (219) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real, es/en, escritorio y menú móvil: 80 clics de barra desde inicio y páginas internas, recorridos encadenados, volver, footer, URL directa, atrás y adelante del navegador, movimiento reducido, sin errores.
+- **Pendiente / riesgos:** sin Firefox, Safari ni teléfono real.
+- **Commit:** `bcf8aa7`
+
+## 2026-12-02 · Reorganización de la landing para vender mejor
+
+- **Qué se hizo:** orden nuevo (servicios y productos primero), llamada breve tras los productos, proceso en 4 pasos, Nosotros con 3 razones, tecnologías en una franja de 25 logos, 5 preguntas y textos cortos; Hero con «Ver productos»; navbar y footer reordenados. Se borra «Por qué nosotros», misión, visión, el enfoque, las tarjetas de categorías y las animaciones `tilt` y `parallax` sin uso.
+- **Archivos / módulos:** `modules/home/`, `content/site`, páginas, `messages/*`, `page-motion/`, pruebas, ADR-0019 y documentación. También se anota el hash `53d45e2` en las entradas anteriores.
+- **Decisiones:** esquema y textos aprobados por el usuario. La demostración no vuelve al Hero.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (216) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real: orden de secciones, enlaces de navbar y footer, anclas desde otra página, botones del Hero, 4 pasos, 5 preguntas, 25 tecnologías, es/en, claro/oscuro, 1440 y 390 px sin desbordamiento, páginas Nosotros y Servicios, sin errores. Capturas del sitio en Productos rehechas. Animaciones comprobadas una a una a petición del usuario (cascadas, trazos SVG, Hero, miniaturas, zoom, línea de tiempo, preguntas, botón magnético, navbar y fundido): todas funcionan.
+- **Pendiente / riesgos:** los detalles de la página Servicios y la cabecera de Nosotros conservan sus textos. Sin Firefox, Safari, teléfono real ni Lighthouse.
+- **Commit:** `bcf8aa7`
+
+## 2026-12-02 · Se retira la demostración del Hero
+
+- **Qué se hizo:** se quita la maqueta interactiva (panel, teléfono, aviso, pausa y «Design · Development · Innovation»); el Hero queda con texto y botones.
+- **Archivos / módulos:** `sections/hero/` (fuera `hero-visual` y `demo-*`), `animations.css`, `messages/*` (`Hero.demo`, `Hero.phases`), pruebas, documentación y ADR-0017.
+- **Decisiones:** a petición del usuario. La versión anterior de la maqueta sigue en el commit `3fd28e0`.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ · `pnpm check:i18n` ✅ · `pnpm build` ✅ · Chrome real: 1920 y 390 px, sin restos de la maqueta, sin desbordamiento ni errores.
+- **Commit:** `53d45e2`
+
+## 2026-12-02 · Preguntas frecuentes, llamada a la acción y footer
+
+- **Qué se hizo:** FAQ con números, primera abierta, una a la vez, estado abierto destacado y tarjeta de contacto (bajo las preguntas en móvil). Cierre con panel oscuro verdoso en ambos temas, red de puntos, botón relleno grande, notas con check y menos aire. Footer con cuadro de marca, eslogan en español, línea alineada, canales con icono (cuando haya datos) y «Volver arriba».
+- **Archivos / módulos:** `sections/faq/`, `sections/cta/`, `layout/footer`, `[locale]/layout`, `tokens.css` (`panel*`, contraste probado), `messages/*`.
+- **Decisiones:** el acordeón sigue siendo `<details>` nativo; la exclusividad es el atributo `name` (en navegadores antiguos pueden quedar varias abiertas). La red y la entrada usan el motor de la página; el seguimiento del cursor es `Magnetic`. Sin WhatsApp, correo ni redes: no hay datos. lucide no tiene logos de marca.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (254) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real: 1440 y 390 px, claro/oscuro, es/en; FAQ exclusiva con ratón y teclado, columna fija en escritorio y tarjeta al final en móvil, línea del footer alineada, volver arriba, botón que sigue al cursor y lleva al formulario, envío vacío respondido por el servidor con errores, movimiento reducido, sin errores. Nosotros comprobada sin JavaScript y con movimiento reducido.
+- **Pendiente / riesgos:** datos de contacto y envío real de correo sin probar; sin Firefox, Safari, teléfono real ni Lighthouse.
+- **Commit:** `53d45e2`
+
+## 2026-12-02 · «De la idea al producto» como línea de tiempo vertical (en revisión)
+
+- **Qué se hizo:** la cuadrícula 3×2 pasa a una línea de tiempo: seis pasos alternados (una columna en móvil), nodo con icono, línea que se rellena con el scroll, paso actual resaltado, completados con check y un mini visual por paso.
+- **Archivos / módulos:** `sections/process/` (`step-visual` con prueba), `page-motion/motion-runtime` (`timeline` sustituye a `line`), ADR-0016.
+- **Decisiones:** sin fijar el scroll. El estado final es el del HTML, así se ve completo sin JavaScript o con movimiento reducido. Mini visuales sin texto ni cifras; sin textos nuevos. «Nosotros» espera a la revisión de esta línea.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (241) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real: 1440 y 390 px, claro/oscuro, es/en; relleno según scroll, paso actual, checks, reversa al subir, nodos centrados sobre la línea, nada fijo, página Nosotros, movimiento reducido y sin JavaScript en estado final, sin errores. Sin Firefox, Safari, teléfono real ni Lighthouse.
+- **Pendiente / riesgos:** revisión del usuario.
+- **Commit:** `53d45e2`
+
+## 2026-12-02 · Rediseño de la sección Nosotros
+
+- **Qué se hizo:** dos columnas (texto y nodos Ingeniería–Creatividad–Innovación), indicador «Hecho en Ecuador» y cuadrícula bento con «Nuestro enfoque» en grande (tres hábitos) y misión y visión pequeñas.
+- **Archivos / módulos:** `sections/about/` (`pillars-map`, `approach-card`, prueba), `data/about`, `messages/*`, `contenido-provisional.md`.
+- **Decisiones:** sin código de cliente nuevo: las líneas y la cascada usan el motor Anime.js de la página (`data-motion`). Los pasos se redactan como hábitos para no repetir el proceso. Equipo omitido hasta tener datos y fotos.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (240) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real: 1440, 800 y 360 px (una columna), claro/oscuro, es/en, líneas que se dibujan al verse, cascada, nodos sin solaparse, movimiento reducido y página Nosotros, sin errores. Sin Firefox, Safari, teléfono real ni Lighthouse.
+- **Pendiente / riesgos:** confirmar la redacción de los hábitos.
+- **Commit:** `53d45e2`
+
+## 2026-12-02 · Rediseño de la sección Proyectos
+
+- **Qué se hizo:** TableOS destacado y primero; imagen y texto alternados; capturas en marco de navegador 16:10; «Problema que resuelve» en bloque con borde `primary`; funciones de TableOS en chips; «Ver proyecto» como botón; capturas nuevas de este sitio (claro y oscuro) y de TableOS (sin el título cortado abajo).
+- **Archivos / módulos:** `sections/projects/`, `data/projects`, `messages/*`, `public/images/projects/`, pruebas y `contenido-provisional.md`.
+- **Decisiones:** la entrada al hacer scroll es la cascada existente de Anime.js; el zoom al pasar o enfocar es CSS (regla del proyecto). Se quitan la inclinación y el desplazamiento, que recortaban capturas. No se superpone captura móvil ni se listan tecnologías de TableOS: faltan datos reales.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (239) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real: 1440 y 390 px, claro/oscuro, es/en; 16:10, alternancia, imagen según tema, zoom con cursor y foco, movimiento reducido, sin errores. Se corrigió que `motion-reduce:transform-none` no anulaba `translate`/`scale` en Proyectos, Tecnologías y Servicios (ahora `motion-safe:`).
+- **Pendiente / riesgos:** captura móvil del menú QR, tecnologías de TableOS y permiso para publicar los datos visibles en su captura. La captura del sitio en `en` es la misma en español.
+- **Commit:** `53d45e2`
+
+## 2026-12-02 · Servicios: las seis tarjetas con miniatura
+
+- **Qué se hizo:** diseño de la tarjeta web ajustado y llevado a las otras cinco: sin cuadro de icono, número en la esquina de la miniatura, miniaturas de 130 px, menos espacio, tarjetas de igual altura con chips abajo, más contraste. Miniaturas nuevas: notificación en un teléfono, módulos que se conectan, pulso en una red, pipeline build/test/deploy y cursor que arrastra un componente. Etiquetas traducidas en `es`.
+- **Archivos / módulos:** `sections/services/components/` (`preview-frame` como base y una carpeta por miniatura, `service-card`), `services-section`, `spotlight-card`, `messages/*` (`Services.preview`).
+- **Decisiones:** un solo marco y ritmo para las seis (`PreviewFrame`, `RHYTHM`). «build», «test» y «deploy» quedan en inglés por ser términos técnicos. Cursor y check son iconos de lucide.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (238) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real: 3, 2 y 1 columnas en claro y oscuro, misma altura y chips abajo, sin desbordamiento; cada miniatura completa en reposo y animada con cursor y foco; en móvil una vez al entrar; movimiento reducido; inglés; sin errores.
+- **Pendiente / riesgos:** sin Firefox, Safari, teléfono real ni Lighthouse.
+- **Commit:** `53d45e2`
+
+## 2026-12-02 · Tamaño y composición de la maqueta del Hero
+
+- **Qué se hizo:** panel de hasta ~1200 px; el contenido ocupa todo el ancho (el hueco venía del relleno derecho `lg:pr-64` puesto para que el teléfono no tapara datos); barra lateral con texto en pantallas grandes; `app.ejemplo.com` / `app.example.com` en la barra de direcciones; teléfono ~15% más estrecho, proporción 9:18,5, con hora de bloqueo y avisos junto al botón; hueco reservado para el teléfono; pie con más aire y etiquetas más grandes.
+- **Archivos / módulos:** `hero-section`, `hero-visual` (y `build`, que vuelve a medir al redimensionar), `demo-sidebar`, `demo-phone`, `messages/*`.
+- **Decisiones:** la maqueta sale del contenedor de 1152 px. Funcionalidad sin cambios.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (232) · `pnpm check:i18n` ✅ · `pnpm build` ✅ · Chrome real en 1920, 1366, 1024, 768 y 360 px, claro/oscuro: sin desbordamiento ni textos cortados, teléfono sin tapar datos, altura igual en las cinco vistas, bloque de 773 px a 1920×930, wireframe alineado tras redimensionar, sin errores.
+- **Pendiente / riesgos:** en pantallas de ~768 px de alto el bloque no cabe entero. Sin Firefox, Safari, teléfono real ni Lighthouse.
+- **Commit:** `53d45e2`
+
+## 2026-12-02 · Servicios: tarjeta de Desarrollo web (en revisión)
+
+- **Qué se hizo:** la tarjeta de Desarrollo web gana una miniatura de un navegador que se arma, chips, borde `primary` y flecha al pasar el cursor o enfocar; sus etiquetas quedan en español en `es`. Las otras cinco no cambian hasta la revisión.
+- **Archivos / módulos:** `sections/services/` (`web-preview`, `service-card`), `spotlight-card` (brillo también con foco), `messages/es.json`, `sections.test`.
+- **Decisiones:** la miniatura es SVG propio (ilustración, no icono). Con ratón se anima en hover o foco; sin ratón, una vez al entrar en pantalla. El destino `/services#web` ya existía.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (232) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real: enlace, miniatura completa en reposo, animación con cursor y foco, brillo y borde con foco, móvil una vez, movimiento reducido, claro/oscuro y es/en, sin errores. Sin Firefox, Safari, teléfono real ni Lighthouse.
+- **Pendiente / riesgos:** cinco tarjetas tras la revisión.
+- **Commit:** `53d45e2`
+
+## 2026-12-02 · Tecnologías en cuadrícula bento con logos
+
+- **Qué se hizo:** la lista de tecnologías pasa a una cuadrícula bento (1 columna en móvil) con una tarjeta por categoría, Frontend e IA y datos destacadas, y chips con logo y nombre; elevación y brillo al pasar el cursor o enfocar.
+- **Archivos / módulos:** `sections/technologies/` (con prueba), `data/technologies` (`TECHNOLOGY_LOGOS`, `featured`), `public/tech/`, ADR-0018, regla de iconos y registro de terceros.
+- **Decisiones:** [ADR-0018](docs/06-decisiones/0018-logos-de-tecnologias-con-devicon.md). AWS y OpenAI sin logo por sus normas de marca; Devicon no trae OpenAI. La cascada de entrada usa el motor existente (`data-motion="stagger"`).
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (231) · `pnpm check:i18n` ✅ · `pnpm build` ✅ · Chrome real: 1440, 800 y 390 px, claro/oscuro y es/en sin desbordamiento ni logos rotos, elevación con cursor y foco, cascada una sola vez, movimiento reducido, sin errores. Sin Firefox, Safari, teléfono real ni Lighthouse.
+- **Pendiente / riesgos:** pedir permiso a AWS y OpenAI si se quieren sus logos.
+- **Commit:** `53d45e2`
+
+## 2026-12-02 · La maqueta se construye y avanza sola
+
+- **Qué se hizo:** la demostración del Hero avanza sola con botón de pausa. «De la idea al producto» corre sola en unos 3 s: wireframe sobre la maqueta tenue (Design), tarjetas, barras y filas (Development), teléfono y aviso (Innovation). Sustituye a la primera versión ligada al scroll, que al cargar mostraba trazos sueltos y parecía rota.
+- **Ajuste tras la revisión:** la primera pantalla muestra solo el texto; la construcción empieza al bajar hasta la maqueta. Teléfono más grande y con tres avisos desde el inicio; más margen abajo para que su sombra no se corte.
+- **Archivos / módulos:** `hero-visual/` (`use-demo-autoplay`, `hero-visual.build`, `use-hero-motion`), `demo-phone`, `demo-chart`, `hero-section`, `animations.css`, `messages/*` (`Hero.phases`, pausar/reanudar), ADR-0017.
+- **Decisiones:** sin maqueta fija ni scroll ligado. El wireframe se genera midiendo el DOM, sin SVG dibujado a mano. No se ejecutaron los comandos de instalación de la skill del texto pegado (ya estaba instalada y adaptada).
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (229) · `pnpm check:i18n` ✅ · `pnpm build` ✅ · Chrome real: 1920×930 claro con las tres fases y maqueta completa sin hacer scroll, avance solo, móvil sin desbordamiento, movimiento reducido en estado final, sin errores. Tras el ajuste: 1920, 1440, 1024 y 390 px en claro u oscuro, primera pantalla solo texto, construcción al bajar, teléfono sin tapar datos.
+- **Pendiente / riesgos:** pendiente de revisión visual del usuario; sin Lighthouse, Firefox, Safari ni dispositivo real.
+- **Commit:** `53d45e2`
+
+## 2026-12-02 · Colores nuevos, maqueta interactiva y corrección del «1 Issue»
+
+- **Qué se hizo:** (1) error de hidratación: `PageMotion` escribía estilos desde el layout antes de que React hidratara la página; ahora va al final de cada página. (2) paleta nueva en claro y oscuro; `accent` principal → `primary`; botones de barra y cierre con borde; degradado del Hero con `glow`. (3) maqueta del Hero interactiva: entrada al desplazarse, vistas desde la barra lateral, gráfico con resalte y valor, lista con indicador, teléfono con avisos, inclinación con puntero fino; datos de demostración aparte y textos es/en. Además se borró la rama `feature/contacto`.
+- **Archivos / módulos:** `styles/{tokens,animations}.css` y pruebas, 24 archivos por el cambio de nombre, `hero/components/{hero-visual,demo-sidebar,demo-chart,demo-list,demo-phone}`, `page-motion/`, páginas, `opengraph-image`, `messages/*`, ADR-0017 y documentación.
+- **Decisiones:** [ADR-0017](docs/06-decisiones/0017-paleta-primary-y-demo-interactiva.md). El envío del formulario sigue relleno. La «historia», las barras en bucle y el teléfono flotante anteriores se sustituyen.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · contraste AA por prueba en ambos temas · `next dev`: 6 rutas sin errores de consola ni aviso en el overlay · Chrome con `next start`: interacciones con ratón, teclado y toque, claro/oscuro, es/en, 360 px y movimiento reducido, sin errores · el teléfono tapaba valores de la lista y se recolocó (comprobado a 360/768/1024/1280/1440).
+- **Pendiente / riesgos:** sin Firefox, Safari ni teléfono real; no se repitió Lighthouse tras estos cambios; JS inicial 207,9 kB (margen de 7 kB).
+- **Commit:** `3fd28e0`
+
+## 2026-12-02 · Mejoras de animación y primera medición con Lighthouse
+
+- **Qué se hizo:** historia en la maqueta del Hero (entra un pedido, se marca y llega un aviso al teléfono); las etapas del proceso se encienden cuando la línea las alcanza; fundido corto al cambiar de página; subrayado de la barra que se desliza; en contacto, sacudida del campo con error y confirmación que se dibuja.
+- **Archivos / módulos:** `page-motion/`, `hero-visual`, `process-section`, `navbar`, `contact-form`, `animations.css`, ADR-0016, regla y rendimiento.
+- **Decisiones:** sin logo animado (no hay logo); sin título letra por letra, partículas, cursor propio ni contadores.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (219) · `pnpm build` ✅ · Chrome real: historia, indicador, etapas (0 → 5 → 6), fundido, sacudida, movimiento reducido, móvil sin desbordamiento, sin errores · Lighthouse móvil local: 100 / 100 / 100 / SEO 92 (`canonical` por la URL de prueba), LCP 0,9 s, TBT 50 ms, CLS 0. El recorrido de la línea se ajustó porque encendía todas las etapas antes de verlas.
+- **Pendiente / riesgos:** no se probó en Firefox, Safari ni en un teléfono real; consumo de CPU no medido aparte del TBT.
+- **Commit:** (hash en la siguiente entrada)
+
+## 2026-12-02 · Experiencia de movimiento con Anime.js
+
+- **Qué se hizo:** capa `PageMotion` (Anime.js 4.5.0, diferida) para toda la página: entradas escalonadas en Tecnologías, Servicios, Proyectos, Nosotros, Proceso, «Por qué nosotros», preguntas, CTA y pie; iconos que se dibujan; maqueta del Hero con barras vivas, teléfono flotante e inclinación con el cursor; profundidad en las tarjetas de proyecto y parallax leve de sus capturas; línea de progreso en el proceso; sección activa en la barra. En CSS: entrada del Hero y de la barra, subrayado de enlaces y apertura fluida del menú móvil y las preguntas. Se retira `Reveal`. Además se borraron las 8 ramas locales antiguas, ya fusionadas.
+- **Archivos / módulos:** `shared/components/animations/page-motion/` (nuevo), `modules/home/**`, `nav-link`, `navbar`, `footer`, `layout.tsx`, `animations.css` y su prueba; ADR-0016, regla, CLAUDE.md, skill y documentación.
+- **Decisiones:** [ADR-0016](docs/06-decisiones/0016-capa-de-movimiento-con-anime.md). Sin `splitText` ni animación del `<h1>` (LCP y textos que React cambia de idioma), sin Draggable ni partículas.
+- **Verificado:** skill `animejs` consultada y documentación vía Context7 (`onScroll`) · `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (218) · `pnpm build` ✅ · Chrome real: movimiento reducido sin ocultar ni transformar; entradas preparadas bajo el pliegue y nada oculto tras recorrer la página, tras saltar al final y volver, al navegar y en móvil; `<h1>` intacto; barras solo en pantalla; inclinación; línea completada; sección activa; preguntas y menú móvil; sin errores de consola · JS inicial 203,5 kB, +23 kB diferidos. El parallax de las capturas recortaba texto y se redujo.
+- **Pendiente / riesgos:** sin medir CPU ni Lighthouse; las transiciones de `<details>` dependen del soporte del navegador; no se probó en un dispositivo táctil real.
+- **Commit:** `61256de`
+
+## 2026-12-02 · Integración en `develop`
+
+- **Qué se hizo:** commits de lo pendiente en `feature/contacto`, fusión en avance rápido a `develop` y push solo de `develop`. `main` no se toca hasta que el proyecto esté terminado (decisión del usuario).
+- **Verificado:** `lint`, `typecheck`, `test` (223) y `build` pasaron antes del commit; no se repitieron tras la fusión (avance rápido, mismo contenido).
+- **Pendiente / riesgos:** confirmar autoría, stack y captura de TableOS antes de que llegue a `main`.
+- **Commit:** `dfbb2e2`, `3b6de7e`
+
+## 2026-12-02 · Anime.js instalado y skill añadida
+
+- **Qué se hizo:** auditoría de animaciones (no había ninguna librería instalada ni importada); `pnpm add animejs` (4.5.0); skill `animejs` auditada, copiada a `.claude/skills/animejs/` y adaptada; ADR-0015, regla de animaciones, CLAUDE.md (regla 12 y stack), stack, skills externas y `animejs` añadido a lo que `domain/` no puede importar.
+- **Archivos / módulos:** `package.json`, `pnpm-lock.yaml`, `.claude/**`, `CLAUDE.md`, `docs/**`, `eslint.config.mjs`. Sin cambios en `src/`.
+- **Decisiones:** [ADR-0015](docs/06-decisiones/0015-anime-js.md). Nada se desinstaló ni se migró: no había qué. No se crean carpetas de animación vacías. No se fuerza la 5.0.0 (publicada ayer, retenida por pnpm, con cambios incompatibles).
+- **Verificado:** `pnpm audit --prod` sin vulnerabilidades; importaciones de la skill contra `animejs@4.5.0`: ninguna inexistente; `lint`, `typecheck`, `test` y `build` (ver respuesta).
+- **Pendiente / riesgos:** `animejs` queda sin uso hasta que haya una animación que lo necesite.
+- **Commit:** `3b6de7e`
+
+## 2026-12-02 · Fuentes propias y sección de preguntas reequilibrada
+
+- **Qué se hizo:** (1) la web se veía con una fuente de reserva (tipo Arial) en el servidor de desarrollo: según su registro, Next no pudo descargar Inter y JetBrains Mono de Google Fonts y usó la reserva sin avisar en pantalla. Ahora las fuentes están en el repositorio (`next/font/local`). (2) Preguntas frecuentes ocupaba solo la mitad izquierda: ahora son dos columnas (título, texto y enlace «Hacer una pregunta» fijos a la izquierda; acordeón a la derecha), con borde de acento al abrir o pasar el cursor.
+- **Archivos / módulos:** `src/app/fonts.ts`, `src/app/_fonts/` (2 woff2 latinos + licencias OFL), `faq-section.tsx`, `messages/*` (`Faq.text`, `Faq.more`), `design-system.md`.
+- **Decisiones:** fuentes autoalojadas, sin dependencias nuevas; solo subconjunto latino (cubre es/en).
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (223) · `pnpm build` ✅ · Chrome contra el `next dev` en marcha: Inter y JetBrains Mono cargadas, FAQ a 1920 y 390 px sin desbordamiento ni errores de consola.
+- **Pendiente / riesgos:** un idioma con caracteres fuera del latino necesitaría otro subconjunto.
+- **Commit:** `3b6de7e`
+
+## 2026-12-02 · TableOS como proyecto destacado
+
+- **Qué se hizo:** TableOS (https://tableos.lat/) entra como primer proyecto, con captura real de su portada, descripción y problema resumidos de lo que dice su web, y enlace. La tarjeta omite la lista de tecnologías cuando no hay ninguna.
+- **Archivos / módulos:** `modules/home/data/projects`, `project-card`, `sections.test.tsx`, `messages/*`, `public/images/projects/tableos.webp`, `contenido-provisional.md`.
+- **Decisiones:** marcado como «Proyecto propio» porque el usuario pide mostrarlo como proyecto; pendiente de confirmar. No se publican precios ni tecnologías (la web no las dice) y no se usa su número de WhatsApp como contacto de DevZeroEc.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (223) · `pnpm build` ✅ · Chrome real: la sección de proyectos en escritorio oscuro y móvil claro, imagen cargada y sin desbordamiento (vi la de escritorio).
+- **Pendiente / riesgos:** confirmar autoría, stack y permiso sobre la captura (muestra nombre de un restaurante, de un usuario y cifras de ventas).
+- **Commit:** `3b6de7e`
+
+## 2026-12-02 · Rediseño visual: estudio de software
+
+- **Qué se hizo:** Hero centrado con maqueta de panel web y app móvil (sustituye a la terminal y a las partículas); paleta oscura nueva e Inter en los títulos; tecnologías como panel de filas; tarjetas de servicio enlazadas con micro-interacción; proyecto propio con captura real del sitio; Nosotros más breve con misión, visión y enfoque en tres tarjetas; CTA destacado; navbar de cuatro enlaces con marca y botón; cabecera ajustada para 360 px. Orden: Hero, Tecnologías, Servicios, Proyectos, Nosotros, Proceso, Por qué nosotros, Preguntas, CTA.
+- **Archivos / módulos:** `modules/home/**`, `shared/components/layout/{navbar,theme-toggle,language-switcher}`, `styles/{tokens,animations}.css`, `app/{fonts,layout,opengraph-image}`, `content/site`, `messages/*`, `public/images/projects/`; eliminados `hero-terminal`, `hero-effects`, `code-particles`, `data/terminal` y sus pruebas.
+- **Decisiones:** [ADR-0014](docs/06-decisiones/0014-rediseno-estudio-de-software.md). Sin Motion ni dependencias nuevas. La maqueta no muestra texto, cifras ni clientes.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (220: se retiraron las pruebas de lo eliminado) · `pnpm build` ✅ · Chrome real: 6 rutas × 360/390/768/1024/1280 px sin desbordamiento, una `<h1>` y sin errores de consola; capturas en claro y oscuro; tarjeta de servicio navega a su ancla; imagen del proyecto carga · JS inicial 203,5 kB gzip (antes 198,2; +5,3 por `next/image`).
+- **Pendiente / riesgos:** sin logo; un solo proyecto (propio); la captura hay que rehacerla si cambia el diseño; no se midió Lighthouse.
+- **Commit:** `3b6de7e`
+
+## 2026-12-02 · Corrección: aviso de React por el `<script>` del tema
+
+- **Qué se hizo:** en la consola aparecía «Encountered a script tag while rendering React component» desde `ThemeProvider`. Causa: al volver a pintarse el layout en el navegador (p. ej. al cambiar de idioma), `next-themes` crea su `<script>` anti-parpadeo en el cliente y React 19 avisa. En el cliente se marca ahora como `type="application/json"` (`scriptProps`); en el HTML del servidor sigue siendo ejecutable.
+- **Archivos / módulos:** `shared/providers/theme-provider/{theme-provider.tsx,theme-provider.test.tsx}`.
+- **Verificado:** la prueba nueva reproducía el aviso y falló antes de la corrección; después `pnpm test` ✅ (235) · `pnpm lint` ✅ · `pnpm typecheck` ✅ · `next dev` en Chrome real: carga y tres cambios de idioma sin errores de consola, tema aplicado. No se repitió `pnpm build` tras este cambio.
+- **Commit:** `dfbb2e2`
+
+## 2026-12-02 · Contenido comercial de la landing
+
+- **Qué se hizo:** textos es/en reescritos con la narrativa de software factory (Hero con destacados y línea de marca; Nosotros con misión, visión y enfoque; 6 servicios con número y etiquetas: web, móvil, a medida, IA y datos, cloud y DevOps, UI/UX; stack ampliado; proyecto propio; proceso de 6 pasos; 4 pilares; 7 preguntas; CTA con nota; pie con descripción, servicios y «Ecuador»). Navbar: Inicio y Proyectos, botón «Hablemos de tu proyecto» (corto bajo `xl`), transparente arriba y con fondo al bajar (solo CSS) y desplazamiento suave sin movimiento reducido. Orden del inicio: Hero, Nosotros, Servicios, Tecnologías, Proyectos, Proceso, Por qué nosotros, Preguntas, CTA.
+- **Archivos / módulos:** `messages/*`, `content/{services,site}`, `modules/home/**` (nuevo `project-card`), navbar, footer, `animations.css`, `layout.tsx`, pruebas y documentación.
+- **Decisiones (del usuario):** publicar los 6 servicios y todo el stack (confirman que pueden entregarlo); en proyectos solo este sitio, como «Proyecto propio»; contacto solo por formulario, con `CONTACT_CHANNELS` vacío hasta tener datos; tecnologías como etiquetas, sin logotipos. No se publicó el proyecto de ejemplo del restaurante (no existe), ni cifras, testimonios, precios o 3D.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (234) · `pnpm build` ✅ · Chrome real: capturas en es oscuro 1280, en claro 1024 y es 390 sin desbordamiento; menú móvil; barra transparente arriba y sólida al bajar; ancla a proyectos desde otra página; enlace de servicio del pie; 6 tipos de proyecto en el formulario; sin errores de consola · JS inicial 198,2 kB gzip.
+- **Pendiente / riesgos:** confirmar misión y visión y los compromisos publicados (FAQ, «sin compromiso inicial», soporte); datos de WhatsApp, correo y LinkedIn; logo; revisión legal de privacidad; la tarjeta del proyecto propio no tiene enlace (no hay URL pública todavía).
+- **Commit:** `dfbb2e2`
+
+## 2026-12-02 · Fase 7: diseño base y páginas
+
+- **Qué se hizo:** páginas `/services`, `/about` y `/privacy` (es/en); en el inicio, secciones «Por qué nosotros» y preguntas frecuentes (`<details>`) y enlace a todos los servicios; navbar con página activa, botón «Cotizar», corte a `lg` y menú móvil que se cierra al navegar; footer con columnas de enlaces; `PageHeader` común (contacto incluido); `pageMetadata()` y sitemap con 5 rutas × 2 idiomas.
+- **Archivos / módulos:** módulos nuevos `services` y `legal`; `content/services/` (la lista pasa desde `home/data`, ahora con su icono; desaparece `SERVICE_SLUGS`); `home` (`why-us`, `faq`); `shared/components/layout/{page-header,nav-link,navbar,footer}`; `shared/lib/seo`; `app/**`; `messages/*`; ADR-0013 y documentación.
+- **Decisiones:** [ADR-0013](docs/06-decisiones/0013-sitio-multipagina.md) sustituye al 0002. Nosotros no tiene módulo: compone secciones de `home`. Sin proyectos inventados. Todo en la rama `feature/contacto`, sin crear ramas nuevas (pedido del usuario).
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (222) · `pnpm build` ✅ · `next start`: 200, una `<h1>`, título e imagen Open Graph en las páginas probadas, sitemap con 10 URL · Chrome real: capturas en claro y oscuro, escritorio, 800 px y móvil sin desbordamiento; navegación sin recarga, ancla desde otra página, FAQ, pie a privacidad, cambio de idioma, menú móvil y sin errores de consola (9/9) · JS inicial del inicio 198,2 kB gzip.
+- **Pendiente / riesgos:** textos de las páginas nuevas supuestos (las respuestas del FAQ comprometen comercialmente); privacidad es un borrador sin revisión legal; página de Proyectos sin datos; sin logo ni referencias de diseño, el refinamiento visual fue limitado; no se repitió la batería anterior de 37 comprobaciones de efectos (el guion temporal se perdió).
+- **Commit:** `22463f9`
+
+## 2026-12-02 · Fase 7 nueva en el roadmap: diseño y páginas
+
+- **Qué se hizo:** nueva fase 7 «Diseño y páginas» (navbar y footer, secciones «Por qué nosotros» y preguntas frecuentes, páginas de Servicios, Nosotros y Privacidad; Proyectos solo con proyectos reales). «Optimización y despliegue» pasa a ser la fase 8 y se actualizan las referencias en la documentación y en una skill.
+- **Archivos / módulos:** `roadmap.md`, `seo.md`, `testing.md`, `claude-code.md`, `setup.md`, `ci-y-despliegue.md`, `contenido-provisional.md`, `catalogo-de-efectos.md`, `.claude/skills/react-testing-library`.
+- **Decisiones:** el diseño y las páginas van antes de optimizar. Crear páginas cambia el ADR-0002 (sitio de una sola página): se registrará un ADR nuevo al empezar la fase. Las entradas anteriores de la bitácora conservan la numeración antigua. La prueba de envío real con Resend queda aplazada por decisión del usuario.
+- **Verificado:** solo documentación; búsqueda de referencias a «fase 7» revisada. No se ejecutaron pruebas.
+- **Pendiente / riesgos:** confirmar páginas, referencias de diseño y contenido real; publicar páginas con contenido provisional sin avisar.
+- **Commit:** (hash en la siguiente entrada)
+
+## 2026-12-01 · Fase 6: formulario de contacto
+
+- **Qué se hizo:** módulo `contact` con las cuatro capas: dominio (`ContactMessage.create`, códigos de error, contrato `ContactMessageSender`), aplicación (esquema Zod de forma y tamaño, `SendContactMessageUseCase` con honeypot), infraestructura (`ResendContactMessageSender`, texto plano, `replyTo` = email del visitante, `from` = remitente verificado) y presentación (`ContactForm` con `useActionState`, errores traducidos con `aria-describedby`, foco al primer error, conserva lo escrito). Página `/[locale]/contact` con metadatos, Server Action `actions.ts` y `/contact` en el sitemap. Textos es/en (`Contact.*`), token `--danger` en claro y oscuro con contraste AA probado, `SectionHeading` admite `h1`.
+- **Archivos / módulos:** `src/modules/contact/**`, `src/app/[locale]/(marketing)/contact/{page,actions}.ts(x)`, `src/modules/home/index.ts` (`SERVICE_SLUGS`), `button.tsx` (usa `cx` para poder usarse en cliente), `tokens.css`, `messages/*`, `sitemap.ts`; documentación (ADR-0005, módulo, stack, estructura, roadmap, setup).
+- **Decisiones:** sin React Hook Form (`useActionState` + validación en servidor: menos JavaScript); sin límite de envíos por IP (honeypot + topes de tamaño, como decía el módulo); el sender se crea al enviar para devolver errores de validación aunque falte la configuración del correo; dependencias nuevas: `zod` y `resend` (`pnpm audit` sin vulnerabilidades).
+- **Seguridad:** auditoría independiente (`security-auditor`): sin hallazgos altos. Corregidos tres bajos: el email ya no admite varias direcciones ni formato `"Nombre" <x@y>`, `name` y `company` quedan en una línea (no se pueden forjar líneas del correo) y `locale` solo admite `xx` o `xx-XX`. Pendientes: cabeceras de seguridad (CSP, etc.) en la fase 7; límite de envíos si aparece spam (conviene alarma de cuota en Resend); `import "server-only"` en el sender (no añadido: ningún componente de cliente importa el módulo y evita otra dependencia).
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (186) · `pnpm build` ✅ · mutaciones (quitar el honeypot y poner el email del visitante en `from` hacen fallar pruebas) · Chrome real con `next start`: envío vacío → tres errores traducidos, foco en el nombre; envío válido sin configuración de correo → mensaje genérico y datos conservados; una sola `<h1>`; título «Contacto · DevZeroEc».
+- **Pendiente / riesgos:** **no se envió ningún correo real** (no hay clave de Resend ni correos definitivos): falta una prueba real con `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (dominio verificado) y `CONTACT_TO_EMAIL`; el 404 de prefetch de `/contact` desaparece, comprobar en Lighthouse; el correo al equipo va siempre en español.
+- **Commit:** `f3c35c5`
+
 ## 2026-12-01 · Sección de tecnologías por categorías
 
 - **Qué se hizo:** la lista plana de 6 tecnologías pasa a **siete categorías** (Frontend, Backend, Bases de datos, Móvil, Cloud y DevOps, IA y datos, Herramientas): tarjetas con icono, título, descripción y etiquetas, cuadrícula de 3 columnas (la última tarjeta ocupa todo el ancho), revelado escalonado. Título «Nuestro stack tecnológico» / «Our technology stack» con la frase propuesta.
@@ -62,7 +309,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** esto sustituye lo dicho en la entrada anterior (`lib/` y `hooks/` planos): el usuario pidió carpetas en todo.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (109) · `pnpm build` ✅ (con `.next` limpio). Al mover `utils`→`cn` se descubrió que `client-bundle.test.ts` usaba una expresión con el nombre viejo y habría pasado en falso: corregida y comprobada con una mutación (un componente de cliente que importa `cn` falla la prueba).
 - **Pendiente / riesgos:** el error `Can't resolve '@/shared/presentation/...'` que se vio en el navegador no viene del código (no queda ninguna ruta antigua en `src/`): es un `next dev` que seguía en marcha con la caché anterior a la reorganización. Reiniciar el servidor y borrar `.next`.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `fe98baa`
 
 ## 2026-12-01 · Reorganización modular (módulos con API pública)
 

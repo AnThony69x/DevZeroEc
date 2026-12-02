@@ -21,20 +21,22 @@ afterEach(() => {
 });
 
 describe("ThemeToggle", () => {
-  it("ofrece Sistema, Claro y Oscuro con nombre accesible traducido", () => {
+  it("ofrece solo Claro y Oscuro, con nombre accesible traducido", () => {
     renderToggle();
     expect(screen.getByRole("group", { name: "Tema" })).toBeInTheDocument();
-    for (const name of ["Sistema", "Claro", "Oscuro"]) {
-      expect(screen.getByRole("button", { name })).toBeInTheDocument();
-    }
+    expect(
+      screen.getAllByRole("button").map((b) => b.getAttribute("aria-label")),
+    ).toEqual(["Claro", "Oscuro"]);
   });
 
-  it("por defecto sigue al sistema", () => {
+  it.each([[null], ["system"]])("empieza en claro (guardado: %s)", (stored) => {
+    if (stored) localStorage.setItem("theme", stored);
     renderToggle();
-    expect(screen.getByRole("button", { name: "Sistema" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "Claro" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
+    expect(document.documentElement).not.toHaveClass("dark");
   });
 
   it("elegir Oscuro aplica la clase dark, lo recuerda y marca el botón", () => {

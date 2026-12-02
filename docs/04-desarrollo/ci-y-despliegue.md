@@ -11,7 +11,7 @@ Archivo `.github/workflows/ci.yml`, en cada PR y push a `develop`/`main`:
 5. `pnpm test` (incluye la paridad es/en, el contraste de los temas y los componentes)
 6. `pnpm build`
 7. `pnpm audit --audit-level=high`
-9. (Fase 7) e2e con Playwright y Lighthouse CI.
+9. (Fase 8) e2e con Playwright y Lighthouse CI.
 
 El workflow (`.github/workflows/ci.yml`) se ejecutó con éxito en GitHub (38 s, commit `87728a5`). Aviso conocido: `checkout@v4`, `setup-node@v4` y `pnpm/action-setup@v4` declaran Node 20 (en desuso) y GitHub las fuerza a Node 24; subirlas a versiones nuevas cuando existan. Un PR no se mezcla si el CI falla. Proteger `main` y `develop` en GitHub: PR obligatorio y CI verde.
 

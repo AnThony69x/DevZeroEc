@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { navItems, SITE } from "@/content/site";
+import { SERVICES } from "@/content/services";
+import {
+  CONTACT_CHANNELS,
+  contactChannels,
+  navItems,
+  SITE,
+} from "@/content/site";
 import { HAS_PROJECTS } from "@/modules/home";
 import { routing } from "@/i18n/routing";
 import { JsonLd } from "@/shared/components/seo/json-ld";
@@ -21,7 +27,7 @@ import { Navbar } from "@/shared/components/layout/navbar";
 import { SkipLink } from "@/shared/components/layout/skip-link";
 import { ThemeToggle } from "@/shared/components/layout/theme-toggle";
 import { ThemeProvider } from "@/shared/providers/theme-provider";
-import { inter, jetbrainsMono, spaceGrotesk } from "../fonts";
+import { inter, jetbrainsMono } from "../fonts";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -74,13 +80,22 @@ export default async function LocaleLayout({
   const nav = await getTranslations("Nav");
   const footer = await getTranslations("Footer");
   const year = await getCurrentYear();
+  const links = navItems(HAS_PROJECTS).map(({ id, href }) => ({
+    id,
+    href,
+    label: nav(id),
+  }));
+  const mainLinks = links.filter((link) => link.id !== "contact");
   const meta = await getTranslations("Meta");
+  const services = await getTranslations("Services.items");
+  const channels = await getTranslations("Cta.channels");
 
   return (
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
@@ -90,10 +105,12 @@ export default async function LocaleLayout({
             <SkipLink href="#contenido" label={common("skipToContent")} />
             <Navbar
               brand={SITE.name}
-              items={navItems(HAS_PROJECTS).map(({ id, href }) => ({
-                href,
-                label: nav(id),
-              }))}
+              items={mainLinks}
+              cta={{
+                href: "/contact",
+                label: nav("quote"),
+                shortLabel: nav("quoteShort"),
+              }}
               navLabel={common("mainNav")}
               menuLabel={common("menu")}
               actions={
@@ -108,7 +125,30 @@ export default async function LocaleLayout({
             </main>
             <Footer
               brand={SITE.name}
+              columns={[
+                { title: footer("explore"), links: mainLinks },
+                {
+                  title: footer("services"),
+                  links: SERVICES.map(({ slug }) => ({
+                    href: `/services#${slug}`,
+                    label: services(`${slug}.title`),
+                  })),
+                },
+                {
+                  title: footer("more"),
+                  links: [
+                    { href: "/contact", label: nav("contact") },
+                    { href: "/privacy", label: footer("privacy") },
+                  ],
+                },
+              ]}
+              channels={contactChannels(CONTACT_CHANNELS).map(
+                ({ id, href }) => ({ id, href, label: channels(id) }),
+              )}
+              backToTop={footer("backToTop")}
               subtitle={footer("subtitle")}
+              description={footer("description")}
+              location={footer("location")}
               rights={footer("rights", { year })}
             />
           </ThemeProvider>

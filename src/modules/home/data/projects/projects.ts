@@ -1,17 +1,39 @@
-// Proyectos reales. VACÍO A PROPÓSITO: no se inventan proyectos (docs/05-modulos/projects, ADR-0002).
-// Mientras no haya ninguno, la sección y su enlace de navegación no se muestran.
-//
-// Para añadir uno: 1) una entrada aquí; 2) su título y resumen en messages/es.json y en.json
-// → Projects.items.<slug>.title / .summary. El tipado impide olvidarse del texto.
+// Proyectos REALES: no se inventan. Texto: messages/*.json → Projects.items.<slug>.
+// Mientras la lista esté vacía, la sección y su enlace de navegación no se muestran.
 
 export interface ProjectItem {
   slug: string;
-  /** Ruta bajo /public/images/projects/ */
-  image: string;
+  /** "own": proyecto propio; "academic" o "experiment" cuando lo sea; "client" solo si hubo un cliente. */
+  kind: "own" | "academic" | "experiment" | "client";
   technologies: readonly string[];
+  /** Captura REAL del producto, bajo /public (1440×900, 16:10). */
+  image: string;
+  /** Variante para el tema oscuro, si el producto la tiene. */
+  imageDark?: string;
+  /** Tiene lista de funciones en Projects.items.<slug>.features. */
+  hasFeatures?: boolean;
+  /** Enlace público, si existe. */
   url?: string;
 }
 
-export const PROJECTS = [] as const satisfies readonly ProjectItem[];
+// El primero de la lista es el destacado.
+export const PROJECTS = [
+  {
+    slug: "tableos",
+    kind: "own",
+    image: "/images/projects/tableos-portada.webp",
+    hasFeatures: true,
+    url: "https://tableos.lat/",
+    // Su web no publica el stack: no se inventa.
+    technologies: [],
+  },
+  {
+    slug: "devzeroec",
+    kind: "own",
+    image: "/images/projects/inicio-light.webp",
+    imageDark: "/images/projects/inicio-dark.webp",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "next-intl"],
+  },
+] as const satisfies readonly ProjectItem[];
 
 export type ProjectSlug = (typeof PROJECTS)[number]["slug"];

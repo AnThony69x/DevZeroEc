@@ -1,5 +1,4 @@
 // Pasos del proceso, en orden. Texto: messages/*.json → Process.steps.<id>.
-// CONTENIDO PROVISIONAL (docs/01-producto/contenido-provisional.md).
 
 export const PROCESS_STEPS = [
   { id: "discover" },

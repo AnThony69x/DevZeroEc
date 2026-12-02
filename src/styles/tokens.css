@@ -6,26 +6,45 @@
 
 /* Tema claro (por defecto en :root) */
 :root {
-  --background: #fafafa;
+  --background: #f7faf8;
   --surface: #ffffff;
-  --elevated: #f0f0f2;
-  --foreground: #0a0a0a;
-  --muted: #52525b;
-  --border: #0000001a;
-  --accent: #007a3d;
-  --accent-foreground: #ffffff;
+  --elevated: #eef4f1;
+  --foreground: #0c1410;
+  --muted: #4b5c53;
+  --border: #dce7e1;
+  --primary: #047857;
+  --primary-hover: #065f46;
+  --on-primary: #ffffff;
+  --accent: #10b981;
+  --glow: rgb(16 185 129 / 0.14);
+  --danger: #b42318;
+  /* Panel de la llamada a la acción: oscuro verdoso en ambos temas. */
+  --panel: #06251a;
+  --panel-foreground: #f1f6f3;
+  --panel-muted: #b3ccc0;
+  --panel-primary: #3ddc91;
+  --panel-on-primary: #06130c;
 }
 
-/* Tema oscuro (de marca): obsidian, surface, elevated, neon green */
+/* Tema oscuro */
 .dark {
-  --background: #050505;
-  --surface: #0d0d0d;
-  --elevated: #171717;
-  --foreground: #ffffff;
-  --muted: #a1a1aa;
-  --border: #ffffff1f;
-  --accent: #39ff88;
-  --accent-foreground: #050505;
+  --background: #0a0f0d;
+  --surface: #111815;
+  --elevated: #18211d;
+  --foreground: #f1f6f3;
+  --muted: #9fb0a7;
+  --border: #223029;
+  --primary: #3ddc91;
+  --primary-hover: #62e6a8;
+  --on-primary: #06130c;
+  --accent: #2dd4bf;
+  --glow: rgb(61 220 145 / 0.12);
+  --danger: #ff6b6b;
+  --panel: #0c2a1f;
+  --panel-foreground: #f1f6f3;
+  --panel-muted: #b3ccc0;
+  --panel-primary: #3ddc91;
+  --panel-on-primary: #06130c;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -37,10 +56,19 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  /* Solo decorativo (gráficos): no tiene contraste suficiente para texto. */
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
+  --color-danger: var(--danger);
+  --color-panel: var(--panel);
+  --color-panel-foreground: var(--panel-foreground);
+  --color-panel-muted: var(--panel-muted);
+  --color-panel-primary: var(--panel-primary);
+  --color-panel-on-primary: var(--panel-on-primary);
 
   --font-sans: var(--font-inter);
-  --font-display: var(--font-space-grotesk);
+  --font-display: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
 }

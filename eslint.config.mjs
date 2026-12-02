@@ -89,6 +89,7 @@ const domainPure = {
           "lucide-react",
           "motion",
           "gsap",
+          "animejs",
           "next-intl",
           "next-themes",
         ].map((name) => ({

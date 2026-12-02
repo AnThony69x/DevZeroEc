@@ -9,13 +9,11 @@ Antes de añadir una fila: leer el código instalado, adaptarlo (tokens, i18n, `
 | Fecha | Componente | Origen y comando | Licencia | Dónde está | Adaptaciones | Dependencias nuevas |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-01 | `GridBackground` | **Adaptado** de `grid-pattern` (Magic UI), descargado de `https://magicui.design/r/grid-pattern.json` | MIT | `src/shared/components/animations/grid-background/grid-background.tsx` | Sin props de cuadrados; tokens (`stroke-foreground/10`); máscara radial | ninguna |
-| 2026-12-01 | `Reveal` | Propio, **inspirado** en `blur-fade` (Magic UI) | — | `animations/reveal/reveal.tsx` | `IntersectionObserver` + CSS en lugar de Motion | ninguna |
-| 2026-12-01 | `HeroTerminal` (`.typed`) | Propio, **inspirado** en `terminal` y `typing-animation` (Magic UI) | — | `modules/home/presentation/sections/hero/components/hero-terminal/hero-terminal.tsx` | Solo CSS (`steps()`); texto siempre en el DOM; movimiento reducido | ninguna |
 | 2026-12-01 | `SpotlightCard` | Propio, **inspirado** en `SpotlightCard` (React Bits) | — | `ui/spotlight-card/spotlight-card.tsx` | Variables CSS `--x/--y`; solo con ratón | ninguna |
 | 2026-12-01 | `Magnetic` | Propio, **inspirado** en `Magnet` (React Bits) | — | `animations/magnetic/magnetic.tsx` | Sin solucionador de muelles; transición CSS | ninguna |
 | 2026-12-01 | `.btn-shimmer` | Propio, **inspirado** en `shimmer-button` (Magic UI) | — | `src/styles/animations.css` | Barrido lineal en CSS, sin gradientes cónicos | ninguna |
 | 2026-12-01 | `.hero-glow` | Propio, **inspirado** en `Spotlight` (Aceternity) | — | `src/styles/animations.css` | Gradiente radial en vez del filtro SVG de 3787×2842 px | ninguna |
-| 2026-12-01 | `CodeParticles` | **Propio** (sin equivalente en las librerías) | — | `animations/code-particles/` (componente + motor) | Canvas 2D, motor puro probado | ninguna |
+| 2026-12-02 | 23 logos de tecnologías | Copiados de Devicon 2.18.0 (`npm pack devicon@2.18.0`) | MIT (las marcas siguen siendo de sus dueños) | `public/tech/` | Solo renombrados; sin AWS ni OpenAI (ADR-0018) | ninguna |
 
 ## Licencias a tener presentes
 

@@ -1,13 +1,15 @@
 # Temas: claro y oscuro
 
+> **Nombres vigentes (ADR-0017):** donde este documento diga `accent` como color principal, hoy es `primary`; `accent` es solo decorativo.
+
 Decisión: [ADR-0004](../06-decisiones/0004-temas-con-tokens-semanticos.md).
 
 ## Comportamiento
 
-- Tres opciones: **Sistema** (por defecto), **Claro**, **Oscuro**.
+- Dos opciones: **Claro** (por defecto) y **Oscuro**.
 - La identidad de marca es *dark tech*; el oscuro es el tema "de marca" y el que se diseña primero. El claro debe verse igual de cuidado, no ser una inversión automática.
 - La elección se guarda en `localStorage` y se aplica **antes del primer pintado** para evitar el parpadeo (flash) incorrecto.
-- Librería: `next-themes` con estrategia de clase (`class="dark"` en `<html>`), `attribute="class"`, `defaultTheme="system"`, `enableSystem`.
+- Librería: `next-themes` con estrategia de clase (`class="dark"` en `<html>`), `attribute="class"`, `defaultTheme="light"`, `enableSystem={false}` (el sitio empieza en claro; no hay opción «Sistema»).
 - `suppressHydrationWarning` en `<html>` (lo exige `next-themes`).
 - El interruptor (`theme-toggle`) está en la navbar: botón accesible con `aria-label` traducido y estado anunciado.
 

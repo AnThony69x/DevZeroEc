@@ -51,15 +51,30 @@ Se avanza **fase por fase**. Marcar `[x]` al terminar cada tarea y anotar el ava
 - [x] `generateMetadata`, hreflang, Open Graph ([seo.md](../02-arquitectura/seo.md))
 - [x] `sitemap.ts`, `robots.ts`, JSON-LD, imagen Open Graph por idioma
 - [x] Imágenes optimizadas: no hay imágenes en la landing todavía; la regla queda en seo.md
-- [ ] Pendiente: logo y redes en `Organization`, favicon claro/oscuro, `/contact` en el sitemap (fase 6)
+- [ ] Pendiente: logo y redes en `Organization`, favicon claro/oscuro
 
 ## Fase 6 — Contacto
-- [ ] Dominio, caso de uso, contrato ([contact](../05-modulos/contact/README.md))
-- [ ] Resend + Server Action
-- [ ] Formulario accesible con errores traducidos
-- [ ] Pruebas de dominio, caso de uso y acción
+- [x] Dominio, caso de uso, contrato ([contact](../05-modulos/contact/README.md))
+- [x] Resend + Server Action (probados con un doble; **falta una prueba real con una clave de Resend y los correos definitivos**)
+- [x] Formulario accesible con errores traducidos
+- [x] Pruebas de dominio, caso de uso, acción y formulario
+- [x] `/contact` en el sitemap
 
-## Fase 7 — Optimización y despliegue
+## Fase 7 — Diseño y páginas
+Va antes de optimizar: no tiene sentido medir páginas que aún cambian. El sitio hoy es de una sola página ([ADR-0002](../06-decisiones/0002-una-sola-pagina.md)): **antes de crear páginas se registra el cambio en un ADR nuevo**. Cada página en es/en y en claro/oscuro.
+- [x] ADR-0013: sitio multipágina
+- [x] Diseño base: navbar (página activa, botón «Cotizar», menú móvil que se cierra), footer con enlaces y cabecera común de páginas interiores
+- [x] Inicio: secciones «Por qué nosotros» y preguntas frecuentes
+- [x] Página de Servicios con el detalle de cada servicio
+- [x] Página Nosotros (compone secciones del inicio; **falta la historia real**)
+- [x] Página de Privacidad (borrador visible; **requiere revisión legal**)
+- [x] Sección de proyectos con el sitio propio, identificado como tal (la **página** `/projects` espera más proyectos reales)
+- [x] Contenido comercial de la landing (confirmados servicios y stack)
+- [x] Sitemap, metadatos y navegación de las páginas nuevas
+- [x] Rediseño visual «estudio de software» ([ADR-0014](../06-decisiones/0014-rediseno-estudio-de-software.md))
+- [ ] Logo, favicon y más proyectos reales
+
+## Fase 8 — Optimización y despliegue
 - [ ] Playwright e2e + axe (es/en, claro/oscuro)
 - [ ] Lighthouse CI ≥ 90 / SEO ≥ 95
 - [ ] Cabeceras de seguridad

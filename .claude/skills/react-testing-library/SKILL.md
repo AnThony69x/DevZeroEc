@@ -36,7 +36,7 @@ it("muestra el error si el email es inválido", async () => {
 
 ## Restricciones
 
-- Los Server Components `async` no se renderizan con Testing Library: prueba su lógica aparte o cúbrelos con e2e (Playwright, fase 7).
+- Los Server Components `async` no se renderizan con Testing Library: prueba su lógica aparte o cúbrelos con e2e (Playwright, fase 8).
 - Nunca envíes correos reales ni llames a Resend: usa un doble.
 - No pruebes animaciones, estilos ni librerías de terceros.
 - Sin `waitFor` con tiempos fijos; espera a un elemento (`findBy…`).

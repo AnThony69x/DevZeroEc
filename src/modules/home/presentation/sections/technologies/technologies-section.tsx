@@ -1,39 +1,27 @@
 import { useTranslations } from "next-intl";
-import { TECHNOLOGY_GROUPS } from "@/modules/home/data";
-import { Reveal } from "@/shared/components/animations/reveal";
+import { TECHNOLOGIES } from "@/modules/home/data";
 import { Section } from "@/shared/components/layout/section";
 import { SectionHeading } from "@/shared/components/ui/section-heading";
-import { TechnologyGroup } from "./components";
+import { TechnologyList } from "./components";
 
 export function TechnologiesSection() {
   const t = useTranslations("Technologies");
 
   return (
-    <Section id="technologies">
-      <Reveal>
+    <Section id="technologies" className="py-14 sm:py-16">
+      <div className="text-center">
         <SectionHeading
           id="technologies-title"
           title={t("title")}
-          description={t("text")}
+          className="mx-auto"
         />
-      </Reveal>
-      <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {TECHNOLOGY_GROUPS.map(({ id, icon, items }, index) => (
-          <Reveal
-            as="li"
-            key={id}
-            delay={(index % 3) * 90}
-            className="sm:last:col-span-2 lg:last:col-span-3"
-          >
-            <TechnologyGroup
-              icon={icon}
-              title={t(`groups.${id}.title`)}
-              text={t(`groups.${id}.text`)}
-              items={items}
-            />
-          </Reveal>
-        ))}
-      </ul>
+      </div>
+      <TechnologyList
+        items={TECHNOLOGIES}
+        label={t("title")}
+        logos
+        className="mt-8 justify-center"
+      />
     </Section>
   );
 }

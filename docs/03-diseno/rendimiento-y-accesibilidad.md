@@ -1,5 +1,7 @@
 # Rendimiento y accesibilidad
 
+> **Medición vigente (ADR-0017):** JavaScript inicial 207,9 kB gzip; Anime.js ~23 kB diferidos, no se descargan con movimiento reducido. Lighthouse móvil local (`next start`, 2026-12-02): rendimiento 100, accesibilidad 100, buenas prácticas 100, SEO 92 (solo `canonical`, porque la URL del sitio no coincidía con la del servidor de prueba); FCP y LCP 0,9 s, TBT 50 ms, CLS 0.
+
 Los efectos visuales son el mayor riesgo de rendimiento. Estos límites son **requisitos**, no deseos.
 
 ## Presupuesto de rendimiento (móvil, conexión 4G)

@@ -1,6 +1,6 @@
 # ADR-0002 · Landing de una sola página + contacto
 
-- **Estado:** Aceptada
+- **Estado:** Sustituida por [ADR-0013](0013-sitio-multipagina.md)
 - **Fecha:** 2026-12-01
 
 ## Contexto

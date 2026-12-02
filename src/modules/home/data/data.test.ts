@@ -1,16 +1,18 @@
 // @vitest-environment node
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { SERVICES } from "@/content/services";
 import { navItems } from "@/content/site";
 import en from "../../../../messages/en.json";
 import es from "../../../../messages/es.json";
 
 import {
-  PRINCIPLES,
+  FAQ_IDS,
+  REASONS,
   PROCESS_STEPS,
   PROJECTS,
-  SERVICES,
-  TECHNOLOGY_GROUPS,
-  TERMINAL_LINES,
+  type ProjectItem,
+  TECHNOLOGIES,
 } from ".";
 
 const LOCALES = { es, en } as const;
@@ -28,15 +30,19 @@ function read(messages: unknown, path: string): unknown {
 describe("content ↔ messages", () => {
   const casos: [string, readonly string[]][] = [
     ...SERVICES.flatMap(({ slug }): [string, string[]][] => [
-      [`Services.items.${slug}`, ["title", "summary"]],
+      [`Services.items.${slug}`, ["title", "summary", "tags"]],
     ]),
-    ...TECHNOLOGY_GROUPS.map(({ id }): [string, string[]] => [
-      `Technologies.groups.${id}`,
+    ...SERVICES.map(({ slug }): [string, string[]] => [
+      `ServicesPage.items.${slug}`,
+      ["detail", "points.p1", "points.p2", "points.p3"],
+    ]),
+    ...REASONS.map((id): [string, string[]] => [
+      `About.reasons.${id}`,
       ["title", "text"],
     ]),
-    ...PRINCIPLES.map(({ id }): [string, string[]] => [
-      `About.principles.${id}`,
-      ["title", "text"],
+    ...FAQ_IDS.map((id): [string, string[]] => [
+      `Faq.items.${id}`,
+      ["question", "answer"],
     ]),
     ...PROCESS_STEPS.map(({ id }): [string, string[]] => [
       `Process.steps.${id}`,
@@ -44,7 +50,7 @@ describe("content ↔ messages", () => {
     ]),
     ...PROJECTS.map(({ slug }): [string, string[]] => [
       `Projects.items.${slug}`,
-      ["title", "summary"],
+      ["category", "title", "summary", "problem", "imageAlt"],
     ]),
   ];
 
@@ -66,9 +72,8 @@ describe("content", () => {
   it("los slugs e ids son únicos dentro de cada lista", () => {
     for (const ids of [
       SERVICES.map((s) => s.slug),
-      PRINCIPLES.map((p) => p.id),
       PROCESS_STEPS.map((p) => p.id),
-      TECHNOLOGY_GROUPS.map((g) => g.id),
+      [...TECHNOLOGIES],
     ]) {
       expect(new Set(ids).size).toBe(ids.length);
     }
@@ -77,14 +82,15 @@ describe("content", () => {
   it("hay al menos un servicio, un paso y una tecnología", () => {
     expect(SERVICES.length).toBeGreaterThan(0);
     expect(PROCESS_STEPS.length).toBeGreaterThan(0);
-    expect(TECHNOLOGY_GROUPS.length).toBeGreaterThan(0);
-    expect(TERMINAL_LINES.length).toBeGreaterThan(0);
+    expect(TECHNOLOGIES.length).toBeGreaterThan(0);
   });
 
-  it("cada categoría de tecnologías tiene elementos y sin repetir dentro de ella", () => {
-    for (const { id, items } of TECHNOLOGY_GROUPS) {
-      expect(items.length, id).toBeGreaterThan(0);
-      expect(new Set(items).size, id).toBe(items.length);
+  it("la captura de cada proyecto existe en public/", () => {
+    for (const project of PROJECTS) {
+      const { image, imageDark }: ProjectItem = project;
+      for (const file of [image, imageDark ?? image]) {
+        expect(existsSync(`public${file}`), file).toBe(true);
+      }
     }
   });
 
@@ -100,7 +106,7 @@ describe("content", () => {
       .filter((i) => i.href.startsWith("/#"))
       .map((i) => i.href.slice(2));
     expect(anchors).toEqual(
-      expect.arrayContaining(["about", "services", "technologies", "process"]),
+      expect.arrayContaining(["technologies", "projects"]),
     );
   });
 });

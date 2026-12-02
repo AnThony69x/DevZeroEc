@@ -1,12 +1,6 @@
-// Principios de la sección "Nosotros". Texto: messages/*.json → About.principles.<id>.
-// CONTENIDO PROVISIONAL (docs/01-producto/contenido-provisional.md).
+// «Nosotros»: pilares del visual de nodos y razones para elegirnos.
+// Texto: messages/*.json → About.pillars.<id> y About.reasons.<id>.
 
-export type PrincipleIcon = "shield-check" | "rocket" | "messages-square";
+export const PILLARS = ["engineering", "creativity", "innovation"] as const;
 
-export const PRINCIPLES = [
-  { id: "quality", icon: "shield-check" },
-  { id: "delivery", icon: "rocket" },
-  { id: "communication", icon: "messages-square" },
-] as const satisfies readonly { id: string; icon: PrincipleIcon }[];
-
-export type PrincipleId = (typeof PRINCIPLES)[number]["id"];
+export const REASONS = ["tailored", "quality", "communication"] as const;

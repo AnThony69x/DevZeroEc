@@ -5,9 +5,10 @@ import en from "../../../../../messages/en.json";
 import es from "../../../../../messages/es.json";
 import { NAV_ITEMS, navItems } from "@/content/site";
 import { PROJECTS } from "@/modules/home/data";
-import { SERVICES } from "@/modules/home/data";
+import { SERVICES } from "@/content/services";
 import { AboutSection } from "./about";
 import { CtaSection } from "./cta";
+import { FaqSection } from "./faq";
 import { HeroSection } from "./hero";
 import { ProcessSection } from "./process";
 import { ProjectsSection } from "./projects";
@@ -21,11 +22,12 @@ function renderLanding(locale: "es" | "en") {
       messages={locale === "es" ? es : en}
     >
       <HeroSection />
-      <AboutSection />
       <ServicesSection />
-      <TechnologiesSection />
       <ProjectsSection />
       <ProcessSection />
+      <AboutSection />
+      <TechnologiesSection />
+      <FaqSection />
       <CtaSection />
     </NextIntlClientProvider>,
   );
@@ -36,13 +38,14 @@ describe("landing", () => {
     renderLanding("es");
     const h1 = screen.getAllByRole("heading", { level: 1 });
     expect(h1).toHaveLength(1);
-    expect(h1[0]).toHaveTextContent("Construimos lo que viene.");
+    expect(h1[0]).toHaveTextContent(
+      "Transformamos ideas en soluciones digitales.",
+    );
   });
 
-  it("el lema y la línea superior del Hero están traducidos en los dos idiomas", () => {
+  it("el lema del Hero está traducido en los dos idiomas", () => {
     expect(es.Hero.title).not.toBe(en.Hero.title);
-    expect(es.Hero.eyebrow).not.toBe(en.Hero.eyebrow);
-    expect(en.Hero.title).toContain("We build");
+    expect(en.Hero.title).toContain("We turn");
   });
 
   it("los títulos de sección (h2) siguen el idioma activo", () => {
@@ -51,10 +54,12 @@ describe("landing", () => {
       .getAllByRole("heading", { level: 2 })
       .map((h) => h.textContent);
     expect(titulos).toEqual([
-      "Quiénes somos",
-      "Servicios",
-      "Nuestro stack tecnológico",
-      "Cómo trabajamos",
+      "Soluciones para tu negocio.",
+      "Productos y proyectos.",
+      "De la idea al producto, paso a paso.",
+      "Creamos soluciones con propósito.",
+      "Con qué construimos",
+      "Preguntas frecuentes",
       "¿Tienes una idea? Hagámosla realidad.",
     ]);
   });
@@ -64,12 +69,25 @@ describe("landing", () => {
     expect(
       screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent),
     ).toEqual([
-      "About us",
-      "Services",
-      "Our technology stack",
-      "How we work",
+      "Solutions for your business.",
+      "Products and projects.",
+      "From idea to product, step by step.",
+      "We create solutions with purpose.",
+      "What we build with",
+      "Frequently asked questions",
       "Have an idea? Let's make it real.",
     ]);
+  });
+
+  it("los enlaces de la barra siguen el orden de las secciones", () => {
+    const { container } = renderLanding("es");
+    const links = navItems(true)
+      .filter((item) => item.href.startsWith("/#"))
+      .map((item) => item.href.slice(2));
+    const sections = [...container.querySelectorAll("section[id]")]
+      .map((node) => node.id)
+      .filter((id) => links.includes(id));
+    expect(sections).toEqual(links);
   });
 
   it("cada ancla de la navegación existe en la página", () => {
@@ -90,49 +108,105 @@ describe("landing", () => {
   it("cada sección está nombrada por su encabezado", () => {
     renderLanding("es");
     for (const name of [
-      "Quiénes somos",
-      "Servicios",
-      "Nuestro stack tecnológico",
+      "Creamos soluciones con propósito.",
+      "Soluciones para tu negocio.",
+      "Con qué construimos",
     ]) {
       expect(screen.getByRole("region", { name })).toBeInTheDocument();
     }
   });
 
+  it("los textos dibujados en las miniaturas quedan ocultos a lectores de pantalla", () => {
+    const { container } = renderLanding("es");
+    const labels = [...container.querySelectorAll("#services svg text")];
+    expect(labels.length).toBeGreaterThan(0);
+    for (const label of labels) {
+      expect(label.closest("[aria-hidden=true]")).not.toBeNull();
+    }
+  });
+
   it("muestra todos los servicios, cada uno con título y resumen", () => {
     renderLanding("es");
-    const region = screen.getByRole("region", { name: "Servicios" });
-    const items = within(region).getAllByRole("listitem");
-    expect(items).toHaveLength(SERVICES.length);
-    for (const item of items) {
-      expect(within(item).getByRole("heading", { level: 3 })).toBeVisible();
+    const region = screen.getByRole("region", {
+      name: "Soluciones para tu negocio.",
+    });
+    const titles = within(region).getAllByRole("heading", { level: 3 });
+    expect(titles).toHaveLength(SERVICES.length);
+    for (const [index, title] of titles.entries()) {
+      // Toda la tarjeta es un solo enlace a su servicio.
+      expect(title.closest("a")).toHaveAttribute(
+        "href",
+        expect.stringContaining(`/services#${SERVICES[index].slug}`),
+      );
     }
   });
 
   it("los pasos del proceso forman una lista ordenada", () => {
     renderLanding("es");
-    const region = screen.getByRole("region", { name: "Cómo trabajamos" });
+    const region = screen.getByRole("region", {
+      name: "De la idea al producto, paso a paso.",
+    });
     expect(within(region).getAllByRole("listitem")).toHaveLength(4);
     expect(region.querySelector("ol")).not.toBeNull();
   });
 
-  it("los botones principales llevan a /contact y a los servicios", () => {
+  it("los botones principales llevan a /contact y a los productos", () => {
     renderLanding("es");
     const hrefs = screen
       .getAllByRole("link")
       .map((a) => a.getAttribute("href"));
     expect(hrefs.some((h) => h?.endsWith("/contact"))).toBe(true);
-    expect(hrefs.some((h) => h?.endsWith("#services"))).toBe(true);
+    expect(hrefs.some((h) => h?.endsWith("#projects"))).toBe(true);
+    expect(hrefs.some((h) => h?.endsWith("/services"))).toBe(true);
   });
 
-  it("no hay sección de proyectos mientras no haya proyectos reales", () => {
+  it("las preguntas frecuentes se despliegan con <details> y la respuesta está en el HTML", () => {
     const { container } = renderLanding("es");
-    expect(container.querySelector("#projects")).toBeNull();
+    const items = container.querySelectorAll("#faq details");
+    expect(items.length).toBeGreaterThan(0);
+    for (const item of items) {
+      expect(item.querySelector("p")?.textContent).toMatch(/\S/);
+    }
   });
 
-  it("la terminal del Hero es decorativa y no entra en el árbol de accesibilidad", () => {
-    const { container } = renderLanding("es");
+  it("TableOS va destacado en primer lugar y enlaza a su sitio", () => {
+    renderLanding("es");
+    const region = screen.getByRole("region", {
+      name: "Productos y proyectos.",
+    });
     expect(
-      container.querySelector("pre")?.closest("[aria-hidden]"),
-    ).not.toBeNull();
+      within(region).getAllByRole("heading", { level: 3 })[0],
+    ).toHaveTextContent("TableOS");
+    expect(
+      within(region).getByRole("link", { name: "Ver proyecto" }),
+    ).toHaveAttribute("href", "https://tableos.lat/");
+  });
+
+  it("TableOS va primero con funciones y botón; el sitio propio no se enlaza a sí mismo", () => {
+    renderLanding("es");
+    const region = screen.getByRole("region", {
+      name: "Productos y proyectos.",
+    });
+    const [first, second] = within(region)
+      .getAllByRole("heading", { level: 3 })
+      .map((title) => title.parentElement!);
+    expect(first).toHaveTextContent("TableOS");
+    expect(
+      within(first)
+        .getByRole("list", { name: es.Projects.features })
+        .querySelectorAll("li"),
+    ).toHaveLength(4);
+    expect(within(second).queryByRole("link")).toBeNull();
+  });
+
+  it("el proyecto mostrado se presenta como propio, no como de un cliente", () => {
+    renderLanding("es");
+    const region = screen.getByRole("region", {
+      name: "Productos y proyectos.",
+    });
+    expect(within(region).getAllByText("Proyecto propio")).toHaveLength(
+      PROJECTS.length,
+    );
+    expect(PROJECTS.every((project) => project.kind === "own")).toBe(true);
   });
 });

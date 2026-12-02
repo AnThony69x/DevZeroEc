@@ -11,32 +11,27 @@
 | `name` | string | obligatorio, 2–100 caracteres (`name.required`, `name.tooShort`, `name.tooLong`) |
 | `email` | string | obligatorio, email válido (`email.required`, `email.invalid`) |
 | `company` | string | opcional, ≤ 100 |
-| `service` | string | opcional, uno de los `slug` de `content/services.ts` (`service.invalid`) |
+| `service` | string | opcional, uno de los identificadores de `SERVICES` de `content/services/` (`service.invalid`) |
 | `message` | string | obligatorio, 10–2000 caracteres (`message.required`, `message.tooShort`, `message.tooLong`) |
 | `website` | string | **honeypot**: oculto; si viene relleno, se descarta en silencio |
 
 > **Los errores son códigos, no frases.** Dominio y aplicación devuelven `campo.motivo`; el formulario los traduce con `Contact.errors.<código>` ([i18n.md](../../02-arquitectura/i18n.md)).
 
-## Archivos y responsabilidades
+## Archivos y responsabilidades (implementado, fase 6)
 
 ```
 contact/
 ├── domain/
-│   ├── entities/contact-message.ts
-│   │     ContactMessage: crea y valida la entidad (reglas de la tabla, TS puro)
-│   └── contracts/contact-message-sender.ts
-│         interface ContactMessageSender { send(msg: ContactMessage): Promise<void> }
+│   ├── entities/contact-message/      ContactMessage.create(input, { services }): valida y devuelve códigos (TS puro)
+│   └── contracts/contact-message-sender/   interface ContactMessageSender { send(msg) } (falla lanzando)
 ├── application/
-│   ├── dto/send-contact-message.dto.ts
-│   │     esquema Zod + tipo inferido. Lo usan el formulario Y la Server Action
-│   └── use-cases/send-contact-message.use-case.ts
-│         recibe un ContactMessageSender por constructor; crea la entidad y la envía
+│   ├── dto/send-contact-message/      esquema Zod: forma y tamaño máximo de la entrada
+│   └── use-cases/send-contact-message/     SendContactMessageUseCase(sender, { services }).execute(raw)
 ├── infrastructure/
-│   └── services/resend-contact-message-sender.ts
-│         implementa ContactMessageSender con Resend (lee env vars)
-└── presentation/
-    ├── components/contact-form.tsx   ('use client', React Hook Form + zodResolver)
-    └── hooks/use-contact-form.ts     (estado de envío: idle / sending / success / error)
+│   └── services/resend-contact-message-sender/   ResendContactMessageSender + createResendContactMessageSender() (lee env)
+├── presentation/components/contact-form/   ContactForm ('use client', useActionState)
+└── index.ts                           API pública: formulario, caso de uso, sender y tipos
+app/[locale]/(marketing)/contact/{page.tsx, actions.ts}
 ```
 
 ## Flujo
@@ -44,7 +39,7 @@ contact/
 ```
 contact-form ──Server Action──► app/[locale]/(marketing)/contact/actions.ts
                                   │ 1. revalidar con el DTO (Zod)
-                                  │ 2. honeypot + límite de envíos
+                                  │ 2. honeypot + topes de tamaño (sin límite por IP, ver ADR-0005)
                                   │ 3. new SendContactMessageUseCase(new ResendContactMessageSender())
                                   ▼
                           SendContactMessageUseCase ──► ContactMessage (domain)
@@ -60,17 +55,17 @@ contact-form ──Server Action──► app/[locale]/(marketing)/contact/actio
 - Escapar los datos del usuario al construir el HTML del correo (o enviar texto plano). Nunca interpolar HTML del usuario.
 - El `email` del visitante va en `replyTo`, **no** en `from` (el `from` es el remitente verificado).
 - Una Server Action es un **endpoint público**: se trata como tal (validación, límites, sin confiar en el cliente).
-- Límite de envíos por IP (ej. 5/hora). En Vercel no hay memoria compartida entre instancias: usar Upstash Ratelimit solo si aparece spam real; de inicio, honeypot + límite de tamaño.
+- Límite de envíos por IP **no implementado** (decisión: honeypot + límite de tamaño). En Vercel no hay memoria compartida entre instancias: usar Upstash Ratelimit solo si aparece spam real.
 - Respuestas de error genéricas al cliente; el detalle solo en logs del servidor.
 
 ## Resultado de la acción
 
 | Caso | Valor devuelto |
 | --- | --- |
-| OK | `{ ok: true }` |
-| Validación | `{ ok: false, errors: { campo: 'codigo' } }` |
-| Límite excedido | `{ ok: false, errors: { form: 'rateLimited' } }` |
-| Fallo de envío | `{ ok: false, errors: { form: 'sendFailed' } }` |
+| OK (o honeypot relleno, sin enviar) | `{ status: "success" }` |
+| Validación | `{ status: "error", errors: { campo: "campo.motivo" }, values }` (`values`: lo escrito, para no perderlo) |
+| Entrada con forma inesperada | `{ status: "error", errors: { form: "form.invalid" } }` |
+| Fallo de envío o falta de configuración | `{ status: "error", errors: { form: "form.sendFailed" } }` |
 
 ## Criterios de aceptación
 

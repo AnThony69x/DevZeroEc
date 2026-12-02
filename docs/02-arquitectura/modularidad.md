@@ -50,7 +50,7 @@ src/
 └── styles/
 ```
 
-Diferencias a propósito con el esquema de referencia: las rutas llevan `[locale]` (next-intl); no existen aún los módulos `about`, `services`, `projects` ni `contact` (hoy son secciones de `home`; se separan cuando tengan página propia); no hay `shared/animations/{motion,gsap,lenis}` porque no hay motor de animación ([ADR-0011](../06-decisiones/0011-efectos-del-paquete-b-sin-motor.md)); `lib/` y `hooks/` también llevan una carpeta por pieza (con `index.ts`).
+Diferencias a propósito con el esquema de referencia: las rutas llevan `[locale]` (next-intl); `services`, `legal` y `contact` son módulos y la página Nosotros compone secciones de `home` ([ADR-0013](../06-decisiones/0013-sitio-multipagina.md)); no hay módulos `about` ni `projects`; se separan cuando tengan página propia); no hay `shared/animations/{motion,gsap,lenis}` porque no hay motor de animación ([ADR-0011](../06-decisiones/0011-efectos-del-paquete-b-sin-motor.md)); `lib/` y `hooks/` también llevan una carpeta por pieza (con `index.ts`).
 
 ## Un componente por carpeta
 

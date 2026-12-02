@@ -58,8 +58,7 @@ describe("animations.css", () => {
     }
   });
 
-  it("el revelado es visible por defecto: solo se oculta con data-reveal=hidden", () => {
-    expect(css).toMatch(/\[data-reveal="hidden"\]\s*\{[^}]*opacity:\s*0/);
-    expect(css).not.toMatch(/\[data-reveal\]\s*\{[^}]*opacity:\s*0/);
+  it("ningún contenido nace oculto en CSS: las entradas las prepara Anime.js solo bajo el pliegue", () => {
+    expect(css).not.toMatch(/\[data-motion[^{]*\{[^}]*opacity:\s*0/);
   });
 });

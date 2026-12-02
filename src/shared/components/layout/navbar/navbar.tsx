@@ -2,6 +2,8 @@ import { Menu } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/shared/components/layout/container";
+import { buttonStyles } from "@/shared/components/ui/button";
+import { NavLink } from "@/shared/components/layout/nav-link";
 
 export interface NavbarItem {
   href: string;
@@ -15,48 +17,66 @@ interface NavbarProps {
   navLabel: string;
   /** Texto del botón del menú en móvil. */
   menuLabel: string;
+  /** Llamada a la acción destacada (p. ej. pedir cotización). */
+  cta: NavbarItem & { shortLabel: string };
   /** Controles de la derecha (tema, idioma…). */
   actions?: ReactNode;
 }
-
-const linkClass =
-  "text-muted hover:text-foreground rounded-md px-3 py-2 text-sm transition-colors";
 
 export function Navbar({
   brand,
   items,
   navLabel,
   menuLabel,
+  cta,
   actions,
 }: NavbarProps) {
   return (
-    <header className="border-border bg-background/80 sticky top-0 z-50 border-b backdrop-blur">
-      <Container className="flex h-16 items-center justify-between gap-4">
+    <header className="navbar-scroll border-border bg-background/80 sticky top-0 z-50 border-b backdrop-blur">
+      <Container className="flex h-16 items-center justify-between gap-2 sm:gap-4">
         <Link
           href="/"
-          className="font-display text-foreground text-lg font-semibold tracking-tight"
+          className="font-display text-foreground flex items-center gap-2 text-lg font-semibold tracking-tight"
         >
+          <span
+            aria-hidden
+            className="bg-primary size-2.5 rounded-[3px] max-sm:hidden"
+          />
           {brand}
         </Link>
 
         {/* Escritorio */}
-        <nav aria-label={navLabel} className="hidden md:block">
-          <ul className="flex items-center gap-1">
+        <nav aria-label={navLabel} className="relative hidden lg:block">
+          <ul className="nav-in flex items-center gap-1">
             {items.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={linkClass}>
-                  {item.label}
-                </Link>
+                <NavLink href={item.href}>{item.label}</NavLink>
               </li>
             ))}
           </ul>
+          <span
+            aria-hidden
+            data-motion="indicator"
+            className="bg-primary pointer-events-none absolute bottom-0.5 left-0 h-px w-px origin-left opacity-0"
+          />
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           {actions}
+          <Link
+            href={cta.href}
+            className={buttonStyles({
+              variant: "outline",
+              size: "sm",
+              className: "max-sm:hidden",
+            })}
+          >
+            <span className="xl:hidden">{cta.shortLabel}</span>
+            <span className="hidden xl:inline">{cta.label}</span>
+          </Link>
 
           {/* Móvil: <details> es accesible por teclado y no necesita JavaScript */}
-          <details className="group relative md:hidden">
+          <details className="group relative lg:hidden">
             <summary
               aria-label={menuLabel}
               className="border-border text-foreground hover:bg-elevated flex size-10 cursor-pointer list-none items-center justify-center rounded-md border [&::-webkit-details-marker]:hidden"
@@ -68,11 +88,16 @@ export function Navbar({
               className="border-border bg-surface absolute top-12 right-0 w-56 rounded-xl border p-2 shadow-lg"
             >
               <ul className="flex flex-col">
+                <li className="sm:hidden">
+                  <NavLink href={cta.href} className="text-primary block">
+                    {cta.label}
+                  </NavLink>
+                </li>
                 {items.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className={`${linkClass} block`}>
+                    <NavLink href={item.href} className="block">
                       {item.label}
-                    </Link>
+                    </NavLink>
                   </li>
                 ))}
               </ul>
