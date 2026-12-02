@@ -47,7 +47,6 @@ export function ProjectsSection() {
                       }
                     : undefined
                 }
-                featured={index === 0}
                 reversed={index % 2 === 1}
                 technologies={project.technologies}
                 technologiesLabel={t("technologies")}

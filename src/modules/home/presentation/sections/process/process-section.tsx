@@ -1,11 +1,9 @@
 import {
   Check,
-  ClipboardCheck,
   Code2,
   PenTool,
   Rocket,
   Search,
-  TrendingUp,
   type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -19,9 +17,7 @@ const ICONS: Record<ProcessStepId, LucideIcon> = {
   discover: Search,
   design: PenTool,
   build: Code2,
-  test: ClipboardCheck,
   launch: Rocket,
-  evolve: TrendingUp,
 };
 
 // Los estados los pone `PageMotion` (data-motion="timeline"). Sin `data-state` se ve el final.

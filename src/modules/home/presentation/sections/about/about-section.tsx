@@ -1,21 +1,27 @@
-import { Eye, MapPin, Target, type LucideIcon } from "lucide-react";
+import {
+  ArrowRight,
+  Code2,
+  MapPin,
+  MessageSquare,
+  Target,
+  type LucideIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
-import { PRINCIPLES, type PrincipleIcon } from "@/modules/home/data";
+import { Link } from "@/i18n/navigation";
+import { REASONS } from "@/modules/home/data";
+import { buttonStyles } from "@/shared/components/ui/button";
 import { Section } from "@/shared/components/layout/section";
 import { SectionHeading } from "@/shared/components/ui/section-heading";
-import { cx } from "@/shared/lib/cx";
-import { ApproachCard, PillarsMap } from "./components";
+import { PillarsMap } from "./components";
 
-// El enfoque tiene su propia tarjeta (con pasos); aquí solo los iconos de las pequeñas.
-const ICONS: Partial<Record<PrincipleIcon, LucideIcon>> = {
-  target: Target,
-  eye: Eye,
+const ICONS: Record<(typeof REASONS)[number], LucideIcon> = {
+  tailored: Target,
+  quality: Code2,
+  communication: MessageSquare,
 };
 
-const CARD =
-  "border-border bg-surface hover:border-primary/50 h-full rounded-2xl border p-6 transition-[translate,border-color,box-shadow] duration-300 hover:shadow-[0_12px_40px_var(--glow)] motion-safe:hover:-translate-y-1 motion-reduce:transition-none";
-
-export function AboutSection() {
+/** `more`: botón a la página «Nosotros» (en ella misma no se muestra). */
+export function AboutSection({ more = true }: { more?: boolean }) {
   const t = useTranslations("About");
 
   return (
@@ -34,42 +40,38 @@ export function AboutSection() {
         </div>
         <PillarsMap />
       </div>
-      <ul
-        data-motion="stagger"
-        className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-      >
-        <li className="md:col-span-2 lg:row-span-2">
-          <ApproachCard
-            className={cx(
-              CARD,
-              "flex flex-col justify-center bg-[radial-gradient(120%_100%_at_100%_0%,var(--glow),transparent_60%)] sm:p-8",
-            )}
-          />
-        </li>
-        {PRINCIPLES.filter(({ id }) => id !== "approach").map(
-          ({ id, icon }) => {
-            const Icon = ICONS[icon] ?? Target;
-            return (
-              <li key={id}>
-                <div className={CARD}>
-                  <span
-                    data-motion="draw"
-                    className="bg-elevated text-primary flex size-10 items-center justify-center rounded-lg"
-                  >
-                    <Icon aria-hidden className="size-5" />
-                  </span>
-                  <h3 className="font-display text-foreground mt-4 font-semibold">
-                    {t(`principles.${id}.title`)}
-                  </h3>
-                  <p className="text-muted mt-2 text-sm">
-                    {t(`principles.${id}.text`)}
-                  </p>
-                </div>
-              </li>
-            );
-          },
-        )}
+      <ul data-motion="stagger" className="mt-12 grid gap-6 md:grid-cols-3">
+        {REASONS.map((id) => {
+          const Icon = ICONS[id];
+          return (
+            <li key={id}>
+              <div className="border-border bg-surface hover:border-primary/50 h-full rounded-2xl border p-6 transition-[translate,border-color,box-shadow] duration-300 hover:shadow-[0_12px_40px_var(--glow)] motion-safe:hover:-translate-y-1 motion-reduce:transition-none">
+                <span
+                  data-motion="draw"
+                  className="bg-elevated text-primary flex size-10 items-center justify-center rounded-lg"
+                >
+                  <Icon aria-hidden className="size-5" />
+                </span>
+                <h3 className="font-display text-foreground mt-4 font-semibold">
+                  {t(`reasons.${id}.title`)}
+                </h3>
+                <p className="text-muted mt-2 text-sm">
+                  {t(`reasons.${id}.text`)}
+                </p>
+              </div>
+            </li>
+          );
+        })}
       </ul>
+      {more && (
+        <Link
+          href="/about"
+          className={buttonStyles({ variant: "outline", className: "mt-10" })}
+        >
+          {t("more")}
+          <ArrowRight aria-hidden className="size-4" />
+        </Link>
+      )}
     </Section>
   );
 }

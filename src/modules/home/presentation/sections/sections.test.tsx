@@ -9,7 +9,6 @@ import { SERVICES } from "@/content/services";
 import { AboutSection } from "./about";
 import { CtaSection } from "./cta";
 import { FaqSection } from "./faq";
-import { WhyUsSection } from "./why-us";
 import { HeroSection } from "./hero";
 import { ProcessSection } from "./process";
 import { ProjectsSection } from "./projects";
@@ -23,12 +22,11 @@ function renderLanding(locale: "es" | "en") {
       messages={locale === "es" ? es : en}
     >
       <HeroSection />
-      <TechnologiesSection />
       <ServicesSection />
       <ProjectsSection />
-      <AboutSection />
       <ProcessSection />
-      <WhyUsSection />
+      <AboutSection />
+      <TechnologiesSection />
       <FaqSection />
       <CtaSection />
     </NextIntlClientProvider>,
@@ -56,12 +54,11 @@ describe("landing", () => {
       .getAllByRole("heading", { level: 2 })
       .map((h) => h.textContent);
     expect(titulos).toEqual([
-      "Construimos con tecnologías modernas.",
-      "Tecnología diseñada para resolver desafíos reales.",
-      "Ideas que se convierten en productos digitales.",
-      "Más que desarrollar software, creamos soluciones con propósito.",
+      "Soluciones para tu negocio.",
+      "Productos y proyectos.",
       "De la idea al producto, paso a paso.",
-      "No solo escribimos código. Construimos soluciones.",
+      "Creamos soluciones con propósito.",
+      "Con qué construimos",
       "Preguntas frecuentes",
       "¿Tienes una idea? Hagámosla realidad.",
     ]);
@@ -72,15 +69,25 @@ describe("landing", () => {
     expect(
       screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent),
     ).toEqual([
-      "We build with modern technologies.",
-      "Technology designed to solve real challenges.",
-      "Ideas that become digital products.",
-      "More than building software, we create solutions with purpose.",
+      "Solutions for your business.",
+      "Products and projects.",
       "From idea to product, step by step.",
-      "We don't just write code. We build solutions.",
+      "We create solutions with purpose.",
+      "What we build with",
       "Frequently asked questions",
       "Have an idea? Let's make it real.",
     ]);
+  });
+
+  it("los enlaces de la barra siguen el orden de las secciones", () => {
+    const { container } = renderLanding("es");
+    const links = navItems(true)
+      .filter((item) => item.href.startsWith("/#"))
+      .map((item) => item.href.slice(2));
+    const sections = [...container.querySelectorAll("section[id]")]
+      .map((node) => node.id)
+      .filter((id) => links.includes(id));
+    expect(sections).toEqual(links);
   });
 
   it("cada ancla de la navegación existe en la página", () => {
@@ -101,18 +108,27 @@ describe("landing", () => {
   it("cada sección está nombrada por su encabezado", () => {
     renderLanding("es");
     for (const name of [
-      "Más que desarrollar software, creamos soluciones con propósito.",
-      "Tecnología diseñada para resolver desafíos reales.",
-      "Construimos con tecnologías modernas.",
+      "Creamos soluciones con propósito.",
+      "Soluciones para tu negocio.",
+      "Con qué construimos",
     ]) {
       expect(screen.getByRole("region", { name })).toBeInTheDocument();
+    }
+  });
+
+  it("los textos dibujados en las miniaturas quedan ocultos a lectores de pantalla", () => {
+    const { container } = renderLanding("es");
+    const labels = [...container.querySelectorAll("#services svg text")];
+    expect(labels.length).toBeGreaterThan(0);
+    for (const label of labels) {
+      expect(label.closest("[aria-hidden=true]")).not.toBeNull();
     }
   });
 
   it("muestra todos los servicios, cada uno con título y resumen", () => {
     renderLanding("es");
     const region = screen.getByRole("region", {
-      name: "Tecnología diseñada para resolver desafíos reales.",
+      name: "Soluciones para tu negocio.",
     });
     const titles = within(region).getAllByRole("heading", { level: 3 });
     expect(titles).toHaveLength(SERVICES.length);
@@ -130,17 +146,17 @@ describe("landing", () => {
     const region = screen.getByRole("region", {
       name: "De la idea al producto, paso a paso.",
     });
-    expect(within(region).getAllByRole("listitem")).toHaveLength(6);
+    expect(within(region).getAllByRole("listitem")).toHaveLength(4);
     expect(region.querySelector("ol")).not.toBeNull();
   });
 
-  it("los botones principales llevan a /contact y a los servicios", () => {
+  it("los botones principales llevan a /contact y a los productos", () => {
     renderLanding("es");
     const hrefs = screen
       .getAllByRole("link")
       .map((a) => a.getAttribute("href"));
     expect(hrefs.some((h) => h?.endsWith("/contact"))).toBe(true);
-    expect(hrefs.some((h) => h?.endsWith("#services"))).toBe(true);
+    expect(hrefs.some((h) => h?.endsWith("#projects"))).toBe(true);
     expect(hrefs.some((h) => h?.endsWith("/services"))).toBe(true);
   });
 
@@ -156,7 +172,7 @@ describe("landing", () => {
   it("TableOS va destacado en primer lugar y enlaza a su sitio", () => {
     renderLanding("es");
     const region = screen.getByRole("region", {
-      name: "Ideas que se convierten en productos digitales.",
+      name: "Productos y proyectos.",
     });
     expect(
       within(region).getAllByRole("heading", { level: 3 })[0],
@@ -169,7 +185,7 @@ describe("landing", () => {
   it("TableOS va primero con funciones y botón; el sitio propio no se enlaza a sí mismo", () => {
     renderLanding("es");
     const region = screen.getByRole("region", {
-      name: "Ideas que se convierten en productos digitales.",
+      name: "Productos y proyectos.",
     });
     const [first, second] = within(region)
       .getAllByRole("heading", { level: 3 })
@@ -186,7 +202,7 @@ describe("landing", () => {
   it("el proyecto mostrado se presenta como propio, no como de un cliente", () => {
     renderLanding("es");
     const region = screen.getByRole("region", {
-      name: "Ideas que se convierten en productos digitales.",
+      name: "Productos y proyectos.",
     });
     expect(within(region).getAllByText("Proyecto propio")).toHaveLength(
       PROJECTS.length,

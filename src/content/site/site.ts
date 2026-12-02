@@ -4,15 +4,16 @@ export const SITE = {
 } as const;
 
 /**
- * Navegación principal. `id` es la clave de traducción en el namespace `Nav`; los enlaces `/#x` son anclas
- * de la landing. "projects" solo se muestra cuando hay proyectos reales: `navItems(hasProjects)`.
+ * Navegación principal, en el orden de las secciones del inicio. `id` es la clave de traducción en `Nav`
+ * y, en los enlaces `/#x`, también el ancla de la sección (y la página interna `/x`, si existe).
+ * "projects" solo se muestra cuando hay proyectos reales: `navItems(hasProjects)`.
  * "contact" se pinta como botón destacado en la barra.
  */
 export const NAV_ITEMS = [
-  { id: "services", href: "/services" },
-  { id: "technologies", href: "/#technologies" },
+  { id: "services", href: "/#services" },
   { id: "projects", href: "/#projects" },
-  { id: "about", href: "/about" },
+  { id: "about", href: "/#about" },
+  { id: "technologies", href: "/#technologies" },
   { id: "contact", href: "/contact" },
 ] as const;
 

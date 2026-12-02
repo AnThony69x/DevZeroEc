@@ -8,12 +8,11 @@ import es from "../../../../messages/es.json";
 
 import {
   FAQ_IDS,
-  PRINCIPLES,
   REASONS,
   PROCESS_STEPS,
   PROJECTS,
   type ProjectItem,
-  TECHNOLOGY_GROUPS,
+  TECHNOLOGIES,
 } from ".";
 
 const LOCALES = { es, en } as const;
@@ -33,20 +32,12 @@ describe("content ↔ messages", () => {
     ...SERVICES.flatMap(({ slug }): [string, string[]][] => [
       [`Services.items.${slug}`, ["title", "summary", "tags"]],
     ]),
-    ...TECHNOLOGY_GROUPS.map(({ id }): [string, string[]] => [
-      `Technologies.groups.${id}`,
-      ["title", "text"],
-    ]),
-    ...PRINCIPLES.map(({ id }): [string, string[]] => [
-      `About.principles.${id}`,
-      ["title", "text"],
-    ]),
     ...SERVICES.map(({ slug }): [string, string[]] => [
       `ServicesPage.items.${slug}`,
       ["detail", "points.p1", "points.p2", "points.p3"],
     ]),
-    ...REASONS.map(({ id }): [string, string[]] => [
-      `WhyUs.reasons.${id}`,
+    ...REASONS.map((id): [string, string[]] => [
+      `About.reasons.${id}`,
       ["title", "text"],
     ]),
     ...FAQ_IDS.map((id): [string, string[]] => [
@@ -81,9 +72,8 @@ describe("content", () => {
   it("los slugs e ids son únicos dentro de cada lista", () => {
     for (const ids of [
       SERVICES.map((s) => s.slug),
-      PRINCIPLES.map((p) => p.id),
       PROCESS_STEPS.map((p) => p.id),
-      TECHNOLOGY_GROUPS.map((g) => g.id),
+      [...TECHNOLOGIES],
     ]) {
       expect(new Set(ids).size).toBe(ids.length);
     }
@@ -92,7 +82,7 @@ describe("content", () => {
   it("hay al menos un servicio, un paso y una tecnología", () => {
     expect(SERVICES.length).toBeGreaterThan(0);
     expect(PROCESS_STEPS.length).toBeGreaterThan(0);
-    expect(TECHNOLOGY_GROUPS.length).toBeGreaterThan(0);
+    expect(TECHNOLOGIES.length).toBeGreaterThan(0);
   });
 
   it("la captura de cada proyecto existe en public/", () => {
@@ -101,13 +91,6 @@ describe("content", () => {
       for (const file of [image, imageDark ?? image]) {
         expect(existsSync(`public${file}`), file).toBe(true);
       }
-    }
-  });
-
-  it("cada categoría de tecnologías tiene elementos y sin repetir dentro de ella", () => {
-    for (const { id, items } of TECHNOLOGY_GROUPS) {
-      expect(items.length, id).toBeGreaterThan(0);
-      expect(new Set(items).size, id).toBe(items.length);
     }
   });
 

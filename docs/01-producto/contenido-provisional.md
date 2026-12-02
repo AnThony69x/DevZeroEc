@@ -6,8 +6,6 @@ La fase 3 se construyó con **textos y datos provisionales** para poder ver y va
 
 | Pieza | Dónde vive | Estado | Qué falta confirmar |
 | --- | --- | --- | --- |
-| Hero, Nosotros, proceso, «Por qué nosotros», CTA | `Hero.*`, `About.*`, `Process.*`, `WhyUs.*`, `Cta.*` | Texto comercial entregado por el equipo | **Compromisos publicados**: «Respuesta personalizada · Sin compromiso inicial» y «acompañamiento continuo» |
-| Misión, visión y enfoque | `About.principles.*` | **Redacción propuesta**, no entregada | Aprobar o reescribir |
 | Servicios y stack | `src/content/services/`, `src/modules/home/data/technologies/` | Confirmados por el equipo (los 6 servicios y todas las tecnologías) | Retirar lo que no se pueda entregar |
 | Detalle de servicios | `ServicesPage.items.*` | Puntos redactados a partir de la propuesta | Revisar |
 | Preguntas frecuentes | `Faq.*` | Respuestas redactadas | **Son compromisos**: soporte tras el lanzamiento y trabajo remoto con otras ciudades o países |
@@ -16,7 +14,7 @@ La fase 3 se construyó con **textos y datos provisionales** para poder ver y va
 | Privacidad | `Privacy.*` | **Borrador**; plazo de conservación sin definir | Revisión legal |
 | TableOS (destacado) | `data/projects`, `Projects.items.tableos` | Textos resumidos de tableos.lat; captura de su portada | **Confirmar que es proyecto propio** (su web no nombra a DevZeroEc), el stack, y que la captura (muestra un restaurante, un usuario y cifras) puede publicarse |
 | Capturas de proyectos | `public/images/projects/` | Reales: TableOS (portada de tableos.lat) y este sitio en claro y oscuro, en español | Rehacerlas si cambia el diseño. Falta captura móvil real del menú QR de TableOS |
-| Nosotros: hábitos del enfoque y bloque de equipo | `About.steps`, `data/about` | Redacción propuesta (implica compromisos); **equipo omitido** | Confirmar los tres textos; para el equipo: foto, nombre, rol y enlaces reales de cada persona |
+| Nosotros: razones y bloque de equipo | `About.reasons`, `data/about` | Redacción aprobada por el usuario el 2026-12-02; **equipo omitido** | Para el equipo: foto, nombre, rol y enlaces reales de cada persona |
 | Logo | — | No existe | Logotipo y favicon (claro y oscuro) |
 
 No se publican (no hay datos): cifras, testimonios, clientes, equipo, sectores ni precios.

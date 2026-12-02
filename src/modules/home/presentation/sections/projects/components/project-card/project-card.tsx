@@ -18,39 +18,23 @@ interface ProjectCardProps {
   technologies: readonly string[];
   technologiesLabel: string;
   link?: { href: string; label: string };
-  /** El primero: más grande. */
-  featured?: boolean;
   /** Imagen a la derecha en pantallas grandes (se alterna entre proyectos). */
   reversed?: boolean;
 }
 
 export function ProjectCard(props: ProjectCardProps) {
-  const { featured, reversed } = props;
+  const { reversed } = props;
 
   return (
-    <Card
-      className={cn(
-        "group hover:border-primary/40 grid gap-6 transition-colors lg:grid-cols-12 lg:items-center lg:gap-8",
-        featured && "lg:p-8",
-      )}
-    >
-      <div
-        className={cn(
-          featured ? "lg:col-span-8" : "lg:col-span-5",
-          reversed && "lg:order-last",
-        )}
-      >
+    <Card className="group hover:border-primary/40 grid gap-6 transition-colors lg:grid-cols-12 lg:items-center lg:gap-8">
+      {/* Todas las capturas miden lo mismo: 5 de 12 columnas. */}
+      <div className={cn("lg:col-span-5", reversed && "lg:order-last")}>
         <BrowserFrame
           image={props.image}
           address={props.link && new URL(props.link.href).host}
-          sizes={
-            featured
-              ? "(min-width: 1152px) 660px, (min-width: 1024px) 60vw, 100vw"
-              : "(min-width: 1152px) 420px, (min-width: 1024px) 40vw, 100vw"
-          }
         />
       </div>
-      <div className={featured ? "lg:col-span-4" : "lg:col-span-7"}>
+      <div className="lg:col-span-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-muted font-mono text-xs tracking-widest uppercase">
             {props.category}
@@ -59,12 +43,7 @@ export function ProjectCard(props: ProjectCardProps) {
             {props.kind}
           </p>
         </div>
-        <h3
-          className={cn(
-            "font-display text-foreground mt-3 text-2xl font-semibold",
-            featured && "sm:text-3xl",
-          )}
-        >
+        <h3 className="font-display text-foreground mt-3 text-2xl font-semibold">
           {props.title}
         </h3>
         <p className="text-muted mt-2">{props.summary}</p>
@@ -115,12 +94,11 @@ export function ProjectCard(props: ProjectCardProps) {
 function BrowserFrame({
   image,
   address,
-  sizes,
 }: {
   image: ProjectCardProps["image"];
   address?: string;
-  sizes: string;
 }) {
+  const sizes = "(min-width: 1152px) 420px, (min-width: 1024px) 40vw, 100vw";
   // Zoom mínimo (CSS) al pasar el cursor o al enfocar el botón: 1 % por lado no llega al texto.
   const zoom =
     "size-full object-cover transition-transform duration-700 ease-out motion-safe:group-focus-within:scale-[1.02] motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none";

@@ -38,3 +38,4 @@ Cada decisión importante se escribe aquí en pocas líneas, **para que nadie (p
 | [0016](0016-capa-de-movimiento-con-anime.md) | Capa de movimiento de la landing con Anime.js | Aceptada |
 | [0017](0017-paleta-primary-y-demo-interactiva.md) | Paleta con `primary`/`accent` y maqueta interactiva en el Hero | Aceptada |
 | [0018](0018-logos-de-tecnologias-con-devicon.md) | Logos de tecnologías con Devicon, guardados en local | Aceptada |
+| [0019](0019-landing-orientada-a-venta.md) | Landing orientada a vender: orden nuevo y menos texto | Aceptada |

@@ -1,14 +1,12 @@
 import {
   animate,
-  createAnimatable,
   createDrawable,
   createScope,
   onScroll,
-  spring,
   stagger,
   utils,
 } from "animejs";
-import { ENTER, FROM, STAGGER_MS, TILT_DEG } from "./motion.presets";
+import { ENTER, FROM, STAGGER_MS } from "./motion.presets";
 
 /** Solo lo que aún no se ve se oculta para animar su entrada: nada visible parpadea. */
 function belowFold(element: Element) {
@@ -83,22 +81,6 @@ function drawnIcons(root: ParentNode, cleanups: (() => void)[]) {
       cleanups,
     );
   });
-}
-
-/** Profundidad al desplazarse. */
-function ambient(root: ParentNode) {
-  for (const layer of select(root, "parallax")) {
-    animate(layer, {
-      translateY: [6, -6],
-      ease: "linear",
-      autoplay: onScroll({
-        target: layer,
-        enter: "bottom top",
-        leave: "top bottom",
-        sync: 0.6,
-      }),
-    });
-  }
 }
 
 /**
@@ -216,69 +198,6 @@ function pageEnter(root: ParentNode) {
     animate(main, { opacity: [0.2, 1], duration: 420, ease: "outQuad" });
 }
 
-/** Profundidad al mover el cursor (solo con ratón). */
-function tilt(root: ParentNode, cleanups: (() => void)[]) {
-  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  for (const element of select(root, "tilt")) {
-    utils.set(element, { perspective: 1200 });
-    const motion = createAnimatable(element, {
-      rotateX: { unit: "deg" },
-      rotateY: { unit: "deg" },
-      duration: 500,
-      ease: spring({ bounce: 0.2 }).ease,
-    });
-    const move = (event: PointerEvent) => {
-      const box = element.getBoundingClientRect();
-      const x = (event.clientX - box.left) / box.width - 0.5;
-      const y = (event.clientY - box.top) / box.height - 0.5;
-      motion.rotateY(x * TILT_DEG * 2);
-      motion.rotateX(-y * TILT_DEG * 2);
-    };
-    const leave = () => {
-      motion.rotateX(0);
-      motion.rotateY(0);
-    };
-    element.addEventListener("pointermove", move);
-    element.addEventListener("pointerleave", leave);
-    cleanups.push(() => {
-      element.removeEventListener("pointermove", move);
-      element.removeEventListener("pointerleave", leave);
-    });
-  }
-}
-
-/** Marca en la barra el enlace de la sección que se está leyendo. */
-function activeSection(root: ParentNode, cleanups: (() => void)[]) {
-  const links = Array.from(
-    root.querySelectorAll<HTMLAnchorElement>('header nav a[href*="#"]'),
-  );
-  const byId = new Map<string, HTMLAnchorElement[]>();
-  for (const link of links) {
-    const id = link.hash.slice(1);
-    byId.set(id, [...(byId.get(id) ?? []), link]);
-  }
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        for (const link of byId.get(entry.target.id) ?? []) {
-          link.toggleAttribute("data-active", entry.isIntersecting);
-        }
-      }
-    },
-    { rootMargin: "-40% 0px -55% 0px" },
-  );
-  for (const id of byId.keys()) {
-    const section = Array.from(
-      root.querySelectorAll(`section[id="${id}"]`),
-    ).find((node) => node.getClientRects().length > 0);
-    if (section) observer.observe(section);
-  }
-  cleanups.push(() => {
-    observer.disconnect();
-    for (const link of links) link.removeAttribute("data-active");
-  });
-}
-
 /** Arranca todas las animaciones bajo `root` y devuelve cómo deshacerlas. */
 export function startMotion(
   root: HTMLElement,
@@ -290,10 +209,7 @@ export function startMotion(
     entrances(root, cleanups);
     slidingIndicator(root, cleanups);
     drawnIcons(root, cleanups);
-    ambient(root);
     timelines(root, cleanups);
-    tilt(root, cleanups);
-    activeSection(root, cleanups);
   });
   return () => {
     for (const cleanup of cleanups) cleanup();

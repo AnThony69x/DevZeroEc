@@ -5,6 +5,7 @@ import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import {
   AboutSection,
+  CtaBand,
   CtaSection,
   FaqSection,
   HeroSection,
@@ -12,7 +13,6 @@ import {
   ProjectsSection,
   ServicesSection,
   TechnologiesSection,
-  WhyUsSection,
 } from "@/modules/home";
 
 // La página solo compone secciones; el contenido vive en modules/home y en messages/.
@@ -24,12 +24,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   return (
     <>
       <HeroSection />
-      <TechnologiesSection />
       <ServicesSection />
       <ProjectsSection />
-      <AboutSection />
+      <CtaBand />
       <ProcessSection />
-      <WhyUsSection />
+      <AboutSection />
+      <TechnologiesSection />
       <FaqSection />
       <CtaSection />
       <PageMotion />

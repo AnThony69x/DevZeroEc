@@ -19,13 +19,56 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-02 · Captura actualizada y PR de develop a main
+
+- **Qué se hizo:** captura del sitio en Productos rehecha (sin el botón «Sistema»); se guarda en un commit todo lo pendiente y se abre un PR de `develop` a `main`.
+- **Archivos / módulos:** `public/images/projects/inicio-*.webp` y lo descrito en las entradas anteriores sin commit.
+- **Decisiones:** a petición del usuario. El PR no se fusiona sin su aprobación.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ · `pnpm check:i18n` ✅ · `pnpm build` ✅
+- **Pendiente / riesgos:** ver la lista de pendientes del PR.
+- **Commit:** `<hash>`
+
+## 2026-12-02 · Capturas de productos del mismo tamaño
+
+- **Qué se hizo:** TableOS usa el mismo tamaño de captura, texto y relleno que el otro proyecto; se mantiene primero y la imagen sigue alternando de lado.
+- **Archivos / módulos:** `sections/projects/` (`project-card` sin la variante destacada).
+- **Decisiones:** a petición del usuario, un tamaño estándar; sustituye el «TableOS más grande».
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ · `pnpm check:i18n` ✅ · `pnpm build` ✅ · `next dev`: capturas iguales a 1920, 1366 y 390 px, sin desbordamiento ni errores.
+- **Commit:** `<hash>` (pendiente de permiso)
+
+## 2026-12-02 · El sitio empieza en modo claro
+
+- **Qué se hizo:** se quita la opción de tema «Sistema»; el selector queda en Claro y Oscuro y el sitio empieza en claro aunque el equipo esté en oscuro.
+- **Archivos / módulos:** `theme-toggle`, `theme-provider`, `messages/*`, `temas-claro-oscuro.md`.
+- **Decisiones:** a petición del usuario. Quien eligió oscuro lo conserva; quien tenía «Sistema» guardado ve claro. Revisado también un aviso «Cache disabled» del indicador de Next en desarrollo: sin errores de consola en el servidor local.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (220) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · en `next dev` con el equipo en oscuro: visita nueva en claro, «system» guardado en claro, oscuro recordado, sin errores.
+- **Commit:** `<hash>` (pendiente de permiso)
+
+## 2026-12-02 · Navegación coherente
+
+- **Qué se hizo:** los cuatro enlaces de la barra, el menú móvil y el footer llevan a secciones del inicio; botón «Conocer más» en Nosotros; «Volver al inicio» en Servicios, Nosotros, Contacto y Privacidad; la barra marca la sección visible o la de la página interna.
+- **Archivos / módulos:** `content/site`, `layout/{nav-link,back-home,page-header}`, `sections/about`, páginas internas, `messages/*`, `page-motion/` (sale el marcado de sección), ADR-0019.
+- **Decisiones:** `BackHome` es un enlace fijo, sin `router.back()`; Contacto vuelve a la llamada final y Privacidad arriba. Se mantiene `scroll-padding-top` en vez de sumar `scroll-margin-top`, que duplicaría el hueco.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (219) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real, es/en, escritorio y menú móvil: 80 clics de barra desde inicio y páginas internas, recorridos encadenados, volver, footer, URL directa, atrás y adelante del navegador, movimiento reducido, sin errores.
+- **Pendiente / riesgos:** sin Firefox, Safari ni teléfono real.
+- **Commit:** `<hash>` (pendiente de permiso)
+
+## 2026-12-02 · Reorganización de la landing para vender mejor
+
+- **Qué se hizo:** orden nuevo (servicios y productos primero), llamada breve tras los productos, proceso en 4 pasos, Nosotros con 3 razones, tecnologías en una franja de 25 logos, 5 preguntas y textos cortos; Hero con «Ver productos»; navbar y footer reordenados. Se borra «Por qué nosotros», misión, visión, el enfoque, las tarjetas de categorías y las animaciones `tilt` y `parallax` sin uso.
+- **Archivos / módulos:** `modules/home/`, `content/site`, páginas, `messages/*`, `page-motion/`, pruebas, ADR-0019 y documentación. También se anota el hash `53d45e2` en las entradas anteriores.
+- **Decisiones:** esquema y textos aprobados por el usuario. La demostración no vuelve al Hero.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (216) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real: orden de secciones, enlaces de navbar y footer, anclas desde otra página, botones del Hero, 4 pasos, 5 preguntas, 25 tecnologías, es/en, claro/oscuro, 1440 y 390 px sin desbordamiento, páginas Nosotros y Servicios, sin errores. Capturas del sitio en Productos rehechas. Animaciones comprobadas una a una a petición del usuario (cascadas, trazos SVG, Hero, miniaturas, zoom, línea de tiempo, preguntas, botón magnético, navbar y fundido): todas funcionan.
+- **Pendiente / riesgos:** los detalles de la página Servicios y la cabecera de Nosotros conservan sus textos. Sin Firefox, Safari, teléfono real ni Lighthouse.
+- **Commit:** `<hash>` (pendiente de permiso)
+
 ## 2026-12-02 · Se retira la demostración del Hero
 
 - **Qué se hizo:** se quita la maqueta interactiva (panel, teléfono, aviso, pausa y «Design · Development · Innovation»); el Hero queda con texto y botones.
 - **Archivos / módulos:** `sections/hero/` (fuera `hero-visual` y `demo-*`), `animations.css`, `messages/*` (`Hero.demo`, `Hero.phases`), pruebas, documentación y ADR-0017.
 - **Decisiones:** a petición del usuario. La versión anterior de la maqueta sigue en el commit `3fd28e0`.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ · `pnpm check:i18n` ✅ · `pnpm build` ✅ · Chrome real: 1920 y 390 px, sin restos de la maqueta, sin desbordamiento ni errores.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `53d45e2`
 
 ## 2026-12-02 · Preguntas frecuentes, llamada a la acción y footer
 
@@ -34,7 +77,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** el acordeón sigue siendo `<details>` nativo; la exclusividad es el atributo `name` (en navegadores antiguos pueden quedar varias abiertas). La red y la entrada usan el motor de la página; el seguimiento del cursor es `Magnetic`. Sin WhatsApp, correo ni redes: no hay datos. lucide no tiene logos de marca.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (254) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real: 1440 y 390 px, claro/oscuro, es/en; FAQ exclusiva con ratón y teclado, columna fija en escritorio y tarjeta al final en móvil, línea del footer alineada, volver arriba, botón que sigue al cursor y lleva al formulario, envío vacío respondido por el servidor con errores, movimiento reducido, sin errores. Nosotros comprobada sin JavaScript y con movimiento reducido.
 - **Pendiente / riesgos:** datos de contacto y envío real de correo sin probar; sin Firefox, Safari, teléfono real ni Lighthouse.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `53d45e2`
 
 ## 2026-12-02 · «De la idea al producto» como línea de tiempo vertical (en revisión)
 
@@ -43,7 +86,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** sin fijar el scroll. El estado final es el del HTML, así se ve completo sin JavaScript o con movimiento reducido. Mini visuales sin texto ni cifras; sin textos nuevos. «Nosotros» espera a la revisión de esta línea.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (241) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real: 1440 y 390 px, claro/oscuro, es/en; relleno según scroll, paso actual, checks, reversa al subir, nodos centrados sobre la línea, nada fijo, página Nosotros, movimiento reducido y sin JavaScript en estado final, sin errores. Sin Firefox, Safari, teléfono real ni Lighthouse.
 - **Pendiente / riesgos:** revisión del usuario.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `53d45e2`
 
 ## 2026-12-02 · Rediseño de la sección Nosotros
 
@@ -52,7 +95,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** sin código de cliente nuevo: las líneas y la cascada usan el motor Anime.js de la página (`data-motion`). Los pasos se redactan como hábitos para no repetir el proceso. Equipo omitido hasta tener datos y fotos.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (240) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real: 1440, 800 y 360 px (una columna), claro/oscuro, es/en, líneas que se dibujan al verse, cascada, nodos sin solaparse, movimiento reducido y página Nosotros, sin errores. Sin Firefox, Safari, teléfono real ni Lighthouse.
 - **Pendiente / riesgos:** confirmar la redacción de los hábitos.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `53d45e2`
 
 ## 2026-12-02 · Rediseño de la sección Proyectos
 
@@ -61,7 +104,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** la entrada al hacer scroll es la cascada existente de Anime.js; el zoom al pasar o enfocar es CSS (regla del proyecto). Se quitan la inclinación y el desplazamiento, que recortaban capturas. No se superpone captura móvil ni se listan tecnologías de TableOS: faltan datos reales.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (239) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real: 1440 y 390 px, claro/oscuro, es/en; 16:10, alternancia, imagen según tema, zoom con cursor y foco, movimiento reducido, sin errores. Se corrigió que `motion-reduce:transform-none` no anulaba `translate`/`scale` en Proyectos, Tecnologías y Servicios (ahora `motion-safe:`).
 - **Pendiente / riesgos:** captura móvil del menú QR, tecnologías de TableOS y permiso para publicar los datos visibles en su captura. La captura del sitio en `en` es la misma en español.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `53d45e2`
 
 ## 2026-12-02 · Servicios: las seis tarjetas con miniatura
 
@@ -70,7 +113,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** un solo marco y ritmo para las seis (`PreviewFrame`, `RHYTHM`). «build», «test» y «deploy» quedan en inglés por ser términos técnicos. Cursor y check son iconos de lucide.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (238) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real: 3, 2 y 1 columnas en claro y oscuro, misma altura y chips abajo, sin desbordamiento; cada miniatura completa en reposo y animada con cursor y foco; en móvil una vez al entrar; movimiento reducido; inglés; sin errores.
 - **Pendiente / riesgos:** sin Firefox, Safari, teléfono real ni Lighthouse.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `53d45e2`
 
 ## 2026-12-02 · Tamaño y composición de la maqueta del Hero
 
@@ -79,7 +122,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** la maqueta sale del contenedor de 1152 px. Funcionalidad sin cambios.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (232) · `pnpm check:i18n` ✅ · `pnpm build` ✅ · Chrome real en 1920, 1366, 1024, 768 y 360 px, claro/oscuro: sin desbordamiento ni textos cortados, teléfono sin tapar datos, altura igual en las cinco vistas, bloque de 773 px a 1920×930, wireframe alineado tras redimensionar, sin errores.
 - **Pendiente / riesgos:** en pantallas de ~768 px de alto el bloque no cabe entero. Sin Firefox, Safari, teléfono real ni Lighthouse.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `53d45e2`
 
 ## 2026-12-02 · Servicios: tarjeta de Desarrollo web (en revisión)
 
@@ -88,7 +131,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** la miniatura es SVG propio (ilustración, no icono). Con ratón se anima en hover o foco; sin ratón, una vez al entrar en pantalla. El destino `/services#web` ya existía.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (232) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · Chrome real: enlace, miniatura completa en reposo, animación con cursor y foco, brillo y borde con foco, móvil una vez, movimiento reducido, claro/oscuro y es/en, sin errores. Sin Firefox, Safari, teléfono real ni Lighthouse.
 - **Pendiente / riesgos:** cinco tarjetas tras la revisión.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `53d45e2`
 
 ## 2026-12-02 · Tecnologías en cuadrícula bento con logos
 
@@ -97,7 +140,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** [ADR-0018](docs/06-decisiones/0018-logos-de-tecnologias-con-devicon.md). AWS y OpenAI sin logo por sus normas de marca; Devicon no trae OpenAI. La cascada de entrada usa el motor existente (`data-motion="stagger"`).
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (231) · `pnpm check:i18n` ✅ · `pnpm build` ✅ · Chrome real: 1440, 800 y 390 px, claro/oscuro y es/en sin desbordamiento ni logos rotos, elevación con cursor y foco, cascada una sola vez, movimiento reducido, sin errores. Sin Firefox, Safari, teléfono real ni Lighthouse.
 - **Pendiente / riesgos:** pedir permiso a AWS y OpenAI si se quieren sus logos.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `53d45e2`
 
 ## 2026-12-02 · La maqueta se construye y avanza sola
 
@@ -107,7 +150,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** sin maqueta fija ni scroll ligado. El wireframe se genera midiendo el DOM, sin SVG dibujado a mano. No se ejecutaron los comandos de instalación de la skill del texto pegado (ya estaba instalada y adaptada).
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (229) · `pnpm check:i18n` ✅ · `pnpm build` ✅ · Chrome real: 1920×930 claro con las tres fases y maqueta completa sin hacer scroll, avance solo, móvil sin desbordamiento, movimiento reducido en estado final, sin errores. Tras el ajuste: 1920, 1440, 1024 y 390 px en claro u oscuro, primera pantalla solo texto, construcción al bajar, teléfono sin tapar datos.
 - **Pendiente / riesgos:** pendiente de revisión visual del usuario; sin Lighthouse, Firefox, Safari ni dispositivo real.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `53d45e2`
 
 ## 2026-12-02 · Colores nuevos, maqueta interactiva y corrección del «1 Issue»
 

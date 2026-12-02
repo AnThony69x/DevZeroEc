@@ -2,8 +2,6 @@
 export const FAQ_IDS = [
   "types",
   "scratch",
-  "custom",
-  "time",
   "price",
   "support",
   "remote",

@@ -36,7 +36,11 @@ export default async function ContactPage({
 
   return (
     <>
-      <PageHeader title={t("title")} description={t("text")} />
+      <PageHeader
+        title={t("title")}
+        description={t("text")}
+        section="contact"
+      />
       <Container className="py-16 sm:py-20">
         <div className="mx-auto max-w-2xl">
           <ContactForm

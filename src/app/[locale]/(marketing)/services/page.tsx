@@ -33,7 +33,11 @@ export default async function ServicesPage({
 
   return (
     <>
-      <PageHeader title={t("title")} description={t("text")} />
+      <PageHeader
+        title={t("title")}
+        description={t("text")}
+        section="services"
+      />
       <ServiceDetailList />
       <CtaSection />
       <PageMotion />

@@ -12,7 +12,6 @@
     "menu": "Menú",
     "theme": {
       "label": "Tema",
-      "system": "Sistema",
       "light": "Claro",
       "dark": "Oscuro"
     },
@@ -20,13 +19,14 @@
       "label": "Idioma",
       "es": "Español",
       "en": "English"
-    }
+    },
+    "backHome": "Volver al inicio"
   },
   "Nav": {
     "about": "Nosotros",
     "services": "Servicios",
     "technologies": "Tecnologías",
-    "projects": "Proyectos",
+    "projects": "Productos",
     "contact": "Contacto",
     "quote": "Hablemos de tu proyecto",
     "quoteShort": "Hablemos"
@@ -34,32 +34,13 @@
   "Hero": {
     "eyebrow": "Software factory · Ecuador",
     "title": "Transformamos ideas en <accent>soluciones digitales.</accent>",
-    "text": "Diseñamos y desarrollamos software a medida para impulsar negocios, optimizar procesos y crear experiencias digitales.",
-    "highlights": {
-      "web": "Desarrollo web",
-      "mobile": "Aplicaciones móviles",
-      "business": "Soluciones empresariales"
-    },
+    "text": "Software a medida para hacer crecer tu negocio y simplificar tus procesos.",
     "primary": "Iniciar un proyecto",
-    "secondary": "Ver servicios"
+    "secondary": "Ver productos"
   },
   "About": {
-    "title": "Más que desarrollar software, creamos soluciones con propósito.",
-    "text": "Somos una software factory ecuatoriana. Unimos ingeniería, creatividad e innovación para convertir ideas en productos digitales funcionales, escalables y centrados en las personas.",
-    "principles": {
-      "mission": {
-        "title": "Nuestra misión",
-        "text": "Convertir necesidades reales en soluciones tecnológicas útiles y bien construidas."
-      },
-      "vision": {
-        "title": "Nuestra visión",
-        "text": "Ser un aliado tecnológico de confianza para negocios y emprendimientos desde Ecuador."
-      },
-      "approach": {
-        "title": "Nuestro enfoque",
-        "text": "Tres hábitos que mantenemos en cada proyecto."
-      }
-    },
+    "title": "Creamos soluciones con propósito.",
+    "text": "Somos una software factory ecuatoriana centrada en las personas.",
     "madeIn": "Hecho en Ecuador",
     "pillarsLabel": "Lo que combinamos",
     "pillars": {
@@ -67,54 +48,55 @@
       "creativity": "Creatividad",
       "innovation": "Innovación"
     },
-    "steps": {
-      "understand": {
-        "title": "Entender el problema",
-        "text": "Preguntamos antes de proponer una solución."
+    "reasons": {
+      "tailored": {
+        "title": "A tu medida",
+        "text": "Partimos de las necesidades reales de tu negocio."
       },
-      "iterate": {
-        "title": "Ciclos cortos",
-        "text": "Ves avances pronto y puedes cambiar de rumbo."
+      "quality": {
+        "title": "Ingeniería de calidad",
+        "text": "Código mantenible y arquitectura clara."
       },
-      "communicate": {
-        "title": "Comunicar con claridad",
-        "text": "Sin jerga: sabes qué se hace, qué falta y por qué."
+      "communication": {
+        "title": "Comunicación clara",
+        "text": "Sin jerga: sabes qué se hace y qué falta."
       }
-    }
+    },
+    "more": "Conocer más"
   },
   "Services": {
-    "title": "Tecnología diseñada para resolver desafíos reales.",
-    "text": "Desde un sitio web hasta un sistema completo para tu empresa.",
+    "title": "Soluciones para tu negocio.",
+    "text": "De un sitio web a un sistema completo.",
     "more": "Ver todos los servicios",
     "items": {
       "web": {
         "title": "Desarrollo web",
-        "summary": "Sitios web, plataformas digitales, dashboards y aplicaciones web a medida.",
+        "summary": "Sitios, plataformas y paneles a medida.",
         "tags": "Sitios web · Apps web · Comercio electrónico · Paneles"
       },
       "mobile": {
         "title": "Desarrollo móvil",
-        "summary": "Aplicaciones móviles intuitivas y funcionales para Android e iOS.",
+        "summary": "Apps intuitivas para Android e iOS.",
         "tags": "Android · iOS · Multiplataforma"
       },
       "custom": {
         "title": "Software a medida",
-        "summary": "Sistemas empresariales que automatizan procesos y mejoran la gestión de negocios.",
+        "summary": "Sistemas que automatizan tus procesos.",
         "tags": "ERP · CRM · Gestión · Automatización"
       },
       "ai": {
         "title": "Inteligencia artificial y datos",
-        "summary": "Integración de IA, análisis de datos y automatización inteligente para decidir mejor.",
+        "summary": "IA y análisis de datos para decidir mejor.",
         "tags": "Integración de IA · Análisis de datos · Aprendizaje automático"
       },
       "cloud": {
         "title": "Cloud y DevOps",
-        "summary": "Despliegue, infraestructura, integración continua y mantenimiento de aplicaciones.",
+        "summary": "Despliegue, infraestructura y mantenimiento.",
         "tags": "Cloud · Docker · CI/CD · Despliegue"
       },
       "design": {
         "title": "Diseño UI/UX",
-        "summary": "Interfaces modernas y experiencias digitales intuitivas, accesibles y atractivas.",
+        "summary": "Interfaces claras, accesibles y atractivas.",
         "tags": "Investigación · Prototipado · Sistemas de diseño"
       }
     },
@@ -128,42 +110,11 @@
     }
   },
   "Technologies": {
-    "title": "Construimos con tecnologías modernas.",
-    "text": "Seleccionamos herramientas según las necesidades de cada proyecto, priorizando rendimiento, seguridad, escalabilidad y mantenibilidad.",
-    "groups": {
-      "frontend": {
-        "title": "Frontend",
-        "text": "Interfaces modernas, rápidas y responsivas."
-      },
-      "backend": {
-        "title": "Backend",
-        "text": "APIs, lógica de negocio y servicios escalables."
-      },
-      "database": {
-        "title": "Bases de datos",
-        "text": "Almacenamiento y gestión de datos, con rendimiento."
-      },
-      "mobile": {
-        "title": "Móvil",
-        "text": "Aplicaciones multiplataforma para iOS y Android."
-      },
-      "cloud": {
-        "title": "Cloud y DevOps",
-        "text": "Despliegue, infraestructura y automatización."
-      },
-      "ai": {
-        "title": "IA y datos",
-        "text": "Inteligencia artificial y análisis de datos aplicados al negocio."
-      },
-      "tools": {
-        "title": "Herramientas",
-        "text": "Control de versiones, colaboración y diseño."
-      }
-    }
+    "title": "Con qué construimos"
   },
   "Projects": {
-    "title": "Ideas que se convierten en productos digitales.",
-    "text": "Ejemplos reales de lo que construimos.",
+    "title": "Productos y proyectos.",
+    "text": "Lo que ya construimos.",
     "problem": "Problema que resuelve",
     "technologies": "Tecnologías utilizadas",
     "visit": "Ver proyecto",
@@ -177,7 +128,7 @@
       "tableos": {
         "category": "Software para restaurantes",
         "title": "TableOS",
-        "summary": "Sistema para restaurantes y cafeterías en Ecuador: menú digital con QR, cocina en tiempo real, caja e inventario.",
+        "summary": "Menú QR, cocina en tiempo real, caja e inventario para restaurantes.",
         "problem": "Pedidos a mano que se pierden, una cocina que no se entera a tiempo y cuentas que no cuadran.",
         "imageAlt": "Portada de TableOS con el panel de control para restaurantes",
         "features": "Menú QR · Cocina en tiempo real · Caja · Inventario"
@@ -185,7 +136,7 @@
       "devzeroec": {
         "category": "Sitio web corporativo",
         "title": "Web de DevZeroEc",
-        "summary": "Este mismo sitio: en dos idiomas, con tema claro y oscuro y formulario de contacto.",
+        "summary": "Web bilingüe con tema claro y oscuro.",
         "problem": "Presentar nuestros servicios con claridad y recibir solicitudes de proyectos.",
         "imageAlt": "Portada del sitio web de DevZeroEc"
       }
@@ -198,27 +149,19 @@
     "steps": {
       "discover": {
         "title": "Descubrimiento",
-        "text": "Entendemos el negocio, sus necesidades, objetivos y problemas."
+        "text": "Entendemos tu negocio y lo que necesitas."
       },
       "design": {
-        "title": "Planificación y diseño",
-        "text": "Definimos los requisitos, la arquitectura y la experiencia de usuario."
+        "title": "Diseño",
+        "text": "Definimos requisitos, arquitectura y experiencia."
       },
       "build": {
-        "title": "Desarrollo",
-        "text": "Construimos la solución con procesos de ingeniería y buenas prácticas."
-      },
-      "test": {
-        "title": "Pruebas",
-        "text": "Validamos funcionalidad, rendimiento, seguridad y experiencia de usuario."
+        "title": "Desarrollo y pruebas",
+        "text": "Construimos y validamos que todo funcione."
       },
       "launch": {
-        "title": "Lanzamiento",
-        "text": "Publicamos el producto y preparamos su entorno de producción."
-      },
-      "evolve": {
-        "title": "Evolución",
-        "text": "Ofrecemos mantenimiento, mejoras y acompañamiento tecnológico."
+        "title": "Lanzamiento y soporte",
+        "text": "Publicamos y podemos acompañarte con mejoras."
       }
     }
   },
@@ -232,6 +175,10 @@
       "whatsapp": "WhatsApp",
       "email": "Correo",
       "linkedin": "LinkedIn"
+    },
+    "band": {
+      "text": "¿Necesitas algo así para tu negocio?",
+      "button": "Hablemos"
     }
   },
   "Footer": {
@@ -297,58 +244,28 @@
       }
     }
   },
-  "WhyUs": {
-    "title": "No solo escribimos código. Construimos soluciones.",
-    "text": "Lo que puedes esperar de nosotros.",
-    "reasons": {
-      "personal": {
-        "title": "Enfoque personalizado",
-        "text": "Cada proyecto parte de las necesidades reales de tu negocio."
-      },
-      "quality": {
-        "title": "Ingeniería de calidad",
-        "text": "Código mantenible, arquitectura clara y buenas prácticas."
-      },
-      "modern": {
-        "title": "Tecnología actual",
-        "text": "Herramientas modernas y soluciones preparadas para evolucionar."
-      },
-      "support": {
-        "title": "Acompañamiento continuo",
-        "text": "Comunicación y soporte durante el ciclo de vida del proyecto."
-      }
-    }
-  },
   "Faq": {
     "title": "Preguntas frecuentes",
     "items": {
       "types": {
-        "question": "¿Qué tipo de proyectos desarrolla DevZeroEc?",
-        "answer": "Sitios y aplicaciones web, aplicaciones móviles, sistemas empresariales, integraciones de IA y datos, infraestructura en la nube y diseño UI/UX."
+        "question": "¿Qué desarrollan?",
+        "answer": "Web, móvil, software a medida, IA y datos, cloud y diseño UI/UX."
       },
       "scratch": {
-        "question": "¿Trabajan con proyectos desde cero?",
-        "answer": "Sí. Podemos partir de una idea y ayudarte a definirla antes de construir."
-      },
-      "custom": {
-        "question": "¿Pueden desarrollar software personalizado para mi empresa?",
-        "answer": "Sí. Diseñamos la solución según tus procesos."
-      },
-      "time": {
-        "question": "¿Cuánto tiempo toma desarrollar una aplicación?",
-        "answer": "Depende del alcance. En la propuesta indicamos etapas y plazos estimados."
+        "question": "¿Trabajan desde cero?",
+        "answer": "Sí. Te ayudamos a definir la idea antes de construir."
       },
       "price": {
-        "question": "¿Cómo se determina el costo de un proyecto?",
-        "answer": "Según el alcance, la complejidad y los plazos. Cada proyecto se cotiza a medida."
+        "question": "¿Cuánto cuesta y cuánto tarda?",
+        "answer": "Depende del alcance y la complejidad. La propuesta indica precio, etapas y plazos estimados."
       },
       "support": {
-        "question": "¿Ofrecen mantenimiento y soporte después del lanzamiento?",
-        "answer": "Sí, podemos acordar mantenimiento, mejoras y soporte."
+        "question": "¿Dan soporte después?",
+        "answer": "Sí, podemos acordar mantenimiento y mejoras."
       },
       "remote": {
-        "question": "¿Pueden trabajar con empresas de otras ciudades o países?",
-        "answer": "Sí, podemos trabajar de forma remota y coordinar por videollamada y mensajes."
+        "question": "¿Trabajan a distancia?",
+        "answer": "Sí, coordinamos por videollamada y mensajes."
       }
     },
     "text": "¿No encuentras lo que buscas? Cuéntanos tu caso.",

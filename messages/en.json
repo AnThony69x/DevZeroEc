@@ -12,7 +12,6 @@
     "menu": "Menu",
     "theme": {
       "label": "Theme",
-      "system": "System",
       "light": "Light",
       "dark": "Dark"
     },
@@ -20,13 +19,14 @@
       "label": "Language",
       "es": "Español",
       "en": "English"
-    }
+    },
+    "backHome": "Back to home"
   },
   "Nav": {
     "about": "About",
     "services": "Services",
     "technologies": "Technologies",
-    "projects": "Projects",
+    "projects": "Products",
     "contact": "Contact",
     "quote": "Let's talk about your project",
     "quoteShort": "Let's talk"
@@ -34,32 +34,13 @@
   "Hero": {
     "eyebrow": "Software factory · Ecuador",
     "title": "We turn ideas into <accent>digital solutions.</accent>",
-    "text": "We design and build custom software to grow businesses, streamline processes and create digital experiences.",
-    "highlights": {
-      "web": "Web development",
-      "mobile": "Mobile apps",
-      "business": "Business solutions"
-    },
+    "text": "Custom software to grow your business and simplify your processes.",
     "primary": "Start a project",
-    "secondary": "See services"
+    "secondary": "See products"
   },
   "About": {
-    "title": "More than building software, we create solutions with purpose.",
-    "text": "We are an Ecuadorian software factory. We combine engineering, creativity and innovation to turn ideas into digital products that work, scale and put people first.",
-    "principles": {
-      "mission": {
-        "title": "Our mission",
-        "text": "Turn real needs into useful, well-built technology solutions."
-      },
-      "vision": {
-        "title": "Our vision",
-        "text": "To be a trusted technology partner for businesses and startups, from Ecuador."
-      },
-      "approach": {
-        "title": "Our approach",
-        "text": "Three habits we keep on every project."
-      }
-    },
+    "title": "We create solutions with purpose.",
+    "text": "We are a people-centred software factory from Ecuador.",
     "madeIn": "Made in Ecuador",
     "pillarsLabel": "What we combine",
     "pillars": {
@@ -67,54 +48,55 @@
       "creativity": "Creativity",
       "innovation": "Innovation"
     },
-    "steps": {
-      "understand": {
-        "title": "Understand the problem",
-        "text": "We ask before proposing a solution."
+    "reasons": {
+      "tailored": {
+        "title": "Tailored",
+        "text": "We start from your business's real needs."
       },
-      "iterate": {
-        "title": "Short cycles",
-        "text": "You see progress early and can change course."
+      "quality": {
+        "title": "Quality engineering",
+        "text": "Maintainable code and clear architecture."
       },
-      "communicate": {
-        "title": "Communicate clearly",
-        "text": "No jargon: you know what is being done, what is left and why."
+      "communication": {
+        "title": "Clear communication",
+        "text": "No jargon: you know what is done and what is left."
       }
-    }
+    },
+    "more": "Learn more"
   },
   "Services": {
-    "title": "Technology designed to solve real challenges.",
-    "text": "From a website to a complete system for your company.",
+    "title": "Solutions for your business.",
+    "text": "From a website to a complete system.",
     "more": "See all services",
     "items": {
       "web": {
         "title": "Web development",
-        "summary": "Websites, digital platforms, dashboards and custom web applications.",
+        "summary": "Custom websites, platforms and dashboards.",
         "tags": "Websites · Web Apps · E-commerce · Dashboards"
       },
       "mobile": {
         "title": "Mobile development",
-        "summary": "Intuitive, functional mobile apps for Android and iOS.",
+        "summary": "Intuitive apps for Android and iOS.",
         "tags": "Android · iOS · Cross-platform"
       },
       "custom": {
         "title": "Custom software",
-        "summary": "Business systems that automate processes and improve management.",
+        "summary": "Systems that automate your processes.",
         "tags": "ERP · CRM · Management · Automation"
       },
       "ai": {
         "title": "AI and data",
-        "summary": "AI integration, data analysis and smart automation for better decisions.",
+        "summary": "AI and data analytics for better decisions.",
         "tags": "AI Integration · Data Analytics · Machine Learning"
       },
       "cloud": {
         "title": "Cloud and DevOps",
-        "summary": "Deployment, infrastructure, continuous integration and application maintenance.",
+        "summary": "Deployment, infrastructure and maintenance.",
         "tags": "Cloud · Docker · CI/CD · Deployment"
       },
       "design": {
         "title": "UI/UX design",
-        "summary": "Modern interfaces and intuitive, accessible, appealing digital experiences.",
+        "summary": "Clear, accessible and attractive interfaces.",
         "tags": "Research · Prototyping · Design Systems"
       }
     },
@@ -128,42 +110,11 @@
     }
   },
   "Technologies": {
-    "title": "We build with modern technologies.",
-    "text": "We choose tools according to each project's needs, prioritising performance, security, scalability and maintainability.",
-    "groups": {
-      "frontend": {
-        "title": "Frontend",
-        "text": "Modern, fast and responsive interfaces."
-      },
-      "backend": {
-        "title": "Backend",
-        "text": "APIs, business logic and scalable services."
-      },
-      "database": {
-        "title": "Databases",
-        "text": "Data storage and management, built for performance."
-      },
-      "mobile": {
-        "title": "Mobile",
-        "text": "Cross-platform apps for iOS and Android."
-      },
-      "cloud": {
-        "title": "Cloud & DevOps",
-        "text": "Deployment, infrastructure and automation."
-      },
-      "ai": {
-        "title": "AI & Data",
-        "text": "Artificial intelligence and data analysis applied to business."
-      },
-      "tools": {
-        "title": "Tools",
-        "text": "Version control, collaboration and design."
-      }
-    }
+    "title": "What we build with"
   },
   "Projects": {
-    "title": "Ideas that become digital products.",
-    "text": "Real examples of what we build.",
+    "title": "Products and projects.",
+    "text": "What we have built.",
     "problem": "Problem it solves",
     "technologies": "Technologies used",
     "visit": "View project",
@@ -177,7 +128,7 @@
       "tableos": {
         "category": "Restaurant software",
         "title": "TableOS",
-        "summary": "A system for restaurants and cafés in Ecuador: QR digital menu, real-time kitchen, point of sale and inventory.",
+        "summary": "QR menu, real-time kitchen, cash register and inventory for restaurants.",
         "problem": "Handwritten orders that get lost, a kitchen that finds out too late and bills that do not add up.",
         "imageAlt": "TableOS home page showing the restaurant dashboard",
         "features": "QR menu · Real-time kitchen · Cash register · Inventory"
@@ -185,7 +136,7 @@
       "devzeroec": {
         "category": "Company website",
         "title": "DevZeroEc website",
-        "summary": "This very site: two languages, light and dark themes and a contact form.",
+        "summary": "Bilingual website with light and dark themes.",
         "problem": "Present our services clearly and receive project requests.",
         "imageAlt": "DevZeroEc website home page"
       }
@@ -198,27 +149,19 @@
     "steps": {
       "discover": {
         "title": "Discovery",
-        "text": "We understand the business, its needs, goals and problems."
+        "text": "We understand your business and what you need."
       },
       "design": {
-        "title": "Strategy and design",
-        "text": "We define requirements, architecture and user experience."
+        "title": "Design",
+        "text": "We define requirements, architecture and experience."
       },
       "build": {
-        "title": "Development",
-        "text": "We build the solution with engineering processes and good practices."
-      },
-      "test": {
-        "title": "Testing",
-        "text": "We validate functionality, performance, security and user experience."
+        "title": "Build and test",
+        "text": "We build and check that everything works."
       },
       "launch": {
-        "title": "Deployment",
-        "text": "We release the product and prepare its production environment."
-      },
-      "evolve": {
-        "title": "Support",
-        "text": "We offer maintenance, improvements and ongoing technical support."
+        "title": "Launch and support",
+        "text": "We ship and can support you with improvements."
       }
     }
   },
@@ -232,6 +175,10 @@
       "whatsapp": "WhatsApp",
       "email": "Email",
       "linkedin": "LinkedIn"
+    },
+    "band": {
+      "text": "Need something like this for your business?",
+      "button": "Let's talk"
     }
   },
   "Footer": {
@@ -297,58 +244,28 @@
       }
     }
   },
-  "WhyUs": {
-    "title": "We don't just write code. We build solutions.",
-    "text": "What you can expect from us.",
-    "reasons": {
-      "personal": {
-        "title": "Tailored approach",
-        "text": "Every project starts from your business's real needs."
-      },
-      "quality": {
-        "title": "Quality engineering",
-        "text": "Maintainable code, clear architecture and good practices."
-      },
-      "modern": {
-        "title": "Current technology",
-        "text": "Modern tools and solutions ready to evolve."
-      },
-      "support": {
-        "title": "Ongoing partnership",
-        "text": "Communication and support throughout the project's life."
-      }
-    }
-  },
   "Faq": {
     "title": "Frequently asked questions",
     "items": {
       "types": {
-        "question": "What kind of projects does DevZeroEc build?",
-        "answer": "Websites and web apps, mobile apps, business systems, AI and data integrations, cloud infrastructure and UI/UX design."
+        "question": "What do you build?",
+        "answer": "Web, mobile, custom software, AI and data, cloud and UI/UX design."
       },
       "scratch": {
-        "question": "Do you take projects from scratch?",
-        "answer": "Yes. We can start from an idea and help you define it before building."
-      },
-      "custom": {
-        "question": "Can you build custom software for my company?",
-        "answer": "Yes. We design the solution around your processes."
-      },
-      "time": {
-        "question": "How long does it take to build an app?",
-        "answer": "It depends on the scope. The proposal describes stages and estimated timelines."
+        "question": "Do you start from scratch?",
+        "answer": "Yes. We help you define the idea before building."
       },
       "price": {
-        "question": "How is the cost of a project determined?",
-        "answer": "By scope, complexity and timelines. Every project gets a tailored quote."
+        "question": "How much and how long?",
+        "answer": "It depends on scope and complexity. The proposal states price, stages and estimated timelines."
       },
       "support": {
-        "question": "Do you offer maintenance and support after launch?",
-        "answer": "Yes, we can agree on maintenance, improvements and support."
+        "question": "Do you offer support?",
+        "answer": "Yes, we can agree on maintenance and improvements."
       },
       "remote": {
-        "question": "Can you work with companies in other cities or countries?",
-        "answer": "Yes, we can work remotely and coordinate by video call and messages."
+        "question": "Do you work remotely?",
+        "answer": "Yes, we coordinate by video call and messages."
       }
     },
     "text": "Can’t find what you are looking for? Tell us about your case.",

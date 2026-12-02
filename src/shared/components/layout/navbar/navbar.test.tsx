@@ -13,8 +13,8 @@ const renderNavbar = () =>
     <Navbar
       brand="DevZeroEc"
       items={[
-        { href: "/services", label: "Services" },
-        { href: "/about", label: "About" },
+        { href: "/#services", label: "Services" },
+        { href: "/#about", label: "About" },
       ]}
       navLabel="Main"
       menuLabel="Menu"
@@ -23,10 +23,11 @@ const renderNavbar = () =>
   );
 
 describe("Navbar", () => {
-  it("marca solo la página actual", () => {
+  it("en una página interna marca el enlace que le corresponde", () => {
     renderNavbar();
     for (const link of screen.getAllByRole("link", { name: "Services" })) {
-      expect(link).toHaveAttribute("aria-current", "page");
+      expect(link).toHaveAttribute("aria-current", "true");
+      expect(link).toHaveAttribute("data-active");
     }
     for (const link of screen.getAllByRole("link", { name: "About" })) {
       expect(link).not.toHaveAttribute("aria-current");
@@ -37,7 +38,7 @@ describe("Navbar", () => {
     const { container } = renderNavbar();
     const menu = container.querySelector("details")!;
     menu.setAttribute("open", "");
-    fireEvent.click(menu.querySelector('a[href="/about"]')!);
+    fireEvent.click(menu.querySelector('a[href="/#about"]')!);
     expect(menu).not.toHaveAttribute("open");
   });
 });

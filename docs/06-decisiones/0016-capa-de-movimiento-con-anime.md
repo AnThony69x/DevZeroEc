@@ -26,3 +26,7 @@ El usuario pidió una experiencia de movimiento en toda la página con Anime.js 
 - JavaScript inicial sin cambios (203,5 kB gzip); el motor son ~23 kB adicionales diferidos (presupuesto de diferidos: 80 kB).
 - `::details-content` e `interpolate-size` no están en todos los navegadores: sin soporte, abren sin transición.
 - La capa se verifica en navegador real (jsdom no tiene `onScroll`/`IntersectionObserver` completos).
+
+## Cambio posterior (2026-12-02)
+
+`tilt` y `parallax` se eliminaron por no usarse en ninguna sección.

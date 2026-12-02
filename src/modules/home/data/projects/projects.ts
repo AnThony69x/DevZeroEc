@@ -30,8 +30,8 @@ export const PROJECTS = [
   {
     slug: "devzeroec",
     kind: "own",
-    image: "/images/projects/devzeroec-light.webp",
-    imageDark: "/images/projects/devzeroec-dark.webp",
+    image: "/images/projects/inicio-light.webp",
+    imageDark: "/images/projects/inicio-dark.webp",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "next-intl"],
   },
 ] as const satisfies readonly ProjectItem[];

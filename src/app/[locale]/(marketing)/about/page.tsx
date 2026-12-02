@@ -4,12 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import {
-  AboutSection,
-  CtaSection,
-  ProcessSection,
-  WhyUsSection,
-} from "@/modules/home";
+import { AboutSection, CtaSection, ProcessSection } from "@/modules/home";
 import { PageHeader } from "@/shared/components/layout/page-header";
 import { pageMetadata } from "@/shared/lib/seo";
 
@@ -37,9 +32,8 @@ export default async function AboutPage({
 
   return (
     <>
-      <PageHeader title={t("title")} description={t("text")} />
-      <AboutSection />
-      <WhyUsSection />
+      <PageHeader title={t("title")} description={t("text")} section="about" />
+      <AboutSection more={false} />
       <ProcessSection />
       <CtaSection />
       <PageMotion />

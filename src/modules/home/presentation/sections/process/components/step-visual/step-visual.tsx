@@ -1,4 +1,4 @@
-import { Check, Rocket, Server } from "lucide-react";
+import { Rocket, Server } from "lucide-react";
 import type { ReactNode } from "react";
 import type { ProcessStepId } from "@/modules/home/data";
 
@@ -46,19 +46,6 @@ const VISUALS: Record<ProcessStepId, ReactNode> = {
       <span className={`${bar} bg-primary ml-4 w-1/4`} />
     </div>
   ),
-  // Lista de comprobación
-  test: (
-    <div className="flex h-full flex-col justify-center gap-2.5">
-      {["w-3/4", "w-1/2", "w-2/3"].map((width) => (
-        <span key={width} className="flex items-center gap-2">
-          <span className="bg-primary text-on-primary flex size-4 items-center justify-center rounded">
-            <Check className="size-3" strokeWidth={3} />
-          </span>
-          <span className={`${bar} bg-foreground/30 ${width}`} />
-        </span>
-      ))}
-    </div>
-  ),
   // Despliegue
   launch: (
     <div className="flex h-full items-center gap-3">
@@ -69,19 +56,6 @@ const VISUALS: Record<ProcessStepId, ReactNode> = {
       <span className="bg-primary text-on-primary flex size-11 shrink-0 items-center justify-center rounded-full">
         <Rocket className="size-5" />
       </span>
-    </div>
-  ),
-  // Gráfico
-  evolve: (
-    <div className="flex h-full items-end gap-2">
-      {["h-1/4", "h-2/5", "h-1/3", "h-3/5", "h-1/2", "h-3/4", "h-full"].map(
-        (height, index) => (
-          <span
-            key={height}
-            className={`flex-1 rounded-t ${height} ${index === 6 ? "bg-accent" : "bg-primary/40"}`}
-          />
-        ),
-      )}
     </div>
   ),
 };

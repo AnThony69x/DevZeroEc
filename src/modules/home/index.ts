@@ -4,9 +4,8 @@ export { ServicesSection } from "./presentation/sections/services";
 export { TechnologiesSection } from "./presentation/sections/technologies";
 export { ProjectsSection } from "./presentation/sections/projects";
 export { ProcessSection } from "./presentation/sections/process";
-export { CtaSection } from "./presentation/sections/cta";
+export { CtaBand, CtaSection } from "./presentation/sections/cta";
 export { FaqSection } from "./presentation/sections/faq";
-export { WhyUsSection } from "./presentation/sections/why-us";
 
 import { PROJECTS } from "./data";
 
