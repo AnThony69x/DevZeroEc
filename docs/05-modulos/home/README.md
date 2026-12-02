@@ -6,17 +6,19 @@
 
 ## Secciones (en orden, cada una con ancla)
 
-| # | Sección | Ancla | Contenido | Efecto |
+| # | Sección | Ancla | Contenido | Efecto (fase 4) |
 | --- | --- | --- | --- | --- |
-| 1 | `hero-section` | `#inicio` | Lema, subtítulo, CTA a contacto | Terminal, spotlight, grid, code particles |
-| 2 | `about-section` | `#nosotros` | Quiénes somos | Text reveal |
-| 3 | `services-section` | `#servicios` | Tarjetas de `content/services.ts` | Glow cards |
-| 4 | `technologies-section` | `#tecnologias` | `content/technologies.ts` | — |
-| 5 | `projects-section` | `#proyectos` | `content/projects.ts` (se oculta si está vacío) | — |
-| 6 | `process-section` | `#proceso` | `content/process.ts` | Scroll reveal |
-| 7 | `cta-section` | `#contacto` | Llamada final a `/contact` | Magnetic button |
+| 1 | `hero-section` | — (es el `<h1>`) | Lema, descripción, CTA a `/contact` y a `#services`, terminal decorativa | Terminal animada, spotlight, grid, code particles |
+| 2 | `about-section` | `#about` | Quiénes somos + 3 principios (`content/about.ts`) | Text reveal |
+| 3 | `services-section` | `#services` | Tarjetas de `content/services.ts` | Glow cards |
+| 4 | `technologies-section` | `#technologies` | `content/technologies.ts` | — |
+| 5 | `projects-section` | `#projects` | `content/projects.ts`. **No se muestra mientras esté vacío** (y su enlace tampoco) | — |
+| 6 | `process-section` | `#process` | `content/process.ts`, lista ordenada | Scroll reveal |
+| 7 | `cta-section` | `#contact` | Llamada final a `/contact` | Magnetic button |
 
-Los anclas son **iguales en ambos idiomas** (`#services`, `#technologies`…, definidos en `src/content/site.ts`); lo que se traduce es el texto del enlace. La navbar ya los enlaza; los destinos llegan con las secciones (fase 3).
+Piezas: `hero-terminal`, `service-card`, `technology-list` en `modules/home/presentation/components/`; `Section` (ancla + `aria-labelledby`) y `SectionHeading` son compartidas. Cada sección es un Server Component síncrono con `useTranslations`, sin texto escrito a mano.
+
+Los anclas son **iguales en ambos idiomas** (`#services`, `#technologies`…, definidos en `src/content/site.ts`); lo que se traduce es el texto del enlace. La navbar los enlaza. `/contact` no existe hasta la fase 6: los botones de contacto llevan a una 404 hasta entonces.
 
 ## Datos y textos
 

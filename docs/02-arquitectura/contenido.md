@@ -35,6 +35,10 @@ SERVICES.map(s => <ServiceCard key={s.slug} icon={s.icon} title={t(`${s.slug}.ti
 | `process.ts` | pasos del proceso (orden, icono) |
 | `site.ts` | nombre, URL base, redes sociales, claves de navegación |
 
+## Las claves están tipadas
+
+`ServiceSlug`, `PrincipleId`, `ProcessStepId` y `ProjectSlug` se derivan de las listas de `content/` (`as const`). Una sección que pide `items.${slug}.title` falla en `pnpm typecheck` si añades un slug sin su texto, y `src/content/content.test.ts` lo comprueba además en los dos idiomas. Única excepción: `ProjectsSection`, mientras la lista esté vacía, convierte las claves con `as never` (comentado en el código).
+
 ## Reglas
 
 - `content/` no importa nada del proyecto (solo tipos de iconos). Cualquier módulo puede importarlo.

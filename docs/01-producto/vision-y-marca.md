@@ -38,6 +38,8 @@ Métrica principal: solicitudes de contacto enviadas.
 | Dominio y correo | Dominio final y correo que recibe los contactos | TBD |
 | Objetivo medible | Cuántas solicitudes de contacto esperamos al mes | TBD |
 
+> La landing ya está construida con **contenido provisional** para los puntos "Servicios", "Diferenciador", "Proceso de trabajo" y "Tecnologías"; ver [contenido-provisional.md](contenido-provisional.md).
+
 ## Tono
 
 Técnico, directo y seguro. Estética de terminal / código, sin perder claridad para clientes no técnicos.

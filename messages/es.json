@@ -21,19 +21,108 @@
     }
   },
   "Nav": {
+    "about": "Nosotros",
     "services": "Servicios",
     "technologies": "Tecnologías",
     "projects": "Proyectos",
     "process": "Proceso",
     "contact": "Contacto"
   },
+  "Hero": {
+    "eyebrow": "Software Engineering · Digital Innovation",
+    "title": "We build <accent>what's next.</accent>",
+    "text": "Diseñamos y desarrollamos soluciones tecnológicas para convertir ideas en productos digitales.",
+    "primary": "Cotiza tu proyecto",
+    "secondary": "Ver servicios"
+  },
+  "About": {
+    "title": "Quiénes somos",
+    "text": "Somos un equipo de ingenieros de software que convierte ideas en productos digitales. Trabajamos de forma cercana, iterativa y transparente, desde la primera conversación hasta la puesta en producción.",
+    "principles": {
+      "quality": {
+        "title": "Código limpio",
+        "text": "Arquitectura clara y pruebas, para que el producto sea fácil de mantener."
+      },
+      "delivery": {
+        "title": "Entregas iterativas",
+        "text": "Avances visibles en ciclos cortos, con tu opinión en cada paso."
+      },
+      "communication": {
+        "title": "Comunicación directa",
+        "text": "Hablamos claro y con frecuencia, sin tecnicismos innecesarios."
+      }
+    }
+  },
+  "Services": {
+    "title": "Servicios",
+    "text": "Todo lo necesario para llevar tu idea de la pantalla a producción.",
+    "items": {
+      "web": {
+        "title": "Desarrollo web",
+        "summary": "Sitios y aplicaciones web rápidos, accesibles y escalables."
+      },
+      "mobile": {
+        "title": "Apps móviles",
+        "summary": "Aplicaciones para iOS y Android pensadas para tus usuarios."
+      },
+      "custom": {
+        "title": "Software a medida",
+        "summary": "Sistemas internos y plataformas adaptados a tu operación."
+      },
+      "integrations": {
+        "title": "Integraciones y APIs",
+        "summary": "Conectamos tus sistemas y servicios para que trabajen juntos."
+      },
+      "design": {
+        "title": "Diseño UI/UX",
+        "summary": "Interfaces claras y atractivas, validadas con usuarios reales."
+      },
+      "consulting": {
+        "title": "Consultoría técnica",
+        "summary": "Arquitectura, revisión de código y acompañamiento a tu equipo."
+      }
+    }
+  },
+  "Technologies": {
+    "title": "Tecnologías",
+    "text": "Herramientas modernas, elegidas según las necesidades de cada proyecto.",
+    "listLabel": "Tecnologías que utilizamos"
+  },
+  "Projects": {
+    "title": "Proyectos",
+    "text": "Una selección de lo que hemos construido.",
+    "items": {}
+  },
+  "Process": {
+    "title": "Cómo trabajamos",
+    "text": "Un proceso claro, de la idea a producción.",
+    "steps": {
+      "discover": {
+        "title": "Descubrimiento",
+        "text": "Entendemos tu negocio, tus usuarios y los objetivos del proyecto."
+      },
+      "design": {
+        "title": "Diseño",
+        "text": "Definimos la solución, la arquitectura y la experiencia de usuario."
+      },
+      "build": {
+        "title": "Desarrollo",
+        "text": "Construimos en ciclos cortos, con revisiones y pruebas continuas."
+      },
+      "launch": {
+        "title": "Lanzamiento y soporte",
+        "text": "Publicamos, medimos y seguimos mejorando contigo."
+      }
+    }
+  },
+  "Cta": {
+    "title": "¿Tienes una idea? Hagámosla realidad.",
+    "text": "Cuéntanos sobre tu proyecto y te responderemos con una propuesta.",
+    "button": "Solicitar cotización"
+  },
   "Footer": {
     "subtitle": "Software Engineering · Digital Innovation",
     "rights": "© {year} DevZeroEc. Todos los derechos reservados."
-  },
-  "Home": {
-    "title": "Sitio en construcción",
-    "text": "Pronto encontrarás aquí nuestros servicios y proyectos."
   },
   "NotFound": {
     "title": "Página no encontrada",

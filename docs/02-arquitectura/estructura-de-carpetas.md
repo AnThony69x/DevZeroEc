@@ -35,14 +35,19 @@ DevZeroEc/
 │   │   └── sitemap.ts               # fase 5
 │   │
 │   ├── content/                     # datos estructurales NO traducibles, tipados
-│   │   ├── services.ts
+│   │   ├── services.ts              # slug + icono (texto: messages → Services.items.<slug>)
+│   │   ├── about.ts                 # principios
 │   │   ├── technologies.ts
-│   │   ├── projects.ts
+│   │   ├── projects.ts              # vacío a propósito (no se inventan proyectos)
 │   │   ├── process.ts
-│   │   └── site.ts                  # nombre, URL, redes, navegación (claves)
+│   │   ├── terminal.ts              # líneas decorativas del Hero
+│   │   ├── *.test.ts                # content.test.ts: cada elemento tiene sus textos en es y en
+│   │   └── site.ts                  # nombre y navegación (claves)
 │   │
 │   ├── modules/
-│   │   ├── home/presentation/{sections,components}/
+│   │   ├── home/presentation/
+│   │   │   ├── sections/            # hero, about, services, technologies, projects, process, cta (+ sections.test.tsx)
+│   │   │   └── components/          # hero-terminal, service-card, technology-list
 │   │   └── contact/
 │   │       ├── domain/
 │   │       │   ├── entities/contact-message.ts
@@ -90,7 +95,7 @@ DevZeroEc/
 | Una ruta nueva | `src/app/[locale]/(marketing)/<ruta>/page.tsx` |
 | Una sección de la landing | `src/modules/home/presentation/sections/` |
 | Un componente usado por 2+ módulos | `src/shared/presentation/components/ui/` |
-| Navbar, footer, container | `src/shared/presentation/components/layout/` |
+| Navbar, footer, container, `Section` (ancla de sección) | `src/shared/presentation/components/layout/` |
 | Un fondo o efecto decorativo | `src/shared/presentation/components/animations/` |
 | Un texto visible | `messages/es.json` **y** `messages/en.json` |
 | Una lista de servicios/tecnologías/proyectos | `src/content/*.ts` (estructura) + `messages` (textos) |

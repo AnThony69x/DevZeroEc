@@ -12,6 +12,7 @@ Stack: Next.js (App Router) + TypeScript estricto + Tailwind CSS + next-intl (es
 | Carpeta | Documento | Tema |
 | --- | --- | --- |
 | `01-producto/` | [vision-y-marca.md](docs/01-producto/vision-y-marca.md) | Producto, marca, mensaje, lo que falta definir |
+| | [contenido-provisional.md](docs/01-producto/contenido-provisional.md) | **Qué textos y datos de la landing son provisionales** y qué los desbloquea |
 | | [roadmap.md](docs/01-producto/roadmap.md) | Fases y estado del trabajo |
 | `02-arquitectura/` | [capas.md](docs/02-arquitectura/capas.md) | Capas y reglas de dependencia |
 | | [estructura-de-carpetas.md](docs/02-arquitectura/estructura-de-carpetas.md) | Dónde va cada archivo |

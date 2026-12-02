@@ -1,22 +1,30 @@
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { Container } from "@/shared/presentation/components/layout/container";
+import { AboutSection } from "@/modules/home/presentation/sections/about-section";
+import { CtaSection } from "@/modules/home/presentation/sections/cta-section";
+import { HeroSection } from "@/modules/home/presentation/sections/hero-section";
+import { ProcessSection } from "@/modules/home/presentation/sections/process-section";
+import { ProjectsSection } from "@/modules/home/presentation/sections/projects-section";
+import { ServicesSection } from "@/modules/home/presentation/sections/services-section";
+import { TechnologiesSection } from "@/modules/home/presentation/sections/technologies-section";
 
-// Marcador provisional: las secciones de la landing llegan en la fase 3.
+// La página solo compone secciones; el contenido vive en modules/home y en messages/.
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations("Home");
 
   return (
-    <Container className="py-24">
-      <h1 className="font-display text-foreground text-4xl font-semibold tracking-tight sm:text-5xl">
-        {t("title")}
-      </h1>
-      <p className="text-muted mt-4 max-w-xl text-lg">{t("text")}</p>
-    </Container>
+    <>
+      <HeroSection />
+      <AboutSection />
+      <ServicesSection />
+      <TechnologiesSection />
+      <ProjectsSection />
+      <ProcessSection />
+      <CtaSection />
+    </>
   );
 }

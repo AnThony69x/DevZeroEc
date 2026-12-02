@@ -40,7 +40,7 @@
 | `docs/<nombre>` | Solo documentación |
 
 - **Modo actual (desarrollo sin PR):** mientras el proyecto se construye entre pocas personas y no hay nada publicado, no se usan PR. Cada tarea va en su `feature/*`; al terminar y pasar `/verificar` se integra en `develop` con un merge local (con permiso). Nada se sube a GitHub hasta que se autorice. Al empezar a publicar o a trabajar en paralelo se vuelve al flujo con PR (y se activa la protección de ramas).
-- `main` se actualiza solo desde `develop`, por PR (o, en el modo actual, con un merge local autorizado). Nada de push directo a `main` ni a `develop` salvo la documentación inicial.
+- **`main` solo se actualiza al terminar las fases** (versión estable), desde `develop` y con autorización explícita. Mientras tanto todo el desarrollo se integra en `develop`. Con el flujo de PR, `main` se actualiza por PR. Nada de push directo a `main`.
 - Commits con [Conventional Commits](https://www.conventionalcommits.org/es/): `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, `style:`, `perf:`.
 - Un commit = un cambio coherente. Mensaje en español, imperativo o descriptivo, ≤ 72 caracteres en la primera línea.
 - **Sin atribución a herramientas de IA** en commits ni PR.

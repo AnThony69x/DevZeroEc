@@ -44,7 +44,7 @@ Prettier con `prettier-plugin-tailwindcss` (ordena clases). Se ejecuta en pre-co
 | `pnpm build` | Build de producción |
 | `pnpm lint` | ESLint (incluye fronteras) |
 | `pnpm typecheck` | `next typegen && tsc --noEmit` (Next 16 genera tipos globales como `LayoutProps`; sin `typegen`, el typecheck falla en un checkout limpio) |
-| `pnpm test` | Vitest: 32 pruebas (paridad de idiomas, contraste de temas, selector de tema, contenido) |
+| `pnpm test` | Vitest: 73 pruebas (paridad de idiomas, contraste de temas, selector de tema, contenido y estructura de la landing) |
 | `pnpm test:e2e` | Playwright |
 | `pnpm check:i18n` | Solo las pruebas de paridad es/en y de contenido |
 | `pnpm format` | Prettier |

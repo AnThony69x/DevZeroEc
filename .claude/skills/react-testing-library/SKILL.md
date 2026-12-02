@@ -9,6 +9,7 @@ description: Escribe pruebas de componentes React con Testing Library y Vitest e
 
 - Vitest 5.1.2, `jsdom`, `@testing-library/react` 16.3.3, `@testing-library/jest-dom` 8.0.0. Config en `vitest.config.ts`; pruebas junto al archivo (`x.test.tsx`). Estrategia general: `docs/04-desarrollo/testing.md`.
 - **Ya existe `src/test/setup.ts`** (registrado en `setupFiles`): carga `@testing-library/jest-dom/vitest`, limpia el DOM tras cada prueba (Vitest no activa `globals`) y define un `matchMedia` falso que jsdom no trae. Modelo de prueba real: `src/shared/presentation/components/layout/theme-toggle.test.tsx`. La configuración es `vitest.config.mts`.
+- Si un componente importa `@/i18n/navigation` (`Link`, `usePathname`…), `next-intl` debe procesarlo Vite: ya está en `vitest.config.mts` (`test.server.deps.inline: ["next-intl"]`); sin eso falla con "Cannot find module next/navigation". Modelo para secciones: `src/modules/home/presentation/sections/sections.test.tsx`.
 - `@testing-library/user-event` **no está instalado**. Usa `fireEvent`, o añádelo justificándolo en `docs/02-arquitectura/stack.md`.
 
 ## Procedimiento

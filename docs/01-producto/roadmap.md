@@ -6,7 +6,7 @@ Se avanza **fase por fase**. Marcar `[x]` al terminar cada tarea y anotar el ava
 - [x] Documentación modular y ADR iniciales
 - [ ] Completar los TBD de [vision-y-marca.md](vision-y-marca.md) (servicios, público, diferenciador)
 - [ ] Logotipo y favicon (variantes clara y oscura)
-- [ ] Textos de cada sección en español e inglés
+- [ ] Textos de cada sección en español e inglés: **sustituir el [contenido provisional](contenido-provisional.md)** (servicios, tecnologías, proceso, "Quiénes somos", lema)
 
 ## Fase 1 — Configuración del proyecto
 - [x] Crear proyecto Next.js con pnpm ([setup.md](../04-desarrollo/setup.md))
@@ -25,13 +25,14 @@ Se avanza **fase por fase**. Marcar `[x]` al terminar cada tarea y anotar el ava
 - [x] `src/content/site.ts`
 
 ## Fase 3 — Landing principal (estática)
-- [ ] Hero
-- [ ] About
-- [ ] Services
-- [ ] Technologies
-- [ ] Projects (solo si hay proyectos reales)
-- [ ] Process
-- [ ] CTA
+**Hecha con contenido provisional** ([contenido-provisional.md](contenido-provisional.md)).
+- [x] Hero (con ilustración de terminal estática)
+- [x] About
+- [x] Services
+- [x] Technologies
+- [x] Projects (la sección existe y se oculta mientras no haya proyectos reales)
+- [x] Process
+- [x] CTA
 
 ## Fase 4 — Experiencia interactiva
 - [ ] Motion provider con reduced motion

@@ -6,6 +6,7 @@ Cada carpeta agrupa un área. Lee primero [`../CLAUDE.md`](../CLAUDE.md) (reglas
 docs/
 ├── 01-producto/        qué construimos y para quién
 │   ├── vision-y-marca.md
+│   ├── contenido-provisional.md
 │   └── roadmap.md
 ├── 02-arquitectura/    cómo está organizado el código
 │   ├── capas.md

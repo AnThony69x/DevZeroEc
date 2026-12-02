@@ -9,5 +9,7 @@ export default defineConfig({
     environment: "jsdom",
     include: ["src/**/*.test.{ts,tsx}"],
     setupFiles: ["./src/test/setup.ts"],
+    // next-intl importa "next/navigation" sin extensión; Node no la resuelve, Vite sí.
+    server: { deps: { inline: ["next-intl"] } },
   },
 });
