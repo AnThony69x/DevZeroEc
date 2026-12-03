@@ -19,6 +19,49 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 
 ## Entradas
 
+## 2026-12-02 · El título sin botón de pausa visible
+
+- **Qué se hizo:** se quita el botón de pausa de debajo del título.
+- **Archivos / módulos:** `typed-title`, `hero-content`, ADR-0020.
+- **Decisiones:** a petición del usuario. Queda un control que solo aparece al enfocarlo con el teclado, para no perder la forma de detener el movimiento (WCAG 2.2.2).
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ · `pnpm check:i18n` ✅ · `pnpm build` ✅ · `pnpm e2e` ✅ · Chrome: botón invisible, texto en marcha, visible al enfocar con teclado.
+- **Commit:** `89185b2`
+
+## 2026-12-02 · El título del Hero se escribe y se borra
+
+- **Qué se hizo:** la segunda línea del título alterna «soluciones digitales», «aplicaciones web», «aplicaciones móviles» y «software a medida», con cursor y botón de pausa.
+- **Archivos / módulos:** `hero/components/{typed-title,hero-content}`, `messages/*`, `CLAUDE.md` (regla 12), ADR-0020.
+- **Decisiones:** [ADR-0020](docs/06-decisiones/0020-titulo-que-se-escribe.md). Frases tomadas de los servicios ya publicados.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (226) · `pnpm check:i18n` ✅ · `pnpm build` ✅ · `pnpm e2e` ✅ (34) · Chrome a 1920, 390 y 360 px: escribe y borra sin mover la página, fijo con movimiento reducido · Lighthouse local 100/100/100/100, LCP 0,9 s, CLS 0,001.
+- **Commit:** `89185b2`
+
+## 2026-12-02 · Logotipo definitivo junto al nombre
+
+- **Qué se hizo:** el usuario cambió el logotipo por una versión plana de dos azules; sustituye al anterior en favicon e iconos y se coloca junto a «DevZeroEc» en la barra y el pie. Capturas del sitio rehechas (`portada-*.webp`). Corregido un desbordamiento a 320 px en la línea de tiempo que ya existía.
+- **Archivos / módulos:** `public/brand/devzeroec-logo.png`, `src/app/{favicon.ico,icon.png,apple-icon.png}`, `navbar`, `footer`, `process-section`, `data/projects`, `public/images/projects/`.
+- **Decisiones:** fondo verde retirado y los dos colores planos conservados. En tema oscuro lleva una placa clara. Bajo 360 px la barra lo oculta por espacio.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ · `pnpm check:i18n` ✅ · `pnpm build` ✅ · `pnpm e2e` ✅ (34) · Chrome: logo nuevo en claro y oscuro, sin desbordamiento a 320, 360, 390, 768 y 1024 px.
+- **Pendiente / riesgos:** el azul del logotipo no coincide con la paleta verde; en pestañas oscuras la mitad azul oscuro del favicon se ve poco.
+- **Commit:** `89185b2`
+
+## 2026-12-02 · Logotipo, favicon y preparación para verlo en Vercel
+
+- **Qué se hizo:** se quitó el fondo verde al logotipo entregado y se generaron `favicon.ico`, `icon.png`, `apple-icon.png` (sobre blanco) y el original sin fondo en `public/brand/devzeroec-logo.png`. Sin dominio propio, la URL del sitio sale de Vercel y `robots.txt` pide no indexar.
+- **Archivos / módulos:** `src/app/{favicon.ico,icon.png,apple-icon.png,robots.ts}`, `public/brand/`, `shared/lib/seo`, pruebas, `ci-y-despliegue.md`, roadmap.
+- **Decisiones:** el logotipo no se redibuja ni se recolorea; la barra y el pie conservan el cuadro verde hasta que se pida cambiarlo. No se desplegó: requiere la cuenta del usuario.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (223) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · `pnpm e2e` ✅ (34) · con `next start`: iconos y logo responden 200 y `robots.txt` bloquea sin dominio.
+- **Pendiente / riesgos:** las partes oscuras del logo contrastan poco sobre fondo oscuro; el logo es azul y la paleta del sitio verde.
+- **Commit:** `89185b2`
+
+## 2026-12-02 · Fase 8: cabeceras de seguridad, e2e y Lighthouse
+
+- **Qué se hizo:** cabeceras de seguridad (CSP, anti-iframe, HSTS y otras) sin `x-powered-by`; 34 pruebas Playwright (axe en 5 páginas × es/en × claro/oscuro, cabeceras, 404, navegación, tema, teclado, formulario vacío, idioma, menú móvil); Lighthouse CI; la CI ejecuta ambos. Corregidos dos fallos que salieron: nombre accesible del selector de idioma («ES, Español») y el enlace genérico «Learn more» en inglés («More about us»).
+- **Archivos / módulos:** `next.config.ts`, `playwright.config.ts`, `tests/e2e/`, `lighthouserc.json`, `ci.yml`, `package.json`, `.gitignore`, `language-switcher`, `messages/en.json`, documentación.
+- **Decisiones:** CSP sin nonce para mantener las páginas estáticas. En axe se excluye un falso positivo solo en las tarjetas de servicio. Lighthouse no sube informes a ningún servicio.
+- **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (220) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · `pnpm e2e` ✅ (34) · Lighthouse local en `/es`, `/en` y `/es/contact`: 100 en rendimiento, accesibilidad, buenas prácticas y SEO · `pnpm audit` sin vulnerabilidades conocidas.
+- **Pendiente / riesgos:** despliegue en Vercel, dominio y Resend; la CI nueva aún no ha corrido en GitHub.
+- **Commit:** `89185b2`
+
 ## 2026-12-02 · Captura actualizada y PR de develop a main
 
 - **Qué se hizo:** captura del sitio en Productos rehecha (sin el botón «Sistema»); se guarda en un commit todo lo pendiente y se abre un PR de `develop` a `main`.

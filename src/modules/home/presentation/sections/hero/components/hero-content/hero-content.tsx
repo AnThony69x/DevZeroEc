@@ -1,6 +1,9 @@
 import { useTranslations } from "next-intl";
+import { TypedTitle } from "../typed-title";
 
-/** Línea superior, <h1> (LCP: no espera a ningún efecto) y párrafo. */
+const PHRASES = ["digital", "web", "mobile", "custom"] as const;
+
+/** Línea superior, <h1> (LCP: se pinta completo desde el servidor) y párrafo. */
 export function HeroContent() {
   const t = useTranslations("Hero");
 
@@ -10,15 +13,14 @@ export function HeroContent() {
         <span aria-hidden className="bg-primary size-1.5 rounded-full" />
         {t("eyebrow")}
       </p>
-      <h1
-        id="hero-title"
-        className="font-display text-foreground mx-auto mt-6 max-w-4xl text-4xl font-semibold tracking-tighter text-balance sm:text-6xl lg:text-7xl"
-      >
-        {t.rich("title", {
-          accent: (chunks) => <span className="text-primary">{chunks}</span>,
-        })}
-      </h1>
-      <p className="text-muted mx-auto mt-6 max-w-2xl text-lg text-pretty">
+      <TypedTitle
+        title={t("title")}
+        lead={t("titleLead")}
+        phrases={PHRASES.map((id) => t(`phrases.${id}`))}
+        pauseLabel={t("pause")}
+        resumeLabel={t("resume")}
+      />
+      <p className="text-muted mx-auto mt-10 max-w-2xl text-lg text-pretty">
         {t("text")}
       </p>
     </>

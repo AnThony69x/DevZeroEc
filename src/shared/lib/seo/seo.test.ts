@@ -18,7 +18,14 @@ describe("seo", () => {
 
   it("usa localhost si no hay variable", () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "");
     expect(getSiteUrl()).toBe("http://localhost:3000");
+  });
+
+  it("sin dominio propio usa la dirección que da Vercel", () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "demo.vercel.app");
+    expect(getSiteUrl()).toBe("https://demo.vercel.app");
   });
 
   it("construye rutas con idioma", () => {
