@@ -1,4 +1,5 @@
 import { Menu } from "lucide-react";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/shared/components/layout/container";
@@ -38,9 +39,13 @@ export function Navbar({
           href="/"
           className="font-display text-foreground flex items-center gap-2 text-lg font-semibold tracking-tight"
         >
-          <span
-            aria-hidden
-            className="bg-primary size-2.5 rounded-[3px] max-sm:hidden"
+          <Image
+            src="/brand/devzeroec-logo.png"
+            alt=""
+            width={32}
+            height={32}
+            // En oscuro, placa clara: la mitad azul oscuro del logo se perdería sobre el fondo.
+            className="dark:bg-foreground size-7 shrink-0 rounded-md max-[359px]:hidden sm:size-8 dark:p-0.5"
           />
           {brand}
         </Link>

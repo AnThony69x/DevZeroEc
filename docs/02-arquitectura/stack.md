@@ -58,3 +58,4 @@ Principio: **se instala una librería cuando existe una necesidad concreta**, no
 | 2026-12-01 | `lucide-react` | 1.84.0 | Única familia de iconos (fase 2) |
 | 2026-12-01 | `clsx`, `tailwind-merge` | 2.1.1 / 3.7.2 | Utilidad `cn()` (fase 2). Sin `class-variance-authority`: [ADR-0009](../06-decisiones/0009-componentes-base-propios.md) |
 | 2026-12-01 | `vitest`, `@vitejs/plugin-react`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom` | 5.1.2 / 6.3.0 / 31.0.1 / 16.3.3 / 8.0.0 | Pruebas unitarias y de componentes |
+| 2026-12-02 | `@playwright/test`, `@axe-core/playwright` (desarrollo) | 1.65.2 / 4.14.1 | e2e y accesibilidad sobre el build (fase 8). Lighthouse CI no se instala: la CI lo ejecuta con `pnpm dlx @lhci/cli@0.16.1` |

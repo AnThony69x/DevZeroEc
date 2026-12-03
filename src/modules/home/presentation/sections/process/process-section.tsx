@@ -77,7 +77,7 @@ export function ProcessSection() {
                 </span>
                 <div
                   className={cx(
-                    "border-border bg-surface group-data-[state=current]:border-primary rounded-2xl border p-5 transition-[border-color,box-shadow] duration-300 group-data-[state=current]:shadow-[0_12px_40px_var(--glow)] motion-reduce:transition-none lg:row-start-1",
+                    "border-border bg-surface group-data-[state=current]:border-primary min-w-0 rounded-2xl border p-5 transition-[border-color,box-shadow] duration-300 group-data-[state=current]:shadow-[0_12px_40px_var(--glow)] motion-reduce:transition-none lg:row-start-1",
                     right ? "lg:col-start-3" : "lg:col-start-1",
                   )}
                 >

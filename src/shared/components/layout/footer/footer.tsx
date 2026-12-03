@@ -1,4 +1,5 @@
 import { ArrowUp, Link2, Mail, MessageCircle } from "lucide-react";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/shared/components/layout/container";
 
@@ -45,7 +46,13 @@ export function Footer({
       >
         <div className="lg:col-span-2">
           <p className="font-display text-foreground flex items-center gap-2 text-lg font-semibold">
-            <span aria-hidden className="bg-primary size-2.5 rounded-[3px]" />
+            <Image
+              src="/brand/devzeroec-logo.png"
+              alt=""
+              width={32}
+              height={32}
+              className="dark:bg-foreground size-8 shrink-0 rounded-md dark:p-0.5"
+            />
             {brand}
           </p>
           <p className="text-muted mt-2 font-mono text-xs tracking-wide uppercase">

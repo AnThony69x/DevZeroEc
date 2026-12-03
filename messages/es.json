@@ -33,10 +33,19 @@
   },
   "Hero": {
     "eyebrow": "Software factory · Ecuador",
-    "title": "Transformamos ideas en <accent>soluciones digitales.</accent>",
+    "title": "Transformamos ideas en soluciones digitales.",
     "text": "Software a medida para hacer crecer tu negocio y simplificar tus procesos.",
     "primary": "Iniciar un proyecto",
-    "secondary": "Ver productos"
+    "secondary": "Ver productos",
+    "titleLead": "Transformamos ideas en",
+    "phrases": {
+      "digital": "soluciones digitales.",
+      "web": "aplicaciones web.",
+      "mobile": "aplicaciones móviles.",
+      "custom": "software a medida."
+    },
+    "pause": "Pausar animación del título",
+    "resume": "Reanudar animación del título"
   },
   "About": {
     "title": "Creamos soluciones con propósito.",

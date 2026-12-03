@@ -21,7 +21,8 @@ export function LanguageSwitcher() {
               lang={locale}
               hrefLang={locale}
               title={t(locale)}
-              aria-label={t(locale)}
+              // El nombre accesible empieza por el texto visible («ES»): WCAG 2.5.3.
+              aria-label={`${locale.toUpperCase()}, ${t(locale)}`}
               aria-current={locale === current ? "true" : undefined}
               className="text-muted hover:text-foreground aria-[current=true]:bg-elevated aria-[current=true]:text-primary flex h-9 min-w-9 items-center justify-center rounded-[5px] px-2 font-mono text-xs font-medium uppercase transition-colors max-sm:h-8 max-sm:min-w-8"
             >

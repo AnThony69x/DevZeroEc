@@ -33,10 +33,19 @@
   },
   "Hero": {
     "eyebrow": "Software factory · Ecuador",
-    "title": "We turn ideas into <accent>digital solutions.</accent>",
+    "title": "We turn ideas into digital solutions.",
     "text": "Custom software to grow your business and simplify your processes.",
     "primary": "Start a project",
-    "secondary": "See products"
+    "secondary": "See products",
+    "titleLead": "We turn ideas into",
+    "phrases": {
+      "digital": "digital solutions.",
+      "web": "web applications.",
+      "mobile": "mobile apps.",
+      "custom": "custom software."
+    },
+    "pause": "Pause title animation",
+    "resume": "Resume title animation"
   },
   "About": {
     "title": "We create solutions with purpose.",
@@ -62,7 +71,7 @@
         "text": "No jargon: you know what is done and what is left."
       }
     },
-    "more": "Learn more"
+    "more": "More about us"
   },
   "Services": {
     "title": "Solutions for your business.",

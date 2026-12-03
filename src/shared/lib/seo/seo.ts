@@ -2,9 +2,16 @@ import { routing } from "@/i18n/routing";
 
 const FALLBACK_URL = "http://localhost:3000";
 
-/** URL pública del sitio, sin barra final. Variable pública: NEXT_PUBLIC_SITE_URL (docs/04-desarrollo/setup.md). */
+/**
+ * URL pública del sitio, sin barra final: NEXT_PUBLIC_SITE_URL (el dominio propio) o, sin dominio
+ * todavía, la dirección *.vercel.app que Vercel entrega al servidor (docs/04-desarrollo/setup.md).
+ */
 export function getSiteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL || FALLBACK_URL).replace(/\/+$/, "");
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  return (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (vercel ? `https://${vercel}` : FALLBACK_URL)
+  ).replace(/\/+$/, "");
 }
 
 /** Ruta con idioma: ("es", "/") → "/es"; ("en", "/contact") → "/en/contact". */

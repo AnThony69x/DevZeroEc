@@ -5,7 +5,8 @@ Se avanza **fase por fase**. Marcar `[x]` al terminar cada tarea y anotar el ava
 ## Fase 0 — Documentación, marca y contenido
 - [x] Documentación modular y ADR iniciales
 - [ ] Completar los TBD de [vision-y-marca.md](vision-y-marca.md) (servicios, público, diferenciador)
-- [ ] Logotipo y favicon (variantes clara y oscura)
+- [x] Logotipo y favicon
+- [ ] Variante del logotipo para fondo oscuro
 - [ ] Textos de cada sección en español e inglés: **sustituir el [contenido provisional](contenido-provisional.md)** (servicios, tecnologías, proceso, "Quiénes somos", lema)
 
 ## Fase 1 — Configuración del proyecto
@@ -75,7 +76,7 @@ Va antes de optimizar: no tiene sentido medir páginas que aún cambian. El siti
 - [ ] Logo, favicon y más proyectos reales
 
 ## Fase 8 — Optimización y despliegue
-- [ ] Playwright e2e + axe (es/en, claro/oscuro)
-- [ ] Lighthouse CI ≥ 90 / SEO ≥ 95
-- [ ] Cabeceras de seguridad
+- [x] Playwright e2e + axe (es/en, claro/oscuro)
+- [x] Lighthouse CI ≥ 90 / SEO ≥ 95 (verificado en local; falta verlo en GitHub)
+- [x] Cabeceras de seguridad
 - [ ] Vercel + dominio + Resend verificado ([ci-y-despliegue.md](../04-desarrollo/ci-y-despliegue.md))

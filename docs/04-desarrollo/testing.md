@@ -29,3 +29,7 @@ Secciones puramente visuales, animaciones y efectos (se revisan a mano y con Lig
 
 ## Verificación en navegador real (efectos)
 Los efectos de cursor y el canvas no se prueban bien en jsdom. En la fase 4 se verificaron con `next start` y Chrome headless por el protocolo de depuración (37 comprobaciones). Para que el modo headless tenga ratón hay que lanzar Chrome con `--blink-settings=primaryPointerType=4,availablePointerTypes=4,primaryHoverType=2,availableHoverTypes=2`: la emulación por CDP de `pointer`/`hover` se ignora. El guion es desechable y no está en el repositorio; el e2e permanente llega en la fase 8 (Playwright).
+
+## Ejecutar e2e
+
+`pnpm exec playwright install chromium` (una vez), `pnpm build` y `pnpm e2e`. Las pruebas están en `tests/e2e/`. El formulario solo se envía vacío: no se manda ningún correo; el envío simulado completo está en las pruebas de la Server Action.
