@@ -25,7 +25,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Archivos / módulos:** `typed-title`, `hero-content`, ADR-0020.
 - **Decisiones:** a petición del usuario. Queda un control que solo aparece al enfocarlo con el teclado, para no perder la forma de detener el movimiento (WCAG 2.2.2).
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ · `pnpm check:i18n` ✅ · `pnpm build` ✅ · `pnpm e2e` ✅ · Chrome: botón invisible, texto en marcha, visible al enfocar con teclado.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `89185b2`
 
 ## 2026-12-02 · El título del Hero se escribe y se borra
 
@@ -33,7 +33,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Archivos / módulos:** `hero/components/{typed-title,hero-content}`, `messages/*`, `CLAUDE.md` (regla 12), ADR-0020.
 - **Decisiones:** [ADR-0020](docs/06-decisiones/0020-titulo-que-se-escribe.md). Frases tomadas de los servicios ya publicados.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (226) · `pnpm check:i18n` ✅ · `pnpm build` ✅ · `pnpm e2e` ✅ (34) · Chrome a 1920, 390 y 360 px: escribe y borra sin mover la página, fijo con movimiento reducido · Lighthouse local 100/100/100/100, LCP 0,9 s, CLS 0,001.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `89185b2`
 
 ## 2026-12-02 · Logotipo definitivo junto al nombre
 
@@ -42,7 +42,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** fondo verde retirado y los dos colores planos conservados. En tema oscuro lleva una placa clara. Bajo 360 px la barra lo oculta por espacio.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ · `pnpm check:i18n` ✅ · `pnpm build` ✅ · `pnpm e2e` ✅ (34) · Chrome: logo nuevo en claro y oscuro, sin desbordamiento a 320, 360, 390, 768 y 1024 px.
 - **Pendiente / riesgos:** el azul del logotipo no coincide con la paleta verde; en pestañas oscuras la mitad azul oscuro del favicon se ve poco.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `89185b2`
 
 ## 2026-12-02 · Logotipo, favicon y preparación para verlo en Vercel
 
@@ -51,7 +51,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** el logotipo no se redibuja ni se recolorea; la barra y el pie conservan el cuadro verde hasta que se pida cambiarlo. No se desplegó: requiere la cuenta del usuario.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (223) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · `pnpm e2e` ✅ (34) · con `next start`: iconos y logo responden 200 y `robots.txt` bloquea sin dominio.
 - **Pendiente / riesgos:** las partes oscuras del logo contrastan poco sobre fondo oscuro; el logo es azul y la paleta del sitio verde.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `89185b2`
 
 ## 2026-12-02 · Fase 8: cabeceras de seguridad, e2e y Lighthouse
 
@@ -60,7 +60,7 @@ Se anota al terminar cada tarea o avance (no solo al hacer commit) y siempre ant
 - **Decisiones:** CSP sin nonce para mantener las páginas estáticas. En axe se excluye un falso positivo solo en las tarjetas de servicio. Lighthouse no sube informes a ningún servicio.
 - **Verificado:** `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ (220) · `pnpm check:i18n` ✅ (11) · `pnpm build` ✅ · `pnpm e2e` ✅ (34) · Lighthouse local en `/es`, `/en` y `/es/contact`: 100 en rendimiento, accesibilidad, buenas prácticas y SEO · `pnpm audit` sin vulnerabilidades conocidas.
 - **Pendiente / riesgos:** despliegue en Vercel, dominio y Resend; la CI nueva aún no ha corrido en GitHub.
-- **Commit:** `<hash>` (pendiente de permiso)
+- **Commit:** `89185b2`
 
 ## 2026-12-02 · Captura actualizada y PR de develop a main
 
